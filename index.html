@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Seforim. A filtered front door to Sefaria. Only approved kosher seforim.">
+<meta name="description" content="Sefaria, only kosher seforim. Text live from Sefaria.">
 <title>Seforim · Kosher Sefaria</title>
-<meta name="theme-color" content="#17283d">
+<meta name="theme-color" content="#6d2230">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Seforim">
 <meta property="og:title" content="Seforim · Kosher Sefaria">
-<meta property="og:description" content="Only approved kosher seforim. A filtered front door to Sefaria, text live from Sefaria.">
+<meta property="og:description" content="Sefaria, only kosher seforim. Text live from Sefaria.">
 <meta property="og:url" content="https://sefaria-kosher.web.app">
 <meta property="og:image" content="https://sefaria-kosher.web.app/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Seforim, Kosher Sefaria. Only approved kosher seforim.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Seforim · Kosher Sefaria">
-<meta name="twitter:description" content="Only approved kosher seforim. A filtered front door to Sefaria, text live from Sefaria.">
+<meta name="twitter:description" content="Sefaria, only kosher seforim. Text live from Sefaria.">
 <meta name="twitter:image" content="https://sefaria-kosher.web.app/og-image.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -107,7 +107,7 @@ html[data-theme="night"] .pill.primary{background:var(--gold);color:#17130a;bord
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:600}
-.chip.on{background:var(--goldsoft);border-color:var(--gold);color:var(--ink)}
+.chip.on{background:var(--accentsoft);border-color:var(--gold);color:var(--ink)}
 .within{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:13px 18px;font-size:16px;text-align:center;outline:0;margin-bottom:14px}
 details.toc{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);margin:10px 0;overflow:hidden}
 details.toc>summary{list-style:none;cursor:pointer;padding:17px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;font-family:Georgia,serif;font-size:19px;font-weight:600}
@@ -130,7 +130,7 @@ html[data-theme="night"] .segctl button.on{background:var(--gold);color:#17130a}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,38px);padding:18px 6px;border-bottom:1px solid var(--line2);cursor:pointer;border-radius:12px}
 .seg:last-child{border-bottom:0}
 .seg:hover{background:var(--paper2)}
-.seg.sel{background:var(--goldsoft)}
+.seg.sel{background:var(--accentsoft)}
 .seg .en{line-height:1.72;font-size:calc(16.5px*var(--fs));font-family:Georgia,serif}
 .seg .heb{direction:rtl;text-align:right;line-height:1.95;font-size:calc(21px*var(--fs))}
 .seg .num{display:inline-block;color:var(--gold);font-family:Arial,sans-serif;font-size:11px;font-weight:700;vertical-align:super;margin:0 5px}
@@ -187,7 +187,7 @@ button,input,select,summary{min-height:44px}
 .bottomnav-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .bottomnav button{border-radius:14px;padding:8px 2px 6px;font-size:12px;font-weight:700;color:var(--muted);line-height:1.25}
 .bottomnav button .ic{display:block;font-size:19px;line-height:1.1;font-family:Georgia,serif}
-.bottomnav button.on{background:var(--goldsoft);color:var(--ink)}
+.bottomnav button.on{background:var(--accentsoft);color:var(--ink)}
 .readerbar{position:sticky;top:57px;z-index:25;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-radius:0 0 16px 16px;padding:6px 0;margin:0}
 #progressWrap{position:fixed;top:0;left:0;right:0;height:4px;z-index:80;background:transparent}
 #progressBar{height:100%;width:0;background:var(--gold);transition:width .15s}
@@ -244,7 +244,7 @@ body{line-height:1.5}
 .sec-divider{display:flex;align-items:center;gap:14px;margin:26px 4px 6px;color:var(--gold);font-family:Georgia,serif;font-weight:700;font-size:17px;text-align:center}
 .sec-divider:before,.sec-divider:after{content:"";flex:1;height:1px;background:var(--line)}
 .sec-divider .h{font-size:18px}
-#keepReading{width:100%;margin:16px 0 4px;padding:17px;border-radius:20px;border:1.5px dashed var(--gold);background:var(--goldsoft);font-weight:700;font-size:16px;color:var(--ink)}
+#keepReading{width:100%;margin:16px 0 4px;padding:17px;border-radius:20px;border:1.5px dashed var(--gold);background:var(--accentsoft);font-weight:700;font-size:16px;color:var(--ink)}
 .page-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;margin:14px 0;line-height:1.7}
 .page-card h3{font-family:Georgia,serif;margin:4px 0 10px;font-size:21px;text-align:center}
 .page-card p{margin:10px 0;color:var(--ink)}
@@ -253,7 +253,7 @@ body{line-height:1.5}
 .setrow:last-child{border-bottom:0}
 .setrow .lab{font-weight:700}
 .setrow .sub{color:var(--muted);font-size:13px}
-.tagchip{display:inline-block;background:var(--goldsoft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin:3px 4px 0 0}
+.tagchip{display:inline-block;background:var(--accentsoft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin:3px 4px 0 0}
 .saved-row{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line2)}
 .saved-row:last-child{border-bottom:0}
 .saved-row .main{flex:1;min-width:0;text-align:left;padding:0}
@@ -265,7 +265,7 @@ body{line-height:1.5}
 .ft-row .h{color:var(--gold);font-size:16px;margin-left:8px}
 .ft-row .snip{margin-top:7px;line-height:1.75;font-size:15.5px}
 .ft-row .snip.he{direction:rtl;text-align:right;font-size:18px}
-.ft-row .snip b{background:var(--goldsoft);border-radius:4px;padding:0 2px}
+.ft-row .snip b{background:var(--accentsoft);border-radius:4px;padding:0 2px}
 .ft-row .ver{color:var(--muted);font-size:12px;margin-top:7px}
 .bigbtn{display:block;text-align:center;background:var(--navy);color:var(--bg);border-radius:999px;padding:16px 22px;font-weight:700;font-size:16px;text-decoration:none;margin:14px auto;max-width:420px}
 html[data-theme="night"] .bigbtn{background:var(--gold);color:#17130a}
@@ -281,61 +281,228 @@ html[data-theme="night"] .bigbtn{background:var(--gold);color:#17130a}
  .viewhead h2{font-size:30px}
  .foot{margin-top:24px}
 }
+
+/* v5 printed sefer */
+:root{--bg:#fdfcf8;--paper:#fdfcf8;--paper2:#f6f2e9;--ink:#1c1a17;--muted:#6f675c;--line:#d8d0c0;--line2:#e8e2d4;--gold:#6d2230;--goldsoft:#f3e9e4;--accent:#6d2230;--accentsoft:#f3e9e4;--navy:#1c1a17;--shadow:none;--radius:2px}
+html[data-theme="night"]{--bg:#171512;--paper:#171512;--paper2:#201d19;--ink:#efe9dc;--muted:#b3a893;--line:#453e34;--line2:#322c25;--gold:#d99a8c;--goldsoft:#33231f;--accent:#d99a8c;--accentsoft:#33231f;--navy:#efe9dc;--shadow:none}
+body{font-family:Georgia,"Times New Roman",serif}
+button,input,select,summary{min-height:44px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:0}
+.topbar{background:var(--bg);backdrop-filter:none;border-bottom:3px double var(--accent)}
+.topbar-in{max-width:1180px;padding:8px 18px}
+.brand{display:flex;align-items:baseline;gap:12px;font-size:15px}
+.brand .he{font-size:27px;font-weight:700;line-height:1}
+.brand small{display:inline;font-size:10px;letter-spacing:2.6px;color:var(--accent);margin:0}
+.desknav{display:none;gap:4px}
+.desknav button{padding:10px 13px;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);border-bottom:2px solid transparent}
+.desknav button.on{color:var(--accent);border-bottom-color:var(--accent)}
+.chipbtn,.pill,.chip,.secbtn,.tile{border:0;background:none;border-radius:0;box-shadow:none;font-family:Georgia,serif}
+.chipbtn,.pill{padding:10px 14px;font-size:13px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--ink)}
+.pill{border-bottom:1px solid var(--line)}
+.pill.primary,.bigbtn{background:var(--accent);color:#fdfcf8;border:0;border-radius:2px}
+html[data-theme="night"] .pill.primary,html[data-theme="night"] .bigbtn{background:var(--accent);color:#171512}
+.bigbtn.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+.wrap{max-width:880px;padding:20px 20px 44px}
+.hero{padding:8px 0 2px;text-align:left}
+.tagline{text-align:center;color:var(--muted);font-style:italic;font-size:16px;margin:4px 0 14px}
+.searchbox{max-width:720px}
+.searchrow{background:none;border:0;border-bottom:2px solid var(--ink);border-radius:0;box-shadow:none;padding:0;align-items:stretch}
+.searchrow input{padding:12px 4px;font-size:18px;text-align:left;font-family:Georgia,serif;font-style:italic}
+.go{background:none;color:var(--accent);border-radius:0;padding:10px 8px 10px 16px;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+html[data-theme="night"] .go{background:none;color:var(--accent)}
+#clearQ{border-radius:0}
+.hint{text-align:left;margin-top:4px}
+.hint button{min-height:44px;padding:10px 6px;color:var(--accent);font-family:Georgia,serif;font-size:15px}
+#recentRow{justify-content:flex-start}
+#recentRow .chip{border:1px solid var(--line);padding:9px 13px}
+#suggest{top:58px;border-radius:2px;box-shadow:0 14px 34px rgba(28,26,23,.14);background:var(--paper)}
+#suggest .sh{color:var(--ink);font-size:19px;min-width:92px;text-align:right}
+#suggest .st{font-size:16px}
+section.block{margin-top:30px}
+.block-head{border-bottom:3px double var(--accent);padding-bottom:7px;margin-bottom:4px;align-items:baseline}
+.block-head h2{font-size:14px;font-weight:700;letter-spacing:2.6px;text-transform:uppercase;color:var(--accent)}
+.block-head h2 .he{font-size:19px;letter-spacing:0}
+.block-head span{font-style:italic;font-size:13px}
+.grid,.grid3{display:block}
+.card{display:flex;align-items:baseline;gap:10px;width:100%;background:none;border:0;border-bottom:1px dotted var(--line);border-radius:0;box-shadow:none;padding:13px 2px;text-align:left;min-height:52px}
+.card:hover{border-color:var(--accent);background:var(--paper2)}
+.card .h{font-size:21px;color:var(--ink);margin:0;white-space:nowrap}
+.card .t{font-size:17px;font-weight:500;white-space:nowrap}
+.card .s{margin:0 0 0 auto;color:var(--muted);font-size:12.5px;font-style:italic;white-space:nowrap}
+.card .k{font-size:10.5px;letter-spacing:2px;color:var(--accent);margin:0;min-width:118px}
+.leader{flex:1;border-bottom:1px dotted var(--line);min-width:18px;transform:translateY(-4px)}
+.catcard{text-align:left;padding:13px 2px}
+.continue-card{background:none;text-align:left;padding:15px 2px}
+.continue-card .h{font-size:23px}.continue-card .t{font-size:18px}
+.rows{background:none;border:0;border-radius:0;overflow:visible}
+.rowitem{display:flex;align-items:baseline;gap:10px;padding:12px 2px;border-bottom:1px dotted var(--line);min-height:52px}
+.rowitem:hover{background:var(--paper2)}
+.rowitem .h{font-size:20px;color:var(--ink);text-align:right;min-width:110px;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rowitem .main{flex:0 1 auto;display:flex;align-items:baseline;gap:10px;min-width:0}
+.rowitem .t{font-size:17px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rowitem .s{display:inline;margin:0;font-size:12.5px;font-style:italic;white-space:nowrap}
+.today-card{position:relative}
+.today-card .openbtn{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;padding:0 104px 0 0;min-height:44px;flex-wrap:wrap}
+.today-card .k{min-width:0}
+.today-card .h{font-size:21px}
+.donebtn{position:absolute;top:50%;right:0;transform:translateY(-50%);width:auto;height:44px;min-height:44px;border:1px solid var(--line);border-radius:2px;background:none;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);padding:0 13px;font-family:Georgia,serif}
+.donebtn.done{background:var(--accent);border-color:var(--accent);color:#fdfcf8}
+.today-card.isdone{opacity:.66}
+.today-card.isdone .t{text-decoration:line-through;text-decoration-color:var(--accent)}
+.streak{text-align:left;font-style:italic}
+.streak b{color:var(--accent)}
+.viewhead{padding:16px 4px 2px}
+.viewhead .kicker{color:var(--accent);letter-spacing:2.8px}
+.viewhead h2{font-size:clamp(34px,7vw,46px);font-weight:700}
+.viewhead .subtitle{font-size:15px;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.rule{width:64px;height:0;border-top:3px double var(--accent);background:none;border-radius:0;margin:16px auto 18px}
+.toolbar{margin:10px 0}
+.within{border:0;border-bottom:1.5px solid var(--ink);background:none;border-radius:0;padding:12px 4px;text-align:left;font-family:Georgia,serif;font-style:italic}
+.chips{gap:2px;padding-bottom:10px}
+.chip{border:0;border-bottom:2px solid transparent;padding:10px 12px;font-size:14px;color:var(--muted)}
+.chip.on{background:none;border-bottom-color:var(--accent);color:var(--accent)}
+details.toc{background:none;border:0;border-bottom:1px dotted var(--line);border-radius:0;margin:0}
+details.toc>summary{padding:13px 2px;font-size:18px;font-weight:500;min-height:52px}
+details.toc>summary .h{color:var(--ink);font-size:20px;min-width:110px;text-align:right}
+details.toc .inside{padding:2px 0 16px}
+.secgrid{grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:0;border-top:1px solid var(--line2);border-left:1px solid var(--line2)}
+.secbtn{border:0;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);background:none;border-radius:0;padding:13px 4px}
+.secbtn:hover{background:var(--paper2);color:var(--accent)}
+.seclabel{text-align:left;color:var(--accent);letter-spacing:2.4px}
+.readerbar{top:53px;background:var(--bg);backdrop-filter:none;border-bottom:1px solid var(--line2);border-radius:0;justify-content:space-between}
+.controls{margin:10px 0 2px}
+.segctl{background:none;border:0;border-radius:0;padding:0;gap:2px}
+.segctl button{border-radius:0;padding:10px 13px;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);border-bottom:2px solid transparent;font-family:Georgia,serif}
+.segctl button.on{background:none;color:var(--ink);border-bottom-color:var(--accent)}
+html[data-theme="night"] .segctl button.on{background:none;color:var(--ink)}
+.fontctl{border:0;background:none;border-radius:0;padding:0}
+.fontctl button{width:44px;height:44px;border-radius:0}
+.tap-hint{font-style:italic}
+.reader-sheet{background:none;border:0;border-top:3px double var(--accent);border-radius:0;box-shadow:none;padding:6px clamp(2px,2vw,18px)}
+.seg{border-bottom:1px solid var(--line2);border-radius:0;padding:19px 4px;transition:background .18s}
+.seg:hover{background:var(--paper2)}
+.seg.sel{background:var(--accentsoft)}
+.seg .num{color:var(--accent);font-weight:800}
+.sec-divider{color:var(--accent)}
+.sec-divider:before,.sec-divider:after{background:var(--line)}
+#keepReading{border:1px solid var(--accent);background:none;border-radius:2px;color:var(--accent);font-family:Georgia,serif}
+.prevnext button{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 6px;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-family:Georgia,serif}
+.prevnext button:last-child{text-align:right;color:var(--accent)}
+.prevnext button:first-child{text-align:left}
+.comm-panel{background:var(--paper);border-top:3px double var(--accent);border-radius:0}
+.comm-panel.sheet{border-radius:0;padding:16px 20px calc(22px + env(safe-area-inset-bottom));animation:up .28s cubic-bezier(.22,.8,.3,1)}
+.sheet-grab{width:52px;height:3px;border-radius:0;background:var(--accent)}
+.sheet-close{border:0;background:none;border-radius:0;top:6px;right:8px}
+.comm-chips{justify-content:flex-start;gap:2px}
+.drawer{background:var(--bg);animation:slide .28s cubic-bezier(.22,.8,.3,1);border-right:3px double var(--accent)}
+.drawer h3{text-align:left;margin:4px 44px 14px 2px}
+.page-card{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:20px 2px}
+.page-card h3{text-align:left;color:var(--accent);font-size:14px;letter-spacing:2.4px;text-transform:uppercase}
+.setrow{border-bottom:1px dotted var(--line)}
+.tagchip{background:none;border:1px solid var(--line);border-radius:2px}
+.saved-row{border-bottom:1px dotted var(--line);padding:12px 2px}
+.taginput{border:0;border-bottom:1px solid var(--line);background:none;border-radius:0;font-family:Georgia,serif}
+.ft-row{background:none;border:0;border-bottom:1px dotted var(--line);border-radius:0;padding:15px 2px}
+.ft-row:hover{border-color:var(--accent);background:var(--paper2)}
+.ft-row .h{color:var(--ink);font-size:19px;margin:0 10px 0 0}
+.ft-row .snip b{background:var(--accentsoft)}
+.bottomnav{background:var(--bg);backdrop-filter:none;border-top:3px double var(--accent);padding:2px 8px calc(2px + env(safe-area-inset-bottom))}
+.bottomnav-in{max-width:680px;gap:0}
+.bottomnav button{border-radius:0;padding:13px 2px;font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);font-family:Georgia,serif;border-top:2px solid transparent;margin-top:-5px}
+.bottomnav button.on{background:none;color:var(--accent);border-top-color:var(--accent)}
+#toast{background:var(--ink);color:var(--bg);border-radius:2px;font-family:Georgia,serif}
+html[data-theme="night"] #toast{background:var(--accent);color:#171512}
+#progressBar{background:var(--accent)}
+.skel{border-radius:0;background:linear-gradient(100deg,var(--paper2) 40%,var(--accentsoft) 50%,var(--paper2) 60%);background-size:200% 100%}
+.note{font-style:italic}
+.foot a{color:var(--accent)}
+select{border-radius:2px!important;border-color:var(--line)!important;background:var(--paper)!important;font-family:Georgia,serif}
+textarea{border-radius:2px!important}
+@media(max-width:640px){
+ .wrap{padding:14px 16px 36px}
+ .rowitem .h{display:block;min-width:86px;font-size:18px}
+ .card .k{min-width:0}
+ .today-card .openbtn{padding-right:92px}
+ .brand small{display:none}
+ .prevnext{bottom:calc(58px + env(safe-area-inset-bottom));background:var(--bg)}
+ .prevnext button{box-shadow:none}
+}
+@media(min-width:700px){
+ .wrap{max-width:980px}
+ #todayGrid{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+ #cats{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+ #browseRows{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+}
+@media(min-width:900px){
+ body{padding-bottom:0}
+ .bottomnav{display:none}
+ .desknav{display:flex}
+ .wrap{max-width:1180px;padding:28px 34px 64px}
+ #homeView{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.9fr);column-gap:64px;align-items:start}
+ #continueBlock,#heroBox,#searchResults{grid-column:1/-1}
+ #todayBlock{grid-column:1}
+ #libraryBlock{grid-column:2;grid-row:span 2;position:sticky;top:84px}
+ #savedBlock{grid-column:1}
+ #homeView .note{grid-column:1/-1}
+ #cats{display:block}
+ .reader-sheet{max-width:920px;margin-left:auto;margin-right:auto}
+ #readerView .viewhead,#readerView .controls,#readerView .tap-hint,#readerView .prevnext,#readerView .note{max-width:920px;margin-left:auto;margin-right:auto}
+ .prevnext{position:static}
+ #browseView,#contentsView,#pageView{max-width:980px;margin:0 auto}
+ .drawer{width:430px}
+ .comm-panel.sheet{max-width:920px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+}
+@media print{.desknav{display:none!important}.reader-sheet{border-top:0}}
+
+.today-card{display:block;padding:14px 2px}
+.today-card .openbtn{display:block;width:100%;text-align:left;padding:0 104px 0 0}
+.today-card .k{display:block;margin-bottom:5px}
+.today-card .h{display:block;font-size:22px}
+.today-card .t{display:block;margin-top:2px}
+.today-card .s{display:block;margin:4px 0 0}
+@media(min-width:900px){#todayGrid{display:block}}
 </style>
 </head>
 <body data-lang="both">
 <div class="topbar"><div class="topbar-in">
- <button class="brand" id="brandBtn">Seforim<small>Kosher Sefaria</small></button>
+ <button class="brand" id="brandBtn"><span class="he">ספרים</span><small>Kosher Sefaria</small></button>
+ <nav class="desknav" aria-label="Main">
+  <button data-nav="home">Home</button><button data-nav="library">Library</button><button data-nav="today">Today</button><button data-nav="saved">Saved</button><button data-nav="more">More</button>
+ </nav>
  <div class="top-actions">
   <button class="chipbtn" id="themeBtn">Night</button>
-  <button class="chipbtn" id="homeBtn">Home</button>
  </div>
 </div></div>
 <main class="wrap">
 
 <div id="homeView">
  <section class="block" id="continueBlock" hidden>
-  <div class="block-head"><h2>Continue</h2><span>Where you left off</span></div>
+  <div class="block-head"><h2><span class="he">המשך</span> Continue</h2><span>where you stopped</span></div>
   <div id="continueBox"></div>
  </section>
  <div class="hero" id="heroBox">
-  <div class="kicker">Only approved kosher seforim</div>
-  <h1>Seforim</h1>
-  <p>A filtered front door to Sefaria. Text live from Sefaria.</p>
-  <div class="rule"></div>
+  <p class="tagline">Sefaria, only kosher seforim.</p>
   <form class="searchbox" id="searchForm">
    <div class="searchrow">
     <input id="q" placeholder="Search a sefer or place" aria-label="Search approved seforim" autocomplete="off">
-    <button type="button" id="clearQ" aria-label="Clear search" hidden>×</button><button class="go" type="submit">Go</button>
+    <button type="button" id="clearQ" aria-label="Clear search" hidden>×</button><button class="go" type="submit">Open</button>
    </div>
    <div class="hint">Try <button type="button" data-ex="Bereshis 1:1">Bereshis 1:1</button> · <button type="button" data-ex="Brachos 2a">Brachos 2a</button> · <button type="button" data-ex="Tanya">Tanya</button> · <button type="button" data-ex="תהילים">תהילים</button></div>
   <div id="suggest" hidden role="listbox" aria-label="Search suggestions"></div>
    <div id="recentRow"></div>
   </form>
  </div>
- <nav class="tiles" aria-label="More">
- <button class="tile" data-page="authors"><span class="ic">✎</span>Authors</button>
- <button class="tile" data-page="history"><span class="ic">↺</span>History</button>
- <button class="tile" data-page="settings"><span class="ic">⚙</span>Settings</button>
- <button class="tile" data-page="download"><span class="ic">↓</span>Get app</button>
- <button class="tile" data-page="help"><span class="ic">?</span>Help</button>
-</nav>
- <div class="toolbar"><button class="pill" id="shareHomeBtn">Share Seforim</button></div>
  <div id="searchResults"></div>
  <section class="block" id="todayBlock" hidden>
-  <div class="block-head"><h2>Today</h2><span id="todayDate"></span></div>
+  <div class="block-head"><h2><span class="he">היום</span> Today</h2><span id="todayDate"></span></div>
   <div class="grid" id="todayGrid"></div><div class="streak" id="todayStreak"></div>
  </section>
- <section class="block" id="startBlock">
-  <div class="block-head"><h2>Start here</h2><span>Approved only</span></div>
-  <div class="grid" id="startGrid"><div class="skel"></div><div class="skel"></div></div>
- </section>
  <section class="block" id="libraryBlock">
-  <div class="block-head"><h2>Library</h2><span id="libCount"></span></div>
+  <div class="block-head"><h2><span class="he">ספרייה</span> Library</h2><span id="libCount"></span></div>
   <div class="grid3" id="cats"></div>
  </section>
  <section class="block" id="savedBlock" hidden>
-  <div class="block-head"><h2>Saved</h2><span>On this device</span></div>
+  <div class="block-head"><h2><span class="he">שמורים</span> Saved</h2><span>On this device</span></div>
   <div class="rows" id="savedRows"></div>
  </section>
  <div class="note">Nothing unapproved appears in search. English, where shown, is Metsudah for now, pending approval. Otherwise Hebrew only.</div>
@@ -343,7 +510,7 @@ html[data-theme="night"] .bigbtn{background:var(--gold);color:#17130a}
 
 <div id="browseView" hidden>
  <div class="toolbar"><button class="pill" data-back>Back</button></div>
- <div class="viewhead"><div class="kicker">Library</div><h2 id="browseTitle"></h2><div class="h he" id="browseHe"></div><div class="rule"></div></div>
+ <div class="viewhead"><div class="kicker">Library</div><h2 class="h he" id="browseHe"></h2><div class="subtitle" id="browseTitle"></div><div class="rule"></div></div>
  <input class="within" id="browseQ" placeholder="Search in this section" aria-label="Search in this section">
  <div class="chips" id="browseChips"></div>
  <div class="rows" id="browseRows"></div>
@@ -352,7 +519,7 @@ html[data-theme="night"] .bigbtn{background:var(--gold);color:#17130a}
 
 <div id="contentsView" hidden>
  <div class="toolbar"><button class="pill" data-back>Back</button><button class="pill primary" id="startReadingBtn">Start reading</button></div>
- <div class="viewhead"><div class="kicker">Contents</div><h2 id="contentsTitle"></h2><div class="h he" id="contentsHe"></div><div class="rule"></div></div>
+ <div class="viewhead"><div class="kicker">Contents</div><h2 class="h he" id="contentsHe"></h2><div class="subtitle" id="contentsTitle"></div><div class="rule"></div></div>
  <div id="contentsAuthor"></div><div id="contentsBody"><div class="skel"></div><div class="skel"></div></div>
 </div>
 
@@ -362,14 +529,14 @@ html[data-theme="night"] .bigbtn{background:var(--gold);color:#17130a}
   <button class="pill" id="contentsBtn">Contents</button>
   <button class="pill" id="saveBtn">Save</button>
  </div>
- <div class="viewhead"><h2 id="refTitle"></h2><div class="h he" id="heTitle"></div></div>
+ <div class="viewhead"><h2 class="h he" id="heTitle"></h2><div class="subtitle" id="refTitle"></div></div>
  <div class="controls">
   <div class="segctl" id="langCtl">
    <button data-lang="he">Hebrew</button><button data-lang="both" class="on">Both</button><button data-lang="en">English</button>
   </div>
   <div class="fontctl"><button id="fontDown" aria-label="Smaller text">A−</button><button id="fontUp" aria-label="Bigger text">A+</button></div>
  </div>
- <div class="controls"><button class="chipbtn" id="toolsBtn">Tools</button></div>
+ <div class="controls"><button class="chipbtn" id="toolsBtn">Reading</button></div>
  <div class="controls" id="toolsRow" hidden>
   <button class="chipbtn" id="layoutBtn">Stacked</button>
   <button class="chipbtn" id="nikudBtn">Nikud on</button>
@@ -386,20 +553,20 @@ html[data-theme="night"] .bigbtn{background:var(--gold);color:#17130a}
 
 <div id="pageView" hidden>
  <div class="toolbar"><button class="pill" data-back>Back</button></div>
- <div class="viewhead"><div class="kicker" id="pageKicker"></div><h2 id="pageTitle"></h2><div class="h he" id="pageHe"></div><div class="rule"></div></div>
+ <div class="viewhead"><div class="kicker" id="pageKicker"></div><h2 class="h he" id="pageHe"></h2><div class="subtitle" id="pageTitle"></div><div class="rule"></div></div>
  <div id="pageBody"></div>
 </div>
 
 <div id="progressWrap" hidden><div id="progressBar"></div></div>
 <div id="toast" hidden role="status"></div>
 <nav class="bottomnav" aria-label="Main"><div class="bottomnav-in">
-<button data-nav="home" class="on"><span class="ic">⌂</span>Home</button>
-<button data-nav="library"><span class="ic">▦</span>Library</button>
-<button data-nav="today"><span class="ic">☀</span>Today</button>
-<button data-nav="saved"><span class="ic">★</span>Saved</button>
-<button data-nav="more"><span class="ic">☰</span>More</button>
+<button data-nav="home" class="on">Home</button>
+<button data-nav="library">Library</button>
+<button data-nav="today">Today</button>
+<button data-nav="saved">Saved</button>
+<button data-nav="more">More</button>
 </div></nav>
-<div class="foot">Text and links: Sefaria (sefaria.org), shown live, not copied. Version license shown with each text.<br>This filter is not made by Sefaria. · <a href="#/help">Help and about</a> · <a href="#/download">Get the app</a> · v4</div>
+<div class="foot">Text and links: Sefaria (sefaria.org), shown live, not copied. Version license shown with each text.<br>This filter is not made by Sefaria. · <a href="#/help">Help and about</a> · <a href="#/download">Get the app</a> · v5</div>
 </main>
 <script src="allowlist.js"></script>
 <script>
@@ -501,8 +668,8 @@ function setIndex(items){
 function cardHTML(x,kicker,sub){
  return "<button class='card' data-open-title='"+esc(x.title)+"'>"
   +(kicker?"<div class='k'>"+esc(kicker)+"</div>":"")
-  +"<div class='t'>"+esc(x.title)+"</div>"
   +(x.heTitle?"<div class='h he'>"+esc(x.heTitle)+"</div>":"")
+  +"<div class='t'>"+esc(x.title)+"</div>"
   +"<div class='s'>"+esc(sub||x.cats.slice(0,2).join(" · "))+"</div></button>";
 }
 function bindCards(el){
@@ -512,21 +679,17 @@ function bindCards(el){
 function renderCats(){
  $("cats").innerHTML=CATS.map((c,i)=>{
   const n=INDEX.filter(c[2]).length;
-  return "<button class='card catcard' data-cat='"+i+"'><div class='t'>"+c[0]+"</div><div class='h he'>"+c[1]+"</div><div class='s'>"+n+" seforim</div></button>";
+  return "<button class='card catcard' data-cat='"+i+"'><span class='h he'>"+c[1]+"</span><span class='leader'></span><span class='t'>"+c[0]+"</span><span class='s'>"+n+"</span></button>";
  }).join("");
  $("cats").querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>openBrowse(+b.dataset.cat));
 }
-function renderStart(){
- const items=START.map(t=>BYTITLE[t]).filter(Boolean);
- $("startGrid").innerHTML=items.map(x=>cardHTML(x)).join("");
- bindCards($("startGrid"));
-}
+function renderStart(){}
 function renderContinue(){
  const c=readStore("ks_continue");
  if(!c||!c.ref||!approvedRef(c.ref)){$("continueBlock").hidden=true;return}
  $("continueBlock").hidden=false;
- $("heroBox").classList.add("compact");
- $("continueBox").innerHTML="<button class='card continue-card' data-open-ref='"+esc(c.ref)+"'><div class='k'>Continue reading · one tap</div><div class='t'>"+esc(c.ref)+"</div>"+(c.heRef?"<div class='h he'>"+esc(c.heRef)+"</div>":"")+"<div class='s'>Tap to go straight back"+(c.seg!=null?" to line "+(c.seg+1):"")+"</div></button>";
+ 
+ $("continueBox").innerHTML="<button class='card continue-card' data-open-ref='"+esc(c.ref)+"'>"+(c.heRef?"<span class='h he'>"+esc(c.heRef)+"</span>":"")+"<span class='leader'></span><span class='t'>"+esc(c.ref)+"</span><span class='s'>"+(c.seg!=null?"line "+(c.seg+1):"")+"</span></button>";
  bindCards($("continueBox"));
 }
 function savedTags(){return readStore("ks_saved_tags")||{}}
@@ -535,15 +698,17 @@ function renderSaved(){
  const items=s.filter(r=>approvedRef(r));
  const tags=savedTags();
  $("savedBlock").hidden=!items.length;
- $("savedRows").innerHTML=items.slice(0,8).map(r=>rowHTML({title:r,heTitle:(tags[r]||[]).join(" · "),cats:[]},r)).join("")
+ $("savedRows").innerHTML=items.slice(0,8).map(r=>{const t=titleFromRef(r);return rowHTML({title:r,heTitle:t&&BYTITLE[t]?BYTITLE[t].heTitle:"",cats:(tags[r]||[])},r)}).join("")
   +(items.length>8?"<button class='rowitem' id='savedAllBtn'><span class='main'><span class='t'>All saved ("+items.length+")</span></span><span class='chev'>›</span></button>":"");
  bindCards($("savedRows"));
  const ab=$("savedAllBtn");if(ab)ab.onclick=()=>location.hash="#/savedpage";
 }
 function rowHTML(x,ref){
  const attr=ref?"data-open-ref='"+esc(ref)+"'":"data-open-title='"+esc(x.title)+"'";
- return "<button class='rowitem' "+attr+"><span class='main'><span class='t'>"+esc(x.title)+"</span><span class='s' style='display:block'>"+esc(x.cats.join(" · "))+"</span></span>"
-  +(x.heTitle?"<span class='h he'>"+esc(x.heTitle)+"</span>":"")+"<span class='chev'>›</span></button>";
+ return "<button class='rowitem' "+attr+">"
+  +(x.heTitle?"<span class='h he'>"+esc(x.heTitle)+"</span>":"<span class='h he'></span>")
+  +"<span class='leader'></span><span class='main'><span class='t'>"+esc(x.title)+"</span>"
+  +(x.cats&&x.cats.length?"<span class='s'>"+esc(x.cats.join(" · "))+"</span>":"")+"</span></button>";
 }
 async function loadToday(){
  const dayKey=new Date().toISOString().slice(0,10),cachedToday=readStore("ks_today");
@@ -566,10 +731,11 @@ function renderTodayItems(items){
   $("todayGrid").innerHTML=items.map(x=>{
    const ref=x.title.en==="Parashat Hashavua"?x.ref.split("-")[0]:x.ref;
    const k=todayKey(x),isDone=done.has(k);
-   return "<div class='card today-card"+(isDone?" isdone":"")+"'><button class='openbtn' data-open-ref='"+esc(ref)+"'><div class='k'>"+esc(x.title.en)+"</div><div class='t'>"+esc(x.displayValue.en||x.ref)+"</div>"
+   return "<div class='card today-card"+(isDone?" isdone":"")+"'><button class='openbtn' data-open-ref='"+esc(ref)+"'><div class='k'>"+esc((x.title.he?x.title.he+" · ":"")+x.title.en)+"</div>"
     +(x.displayValue.he?"<div class='h he'>"+esc(x.displayValue.he)+"</div>":"")
-    +"<div class='s'>"+esc(x.ref)+" · tap to read</div></button>"
-    +"<button class='donebtn"+(isDone?" done":"")+"' data-done='"+esc(k)+"' aria-label='Mark done' title='Mark done'>✓</button></div>";
+    +"<div class='t'>"+esc(x.displayValue.en||x.ref)+"</div>"
+    +"<div class='s'>"+esc(x.ref)+"</div></button>"
+    +"<button class='donebtn"+(isDone?" done":"")+"' data-done='"+esc(k)+"' aria-label='Mark done' title='Mark done'>"+(isDone?"Done ✓":"Done")+"</button></div>";
   }).join("");
   bindCards($("todayGrid"));
   $("todayGrid").querySelectorAll("[data-done]").forEach(b=>b.onclick=()=>{
@@ -593,7 +759,7 @@ function renderStreak(doneCount,total){
  el.innerHTML="<b>"+doneCount+" of "+total+" done today</b>"
   +(streak>1?" · "+streak+" day streak":"")
   +(totalDone?" · "+totalDone+" finished in all":"")
-  +" · press ✓ when finished";
+  +" · press Done when finished";
 }
 function parseRefQuery(q){
  const raw=q.trim().replace(/_/g," ");
@@ -618,8 +784,10 @@ function parseRefQuery(q){
  }
  return null;
 }
+const searchCache=new Map();
 function searchTitles(q){
  const nq=norm(q);if(!nq)return[];
+ if(searchCache.has(nq))return searchCache.get(nq);
  const aliasTitle=ALIASES[nq]||ALIASES[q.trim().toLowerCase()];
  const scored=[];
  INDEX.forEach(x=>{
@@ -642,7 +810,8 @@ function searchTitles(q){
   if(START.includes(x.title))score+=4;
   if(score>=14)scored.push([score,x]);
  });
- return scored.sort((a,b)=>b[0]-a[0]||a[1].title.localeCompare(b[1].title)).slice(0,30).map(x=>x[1]);
+ const out=scored.sort((a,b)=>b[0]-a[0]||a[1].title.localeCompare(b[1].title)).slice(0,30).map(x=>x[1]);
+ if(searchCache.size>60)searchCache.clear();searchCache.set(nq,out);return out;
 }
 function doSearch(q){
  const box=$("searchResults");
@@ -652,7 +821,7 @@ function doSearch(q){
  const titles=searchTitles(q);
  let html="<section class='block'><div class='block-head'><h2>Results</h2><span>Approved only</span></div>";
  if(ref&&approvedRef(ref)){
-  html+="<button class='card continue-card' data-open-ref='"+esc(ref)+"'><div class='k'>Open</div><div class='t'>"+esc(ref)+"</div><div class='s'>Press to read</div></button>";
+  const rt=titleFromRef(ref);html+="<button class='card continue-card' data-open-ref='"+esc(ref)+"'>"+(rt&&BYTITLE[rt]&&BYTITLE[rt].heTitle?"<span class='h he'>"+esc(BYTITLE[rt].heTitle)+"</span>":"")+"<span class='leader'></span><span class='t'>Open "+esc(ref)+"</span></button>";
  }
  if(titles.length)html+="<div class='rows' style='margin-top:12px'>"+titles.map(x=>rowHTML(x)).join("")+"</div>";
  if(!ref&&!titles.length)html+="<div class='msg'>No approved sefer found.<div class='sub'>Try a name like Tanya, Brachos, or Bereshis 1.</div></div>";
@@ -731,16 +900,16 @@ function contentsHTML(title,node,path){
    return "<div class='seclabel'>"+esc(label)+"</div><div class='secgrid'>"
     +labels.map(l=>"<button class='secbtn' data-open-ref='"+esc(base+" "+l)+"'>"+esc(l)+"</button>").join("")+"</div>";
   }
-  return "<button class='rowitem' data-open-ref='"+esc(base)+"' style='border:1px solid var(--line);border-radius:16px;background:var(--paper)'><span class='main'><span class='t'>Open</span></span><span class='chev'>›</span></button>";
+  return "<button class='rowitem' data-open-ref='"+esc(base)+"'><span class='h he'></span><span class='leader'></span><span class='main'><span class='t'>Open</span></span></button>";
  }
  return (node.nodes||[]).map(child=>{
   const en=nodeTitle(child,"en"),he=nodeTitle(child,"he");
   const childPath=en&&child.key!=="default"?[...path,en]:path;
   if(child.nodeType==="JaggedArrayNode"&&child.depth<2){
    const base=title+(childPath.length?", "+childPath.join(", "):"");
-   return "<button class='rowitem' data-open-ref='"+esc(base)+"' style='border:1px solid var(--line);border-radius:16px;background:var(--paper);margin:10px 0'><span class='main'><span class='t'>"+esc(en||title)+"</span></span>"+(he?"<span class='h he'>"+esc(he)+"</span>":"")+"<span class='chev'>›</span></button>";
+   return "<button class='rowitem' data-open-ref='"+esc(base)+"'>"+(he?"<span class='h he'>"+esc(he)+"</span>":"<span class='h he'></span>")+"<span class='leader'></span><span class='main'><span class='t'>"+esc(en||title)+"</span></span></button>";
   }
-  return "<details class='toc'><summary><span>"+esc(en||title)+"</span>"+(he?"<span class='h he'>"+esc(he)+"</span>":"")+"</summary><div class='inside'>"
+  return "<details class='toc'><summary>"+(he?"<span class='h he'>"+esc(he)+"</span>":"")+"<span class='leader'></span><span>"+esc(en||title)+"</span></summary><div class='inside'>"
    +contentsHTML(title,child,childPath)+"</div></details>";
  }).join("");
 }
@@ -805,7 +974,15 @@ async function getVersions(title){
  store("ks_versions_"+title,{t:Date.now(),list:list});
  return list;
 }
+const textCache=new Map();
 async function fetchText(ref,title,heVersion){
+ const ck=ref+"|"+(heVersion||"");
+ if(textCache.has(ck))return textCache.get(ck);
+ const data=await fetchTextNet(ref,title,heVersion);
+ if(textCache.size>24)textCache.clear();
+ textCache.set(ck,data);return data;
+}
+async function fetchTextNet(ref,title,heVersion){
  let enTitle=null;
  try{
   const list=await getVersions(title);
@@ -870,7 +1047,11 @@ async function openRef(ref,opts){
 }
 function updateKeepReading(){
  const b=$("keepReading");
- if(curNext&&approvedRef(curNext)){b.hidden=false;b.textContent="Keep reading · "+curNext}
+ if(curNext&&approvedRef(curNext)){b.hidden=false;b.textContent="Keep reading · "+curNext;
+  const nx=curNext,nt=approvedRef(nx);
+  const pre=()=>{if(curNext===nx)fetchText(nx,nt).catch(()=>{})};
+  if("requestIdleCallback" in window)requestIdleCallback(pre,{timeout:3500});else setTimeout(pre,1800);
+ }
  else b.hidden=true;
 }
 async function appendNext(){
@@ -912,7 +1093,7 @@ function renderText(keepScroll){
   for(let i=0;i<n;i++){
    let heb=clean(heSegs[i]||"");
    if(!settings.nikud)heb=stripNikud(heb);
-   const hl=highlights.has(refs[i])?" style='background:var(--goldsoft)'":"";
+   const hl=highlights.has(refs[i])?" style='background:var(--accentsoft)'":"";
    html+="<div class='seg' data-seg='"+segIdx+"' tabindex='0' role='button' aria-label='Open connections for "+esc(refs[i])+"'"+hl+">"
     +"<div class='en'><span class='num'>"+(i+1)+"</span>"+(en?clean(enSegs[i]||""):"")+"</div>"
     +"<div class='heb he'>"+heb+"</div></div>";
@@ -952,7 +1133,7 @@ async function selectSegment(i,el){
  panel.innerHTML=sheetHead(esc(segRef))+"<div class='comm-chips'>"
   +"<button class='chip on' data-tab='commentary'>Commentaries</button>"
   +"<button class='chip' data-tab='links'>Links</button>"
-  +"<button class='chip' data-tab='tools'>Tools</button></div>"
+  +"<button class='chip' data-tab='tools'>Note</button></div>"
   +"<div id='connBody'><div class='note'>Loading connections...</div></div>";
  panel.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
   panel.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));
@@ -1098,7 +1279,6 @@ document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{
  else goHome();
 });
 $("brandBtn").onclick=goHome;
-$("homeBtn").onclick=goHome;
 $("themeBtn").onclick=()=>{settings.themeMode=settings.theme==="night"?"day":"night";applySettings()};
 $("searchForm").onsubmit=e=>{
  e.preventDefault();
@@ -1111,7 +1291,7 @@ let searchTimer=null;
 $("q").addEventListener("input",e=>{
  $("clearQ").hidden=!e.target.value;
  clearTimeout(searchTimer);
- searchTimer=setTimeout(()=>showSuggest(e.target.value),90);
+ searchTimer=setTimeout(()=>showSuggest(e.target.value),160);
 });
 $("q").addEventListener("focus",e=>{if(e.target.value)showSuggest(e.target.value);else renderRecent()});
 $("q").addEventListener("keydown",e=>{
@@ -1129,7 +1309,7 @@ document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{
  const ref=parseRefQuery(b.dataset.ex);
  if(ref)openRef(ref);else doSearch(b.dataset.ex);
 });
-$("browseQ").addEventListener("input",()=>{browseShown=60;renderBrowse()});
+let browseTimer=null;$("browseQ").addEventListener("input",()=>{clearTimeout(browseTimer);browseTimer=setTimeout(()=>{browseShown=60;renderBrowse()},120)});
 $("browseMore").onclick=()=>{browseShown+=60;renderBrowse()};
 $("startReadingBtn").onclick=()=>{if(contentsFirstRef)openRef(contentsFirstRef)};
 $("contentsBtn").onclick=()=>{if(curTitle)openContentsDrawer(curTitle)};
@@ -1159,7 +1339,7 @@ $("copyBtn").onclick=async()=>{
  $("copyBtn").textContent="Copied";setTimeout(()=>$("copyBtn").textContent="Copy place",1400);
 };
 $("printBtn").onclick=()=>window.print();
-$("toolsBtn").onclick=()=>{const r=$("toolsRow");r.hidden=!r.hidden;$("toolsBtn").textContent=r.hidden?"Tools":"Hide tools"};
+$("toolsBtn").onclick=()=>{const r=$("toolsRow");r.hidden=!r.hidden;$("toolsBtn").textContent=r.hidden?"Reading":"Hide reading"};
 document.addEventListener("keydown",e=>{
  const tag=(e.target.tagName||"").toLowerCase();
  if(tag==="input"||tag==="textarea"||tag==="select")return;
@@ -1180,7 +1360,7 @@ window.addEventListener("hashchange",route);
  try{
   await loadIndex();
  }catch(e){
-  $("startGrid").innerHTML="<div class='msg'>Could not load Sefaria.<div class='sub'>Check connection, then try again.</div><div class='toolbar'><button class='pill primary' onclick='location.reload()'>Try again</button></div></div>";
+  $("cats").innerHTML="<div class='msg'>Could not load Sefaria.<div class='sub'>Check connection, then try again.</div><div class='toolbar'><button class='pill primary' onclick='location.reload()'>Try again</button></div></div>";
   return;
  }
  renderContinue();renderSaved();loadToday();
@@ -1203,7 +1383,7 @@ function showSuggest(q){
  const ref=parseRefQuery(q),titles=searchTitles(q).slice(0,6);
  let html="";
  if(ref&&approvedRef(ref))html+="<button type='button' data-sug-ref='"+esc(ref)+"'><span class='st'>Open "+esc(ref)+"</span><span class='ss'>exact place</span></button>";
- html+=titles.map(x=>"<button type='button' data-sug-title='"+esc(x.title)+"'><span class='st'>"+esc(x.title)+"</span>"+(x.heTitle?"<span class='sh he'>"+esc(x.heTitle)+"</span>":"")+"<span class='ss'>"+esc(x.cats.slice(0,2).join(" · "))+"</span></button>").join("");
+ html+=titles.map(x=>"<button type='button' data-sug-title='"+esc(x.title)+"'>"+(x.heTitle?"<span class='sh he'>"+esc(x.heTitle)+"</span>":"")+"<span class='st'>"+esc(x.title)+"</span><span class='ss'>"+esc(x.cats.slice(0,2).join(" · "))+"</span></button>").join("");
  if(!html)html="<button type='button' data-sug-none='1'><span class='st'>No approved sefer found</span><span class='ss'>Try Tanya, Brachos, Bereshis 1</span></button>";
  box.innerHTML=html;box.hidden=false;
  box.querySelectorAll("[data-sug-ref]").forEach(b=>b.onclick=()=>{hideSuggest();saveRecent(q);openRef(b.dataset.sugRef)});
@@ -1278,9 +1458,9 @@ function openPage(kicker,title,he,html){
  bindCards($("pageBody"));
 }
 function openMore(){
- const rows=[["authors","Authors","Approved seforim by author"],["history","History","Places you read recently"],["savedpage","Saved","Bookmarks and tags"],["settings","Settings","Language, text size, theme"],["download","Get the app","Android app and install"],["help","Help and about","What this is, the kosher rule"]];
+ const rows=[["authors","Authors","Approved seforim by author"],["history","History","Places you read recently"],["savedpage","Saved","Bookmarks and tags"],["settings","Settings","Language, text size, theme"],["download","Get the app","Android app and install"],["share","Share","Send Seforim to someone"],["help","Help and about","What this is, the kosher rule"]];
  openPage("Seforim","More","","<div class='rows'>"+rows.map(r=>"<button class='rowitem' data-goto='"+r[0]+"'><span class='main'><span class='t'>"+r[1]+"</span><span class='s' style='display:block'>"+r[2]+"</span></span><span class='chev'>›</span></button>").join("")+"</div>");
- $("pageBody").querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>location.hash="#/"+b.dataset.goto);
+ $("pageBody").querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{if(b.dataset.goto==="share")shareSeforim("","https://sefaria-kosher.web.app");else location.hash="#/"+b.dataset.goto});
 }
 /* Authors: derived from approved index titles and categories only */
 const AUTHOR_HE={"Rashi":"רש״י","Ramban":"רמב״ן","Rambam":"רמב״ם","Sforno":"ספורנו","Or HaChaim":"אור החיים","Malbim":"מלבי״ם","Radak":"רד״ק","Abarbanel":"אברבנאל","Bartenura":"ברטנורא","Tosafot":"תוספות","Alter Rebbe":"אדמו״ר הזקן","Chofetz Chaim":"חפץ חיים","Ramchal":"רמח״ל","Maharal":"מהר״ל","Magen Avraham":"מגן אברהם","Mishnah Berurah":"משנה ברורה","Beit Yosef":"בית יוסף","Rav Hirsch":"הרב הירש","Kli Yakar":"כלי יקר","Alshekh":"אלשיך","Chizkuni":"חזקוני","Ritva":"ריטב״א","Rashba":"רשב״א","Maharsha":"מהרש״א","Meiri":"מאירי"};
@@ -1311,8 +1491,7 @@ function openAuthors(){
  const list=allAuthors();
  openPage("Authors","Authors","מחברים",
   "<div class='note'>Approved seforim only, grouped by author.</div><div class='rows'>"
-  +list.map(a=>"<button class='rowitem' data-author='"+esc(a.name)+"'><span class='main'><span class='t'>"+esc(a.name)+"</span><span class='s' style='display:block'>"+a.books.length+" approved seforim</span></span>"
-   +(a.he?"<span class='h he'>"+esc(a.he)+"</span>":"")+"<span class='chev'>›</span></button>").join("")+"</div>");
+  +list.map(a=>"<button class='rowitem' data-author='"+esc(a.name)+"'>"+(a.he?"<span class='h he'>"+esc(a.he)+"</span>":"<span class='h he'></span>")+"<span class='leader'></span><span class='main'><span class='t'>"+esc(a.name)+"</span><span class='s'>"+a.books.length+" approved seforim</span></span></button>").join("")+"</div>");
  $("pageBody").querySelectorAll("[data-author]").forEach(b=>b.onclick=()=>location.hash="#/author/"+encodeURIComponent(b.dataset.author));
 }
 function openAuthor(name){
@@ -1337,8 +1516,7 @@ function openHistory(){
  const h=(readStore("ks_history")||[]).filter(x=>approvedRef(x.ref));
  openPage("History","History","היסטוריה",
   h.length?"<div class='note'>Recent places, on this device only.</div><div class='rows'>"
-   +h.map(x=>"<button class='rowitem' data-open-ref='"+esc(x.ref)+"'><span class='main'><span class='t'>"+esc(x.ref)+"</span><span class='s' style='display:block'>"+new Date(x.t).toLocaleDateString(undefined,{month:"short",day:"numeric"})+"</span></span>"
-    +(x.heRef?"<span class='h he'>"+esc(x.heRef)+"</span>":"")+"<span class='chev'>›</span></button>").join("")
+   +h.map(x=>"<button class='rowitem' data-open-ref='"+esc(x.ref)+"'>"+(x.heRef?"<span class='h he'>"+esc(x.heRef)+"</span>":"<span class='h he'></span>")+"<span class='leader'></span><span class='main'><span class='t'>"+esc(x.ref)+"</span><span class='s'>"+new Date(x.t).toLocaleDateString(undefined,{month:"short",day:"numeric"})+"</span></span></button>").join("")
    +"</div><div class='toolbar'><button class='pill' id='clearHist'>Clear history</button></div>"
   :"<div class='msg'>Nothing here yet.<div class='sub'>Places you read will appear here.</div></div>");
  const c=$("clearHist");
@@ -1404,7 +1582,7 @@ function openSettings(){
 function openHelp(){
  openPage("Help","Help and about","עזרה",
   "<div class='page-card'><h3>What this is</h3>"
-  +"<p>Seforim is a filtered front door to Sefaria. The text is shown live from Sefaria, not copied here. This filter is not made by Sefaria.</p>"
+  +"<p>Sefaria, only kosher seforim. The text is shown live from Sefaria, not copied here. This filter is not made by Sefaria.</p>"
   +"<p><b>The kosher rule:</b> allowlist only. Only approved seforim, commentaries, links, and versions appear. Anything not approved is hidden or blocked, in browse, search, text, and commentaries.</p>"
   +"<p>English is shown only where an approved version exists. For now that is Metsudah, pending final approval. Everywhere else, Hebrew only, and it says so.</p>"
   +"<p class='muted'>Version and license are shown under each text. Source: Sefaria (sefaria.org).</p></div>"
@@ -1482,8 +1660,8 @@ async function doFullTextSearch(q,start){
   const hits=(d.hits&&d.hits.hits)||[];
   const kept=filterSearchHits(hits);
   ftState.shown+=kept.length;
-  const rows=kept.map(x=>"<button class='ft-row' data-open-ref='"+esc(x.ref)+"'><span class='t'>"+esc(x.ref)+"</span>"
-   +(x.heRef?"<span class='h he'>"+esc(x.heRef)+"</span>":"")
+  const rows=kept.map(x=>"<button class='ft-row' data-open-ref='"+esc(x.ref)+"'>"
+   +(x.heRef?"<span class='h he'>"+esc(x.heRef)+"</span> ":"")+"<span class='t'>"+esc(x.ref)+"</span>"
    +(x.snippet?"<div class='snip"+(x.lang==="he"?" he":"")+"'>"+snippetHTML(x.snippet)+"</div>":"")
    +"<div class='ver'>"+(x.lang==="he"?"Hebrew":"English")+" · "+esc(x.version)+"</div></button>").join("");
   const head=start===0?"<div class='block-head' style='margin-top:22px'><h2>Inside seforim</h2><span>Approved only</span></div>"
@@ -1509,7 +1687,7 @@ async function shareSeforim(title,url){
  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
  await copyText(text);toast("Link copied. WhatsApp opened.");
 }
-$("shareHomeBtn").onclick=()=>shareSeforim("","https://sefaria-kosher.web.app");
+
 window.KS={filterSearchHits:filterSearchHits,allAuthors:allAuthors,authorBooks:authorBooks};
 /* Continuous scroll */
 $("keepReading").onclick=()=>appendNext();

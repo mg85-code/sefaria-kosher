@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name Kosher Sefaria Filter
-// @version 4.0
+// @version 5.0
 // @description Hides non-approved seforim on Sefaria. Allowlist only.
 // @match https://www.sefaria.org/*
 // @match https://sefaria.org/*
@@ -101,11 +101,11 @@ function notice(){
  if(document.getElementById("kosher-filter-notice"))return;
  var d=document.createElement("div");d.id="kosher-filter-notice";
  d.innerHTML="<div><div style='font-size:30px;margin-bottom:12px'>Not in kosher list</div>"
-  +"<div style='font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#756a57;max-width:420px'>This sefer or version is hidden by the Kosher Sefaria Filter.</div>"
+  +"<div style='font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#6f675c;max-width:420px'>This sefer or version is hidden by the Kosher Sefaria Filter.</div>"
   +"<div style='margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap'>"
-  +"<button id='kf-back' style='border:1px solid #d8cbb2;background:#fffdf7;border-radius:999px;padding:11px 20px;font-weight:700;cursor:pointer'>Go back</button>"
-  +"<a href='https://sefaria-kosher.web.app' style='background:#17283d;color:#f5efe3;border-radius:999px;padding:11px 20px;font-weight:700;text-decoration:none;font-family:Arial,sans-serif;font-size:14px'>Open clean Seforim</a></div></div>";
- d.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#f5efe3;color:#17283d;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font:20px Georgia,serif";
+  +"<button id='kf-back' style='border:1px solid #d8d0c0;background:#fdfcf8;border-radius:2px;padding:11px 20px;font-weight:700;cursor:pointer'>Go back</button>"
+  +"<a href='https://sefaria-kosher.web.app' style='background:#1c1a17;color:#fdfcf8;border-radius:2px;padding:11px 20px;font-weight:700;text-decoration:none;font-family:Arial,sans-serif;font-size:14px'>Open clean Seforim</a></div></div>";
+ d.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#fdfcf8;color:#1c1a17;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font:20px Georgia,serif";
  (document.body||document.documentElement).appendChild(d);
  var b=document.getElementById("kf-back");
  if(b)b.onclick=function(){history.back()};

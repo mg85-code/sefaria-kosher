@@ -2,14 +2,17 @@
 
 Live: https://sefaria-kosher.web.app
 
-A filtered front door to Sefaria. Text is shown live from Sefaria, not copied.
+Sefaria, only kosher seforim. Text is shown live from Sefaria, not copied.
 Only approved kosher seforim appear in browse, search, text, commentaries, and links.
 
-v4 adds full-text search inside approved seforim (hard title and version
-filter), continuous scroll, commentary English where a Metsudah version
-exists, author pages, Today checkmarks and streak, Saved tags, History,
-Settings, Help, a Download page, and a WhatsApp share card
-(`og-image.png`, 1200x630, source `og-image.svg`).
+v5 is the printed-sefer design: paper white, ink, burgundy binding accent,
+Hebrew first everywhere, simple home (Continue, search, Today, Library),
+plain text nav, real desktop layout, labeled Done checkmarks, and faster
+debounced/cached search. It keeps full-text search inside approved seforim
+(hard title and version filter), continuous scroll, commentary English
+where a Metsudah version exists, author pages, Today checkmarks and streak,
+Saved tags, History, Settings, Help, a Download page with the Android APK,
+and a WhatsApp share card (`og-image.png`, 1200x630, source `og-image.svg`).
 
 Also included: a Chrome filter for the original Sefaria site, in `filter/`.
 It keeps the original Sefaria pages and hides what is not on the approved list.

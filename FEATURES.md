@@ -124,3 +124,26 @@ Metsudah English is provisional, pending Mendel approval.
 4. Account and sync across devices (saved, notes, highlights, place, streak).
 5. Chrome Web Store listing for one-press filter install.
 6. Swipe between sections; richer author bios from approved sources only.
+
+## Done in v5 (audit fix list, Mendel approved "do it all")
+- Printed-sefer design on every screen: paper white, ink, burgundy binding
+  accent, double rules, Hebrew masthead first, underlined search, contents
+  rows with dotted leaders, burgundy verse numbers, plain text nav. No pills,
+  icon tiles, hero, or cream/navy/gold classic AI look.
+- Stranger-simple home: Continue, search, Today, Library. Authors, History,
+  Settings, Get app, Help, and Share live in More. Plain words:
+  "Sefaria, only kosher seforim."
+- Hebrew-first names in masthead, headings, Today, Library, search
+  suggestions and results, browse, contents, reader title, authors, history,
+  and full-text results. English second.
+- Reader clarity: Tools renamed Reading, Today checkmark labeled Done,
+  search examples and all tap targets 44px or more, sheet and drawer slide.
+- Desktop and tablet: top text nav instead of phone bottom nav, home with
+  Today and a sticky Library side column, wider reader column, two-column
+  browse. Not a stretched phone column.
+- Speed: search suggestions debounced 160ms with a result cache, browse
+  search debounced, next section prefetched when idle, text responses cached
+  in memory, index and Today cached on device, service worker cache v5.
+- WhatsApp card, icons, manifest, filter popup, and APK splash/theme redone
+  in the printed-sefer style. APK version 5 (5.0), same signing key and
+  package, hosted at /dl/kosher-sefaria.apk.

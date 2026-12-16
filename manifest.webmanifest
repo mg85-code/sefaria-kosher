@@ -1,12 +1,12 @@
 {
  "name": "Seforim \u00b7 Kosher Sefaria",
  "short_name": "Seforim",
- "description": "Sefaria filtered to approved kosher seforim only.",
+ "description": "Sefaria, only kosher seforim.",
  "start_url": ".",
  "scope": ".",
  "display": "standalone",
- "background_color": "#f5efe3",
- "theme_color": "#17283d",
+ "background_color": "#fdfcf8",
+ "theme_color": "#6d2230",
  "icons": [
   {
    "src": "icon-192.png",

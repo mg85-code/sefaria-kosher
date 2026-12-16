@@ -1,7 +1,7 @@
 {
  "manifest_version": 3,
  "name": "Kosher Sefaria Filter",
- "version": "5.0",
+ "version": "6.0",
  "description": "Hides non-approved seforim on Sefaria. Allowlist only.",
  "action": {
   "default_popup": "popup.html",

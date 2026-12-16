@@ -147,3 +147,33 @@ Metsudah English is provisional, pending Mendel approval.
 - WhatsApp card, icons, manifest, filter popup, and APK splash/theme redone
   in the printed-sefer style. APK version 5 (5.0), same signing key and
   package, hosted at /dl/kosher-sefaria.apk.
+
+## Done in v6 (Mendel: v5 unclear, like original Sefaria)
+- Clear Sefaria-like design: white cards, teal actions, category color bars,
+  bottom nav with icons and labels, one main action per screen, short labels,
+  no extra words. Home asks "What do you want to learn?" with Search first,
+  then Today, then Library.
+- Source audit Dec 16, 2026: approved 2,155 -> 5,680 of 6,677 titles.
+  Classic kosher categories wrongly excluded are back: Tanach Rishonim and
+  Acharonim (Ibn Ezra, Rabbeinu Bahya, Ralbag, Chatam Sofer...), Mishnah
+  Acharonim, Bavli and Yerushalmi Acharonim, Mishneh Torah and Shulchan
+  Arukh nos'ei keilim (Magen Avraham, Kesef Mishneh...), Tur and its
+  commentaries, Chassidus other works (Bnei Yissaschar...), Responsa
+  Rishonim and Acharonim, Halacha Acharonim, classic liturgy and mussar.
+  Held out for Mendel: Shadal, Reggio, Rav Kook Shabbat HaAretz, Koren and
+  Linear siddurim, Sacks, Machzor Yom Ha'atzmaut, Flames of Faith,
+  Sha'arei Torat guides, Modern Responsa, Zohar/Kabbalah, Modern Orthodox.
+  Suspicious-title scan of approved list: zero Sacks/Steinsaltz/JPS/Reform/
+  Conservative/Koren.
+- Translation selector in reader: Hebrew text and English translation
+  dropdowns, approved versions only, choice remembered per sefer, clear
+  note when only one approved English (Metsudah) or none. JPS and blocked
+  versions never listed.
+- New: swipe left/right between sections, search filter chips by category,
+  Daily plans page, Topics page from approved seforim only, author search,
+  Saved folders (was tags), Backup export/import and notes export.
+- Accessibility: focus outlines, 44px targets, reduced motion, night mode,
+  text size, RTL Hebrew, plain empty/loading/error states.
+- Account sync not faked: Backup export/import instead. Transliteration and
+  audio: no approved source verified, not added.
+- Icons, WhatsApp card, APK v6 same signing key, filter v6 zip in repo.

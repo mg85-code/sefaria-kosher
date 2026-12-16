@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name Kosher Sefaria Filter
-// @version 5.0
+// @version 6.0
 // @description Hides non-approved seforim on Sefaria. Allowlist only.
 // @match https://www.sefaria.org/*
 // @match https://sefaria.org/*
@@ -17,8 +17,8 @@
 (function(global){
 "use strict";
 var BLOCKED=[/jps/i,/jewish publication society/i,/gender-sensitive/i,/steinsaltz/i,/sacks/i,/reform/i,/conservative/i,/egalitarian/i,/mishkan t/i,/etz hayim/i,/open orthodox/i,/chovevei/i,/yct\b/i,/drisha/i,/hadar(?! zekenim)/i,/kabbalah/i,/sheets?\b/i,/everett fox/i,/contemporary torah/i,/modernized tanakh/i,/jewish english torah/i,/philosophical tanakh/i];
-var BLOCKED_CATS=["Kabbalah","Second Temple","Reference","Responsa"];
-var APPROVED_TITLES=new Set(["Tanya","Torah Ohr","Likkutei Torah","Derekh Mitzvotekha","Kuntres HaHitpa'alut","The Gate of Unity","Mesillat Yesharim","Orchot Tzadikim","Sha'arei Teshuvah","Cheshbon HaNefesh","Shemirat HaLashon","Pele Yoetz","Kitzur Shulchan Arukh","Ben Ish Hai","Arukh HaShulchan","Arukh HaShulchan HeAtid","Chayyei Adam","Chokhmat Adam","Halakhot Gedolot","Piskei Recanati","Siddur Ashkenaz","Siddur Sefard","Siddur Edot HaMizrach","Weekday Siddur Chabad","Pesach Haggadah","Pesach Haggadah Edot Hamizrah","Duties of the Heart","Kuzari","Eight Chapters","Sefat Emet","Degel Machaneh Ephraim","Mei HaShiloach","Kedushat Levi","Noam Elimelekh","Mishnah Berurah","Ahavat Chesed","Chafetz Chaim","Shev Shmateta","Ta'amei HaMinhagim","Mateh Efrayim","Keset HaSofer","Maaseh Rav"]);
+var BLOCKED_CATS=["Kabbalah","Second Temple","Reference"];
+var APPROVED_TITLES=new Set(["Tanya","Torah Ohr","Likkutei Torah","Derekh Mitzvotekha","Kuntres HaHitpa'alut","The Gate of Unity","Mesillat Yesharim","Orchot Tzadikim","Sha'arei Teshuvah","Cheshbon HaNefesh","Shemirat HaLashon","Pele Yoetz","Kitzur Shulchan Arukh","Ben Ish Hai","Arukh HaShulchan","Arukh HaShulchan HeAtid","Chayyei Adam","Chokhmat Adam","Halakhot Gedolot","Piskei Recanati","Siddur Ashkenaz","Siddur Sefard","Siddur Edot HaMizrach","Weekday Siddur Chabad","Pesach Haggadah","Pesach Haggadah Edot Hamizrah","Duties of the Heart","Kuzari","Eight Chapters","Sefat Emet","Degel Machaneh Ephraim","Mei HaShiloach","Kedushat Levi","Noam Elimelekh","Mishnah Berurah","Ahavat Chesed","Chafetz Chaim","Shev Shmateta","Ta'amei HaMinhagim","Mateh Efrayim","Keset HaSofer","Maaseh Rav","Akdamut Milin","Birkat Hamazon","Hallel","Kabbalat Shabbat","Kinnot for Tisha B'Av (Ashkenaz)","Perek Shirah","Tikkun HaKlali","Ma'avar Yabbok","Leshon Chakhamim","Ma'aneh Lashon Chabad","Seder Ma'amadot","Hadran","Hadran for Tanakh","Ketubah Text","Yizkor","Seder Tisha B'Av (Edot HaMizrach)","Ohr HaTzafun","Chovat HaTalmidim","Sichot Avodat Levi","Ma'amar Mezakeh HaRabim","Tur"]);
 var APPROVED_PREFIXES=["Rashi on","Rashbam on","Ramban on","Sforno on","Or HaChaim on","Malbim on","Ba'al HaTurim on","Kli Yakar on","Alshekh on","Rav Hirsch on","Chizkuni on","Radak on","Abarbanel on","Da'at Zekenim on","Hadar Zekenim on","Meshech Chochmah","Haamek Davar","Bartenura on","Rambam on Mishnah","Tosafot Yom Tov on","Ikar Tosafot Yom Tov on","Yachin on","Boaz on","Rashi on Berakhot","Tosafot on","Ritva on","Rashba on","Ran on","Meiri on","Maharsha on","Maharam on","Pnei Yehoshua on","Magen Avraham on","Turei Zahav on","Siftei Kohen on","Be'er Hetev on","Mishnah Berurah on","Ateret Zekenim on","Beit Yosef on","Darkhei Moshe on","Bayit Chadash on","Perishah on","Derishah on","Onkelos","Targum Jonathan on","Pnei Moshe on","Korban HaEdah on","Mareh HaPanim on"];
 var BASE_TITLES=/^(Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|I Samuel|II Samuel|I Kings|II Kings|Isaiah|Jeremiah|Ezekiel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Psalms|Proverbs|Job|Song of Songs|Ruth|Lamentations|Ecclesiastes|Esther|Daniel|Ezra|Nehemiah|I Chronicles|II Chronicles|Mishnah .+|Tosefta .+|Jerusalem Talmud .+|Berakhot|Shabbat|Eruvin|Pesachim|Yoma|Sukkah|Beitzah|Rosh Hashanah|Taanit|Megillah|Moed Katan|Chagigah|Yevamot|Ketubot|Nedarim|Nazir|Sotah|Gittin|Kiddushin|Bava Kamma|Bava Metzia|Bava Batra|Sanhedrin|Makkot|Shevuot|Avodah Zarah|Horayot|Zevachim|Menachot|Chullin|Bekhorot|Arakhin|Temurah|Keritot|Meilah|Tamid|Middot|Kinnim|Niddah|Mishneh Torah.*|Shulchan Arukh.*|Tur.*|Siddur (Ashkenaz|Sefard|Edot HaMizrach).*|Bereshit Rabbah.*|Shemot Rabbah.*|Vayikra Rabbah.*|Bamidbar Rabbah.*|Devarim Rabbah.*|Shir HaShirim Rabbah.*|Ruth Rabbah.*|Esther Rabbah.*|Kohelet Rabbah.*|Eikhah Rabbah.*|Mekhilta.*|Sifra.*|Sifrei.*)$/;
 function blockedText(s){return BLOCKED.some(function(r){return r.test(s||"")});}
@@ -53,6 +53,18 @@ function isApprovedTitle(title,cats){
   if(a==="Liturgy"&&b==="High Holidays"&&!/Sacks|Koren/i.test(title))return true;
   if(a==="Liturgy"&&b==="Piyutim")return true;
   if(a==="Jewish Thought"&&(b==="Rishonim"||b==="Acharonim"))return true;
+  /* v6 audit: classic kosher categories wrongly excluded */
+  if(a==="Tanakh"&&(b==="Rishonim on Tanakh"||b==="Acharonim on Tanakh")&&c!=="Shadal"&&c!=="Reggio")return true;
+  if(a==="Mishnah"&&b==="Acharonim on Mishnah")return true;
+  if(a==="Talmud"&&c==="Acharonim on Talmud"&&!/Sha'arei Torat/.test(title))return true;
+  if(a==="Talmud"&&c==="Commentary on Minor Tractates")return true;
+  if(a==="Talmud"&&b==="Yerushalmi"&&c==="Commentary"&&!/Sha'arei Torat/.test(title))return true;
+  if(a==="Halakhah"&&b==="Mishneh Torah"&&c==="Commentary")return true;
+  if(a==="Halakhah"&&b==="Shulchan Arukh"&&c==="Commentary")return true;
+  if(a==="Halakhah"&&b==="Tur")return true;
+  if(a==="Halakhah"&&b==="Acharonim"&&!/Treasures Hidden|Shabbat HaAretz/.test(title))return true;
+  if(a==="Chasidut"&&b==="Other Chasidut Works"&&title!=="Flames of Faith")return true;
+  if(a==="Responsa"&&(b==="Rishonim"||b==="Acharonim"))return true;
   return false;
  }
  return false;

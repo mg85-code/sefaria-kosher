@@ -659,7 +659,8 @@ body.mode-sub .block-head{display:none}
 .pill,.chipbtn,.go,.bigbtn{font-family:inherit}
 .catcard{border-top:1px solid var(--line2)!important}
 .transbar{margin-top:22px}
-.today-card{padding:16px 18px}.today-card .k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}.today-card .h{font-size:20px}.today-card .s{margin-top:2px}
+.today-card{padding:16px 18px}.today-card .k{font-size:11px;letter-spacing:.4px;max-width:72%}.today-card .h{font-size:20px}.today-card .s{margin-top:2px}
+.rowitem .chev{display:none}.viewhead .kicker{display:none}.viewhead{padding-top:18px}
 </style>
 </head>
 <body data-lang="both">
@@ -1738,7 +1739,7 @@ function openSavedPage(){
      +"</button><input class='taginput' placeholder='Folder name' data-taginput='"+esc(r)+"' aria-label='Add tag for "+esc(r)+"'>"
      +"<button class='chipbtn' data-removesaved='"+esc(r)+"'>Remove</button></div>").join("")+"</div>"
    +(shown.length?"":"<div class='msg'>Nothing with this tag.</div>")
-  :"<div class='msg'>Nothing saved yet.<div class='sub'>Press Save while reading, then add tags here.</div></div>");
+  :"<div class='msg'>Nothing saved yet.<div class='sub'>Press Save while reading.</div></div>");
  $("pageBody").querySelectorAll("[data-tagfilter]").forEach(b=>b.onclick=()=>{savedFilter=b.dataset.tagfilter;openSavedPage()});
  $("pageBody").querySelectorAll("[data-taginput]").forEach(inp=>{
   inp.onkeydown=e=>{
@@ -2055,7 +2056,7 @@ function routeV6(){
  if(h==="#/backup"){openBackup();return true}
  return false;
 }
-window.addEventListener("hashchange",()=>routeV6());
+window.addEventListener("hashchange",()=>{routeV6();if(location.hash==="#/savedpage")document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav==="saved"))});
 setTimeout(()=>routeV6(),1200);
 /* authors search */
 const _openAuthors=openAuthors;

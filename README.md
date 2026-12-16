@@ -17,7 +17,7 @@ It keeps the original Sefaria pages and hides what is not on the approved list.
 - Sheets are blocked.
 
 ## Files
-- `index.html` and `allowlist.js`: the platform. GitHub Pages can serve this folder as is.
+- `index.html`, `allowlist.js`, `manifest.webmanifest`, `sw.js`, icons: the platform (installable PWA). GitHub Pages can serve this folder as is.
 - `filter/`: Chrome extension and userscript for sefaria.org. See `filter/INSTALL.txt`.
 - `allowlist.js`: the shared approved list. Platform and filter use the same rules.
 - `FEATURES.md`: feature parity checklist, done, partial, blocked, later.

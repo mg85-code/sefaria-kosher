@@ -28,6 +28,31 @@ Metsudah English is provisional, pending Mendel approval.
 - Index cached on device for faster repeat opens
 - Filter extension: hides blocked links, search results, version items, Sheets; blocked page with way back; popup
 
+
+## Done in v3 (ease and convenience)
+- Continue first on Home, one tap back to exact ref and line; place saved per sefer while scrolling
+- Bottom nav frozen on phone: Home, Library, Today, Saved; big tap targets (44px), focus rings
+- Live search suggestions as you type, approved only: titles, Hebrew, aliases, exact ref (Bereshis 1:1)
+- Recent searches chips; clear search button; keyboard arrows/Enter/Escape in suggestions
+- Forgiving spelling: Bereshis/Bereishit, Brachos/Berakhot, Shabbos/Shabbat and more aliases
+- Today cached for instant open, first items prefetched when idle
+- Reader: sticky Back/Contents/Save bar, reading progress bar, big sticky Previous/Next on phone
+- Tap verse/Gemara line: commentary bottom sheet over the page, close and you are exactly where you were
+- Contents drawer over reader, no losing your place; Start reading becomes Continue when a place is saved
+- Back uses real history; deep links for ref, contents, library, today, saved; scroll restored
+- PWA: installable, manifest and icons, service worker caches shell and Sefaria responses, last-read text offline
+- Library subcategory chips show counts; Saved gives a clear message when empty; toast on save
+- Filter v3: popup shows On status, one-press clean Seforim or filtered Sefaria, simpler install/update steps
+
+## Still needs tons of work (honest, in order)
+1. Full text search inside seforim, only with proven strict filtering of every result and version
+2. More approved English translations and commentary English, after approval and license check
+3. Continuous scroll into next chapter/daf, and swipe between sections
+4. Account and sync across devices (saved, notes, highlights, place)
+5. Author pages and topics rebuilt from approved seforim only
+6. Chrome Web Store listing so the filter installs in one press, no Developer mode
+7. Real-device testing on Mendel phone, and live Sefaria API retest when rate limit clears
+
 ## Partial
 - Full text search inside seforim: not used yet. Search is titles, Hebrew titles, aliases, and places.
   Reason: strict filtering of every result and version needs more testing.

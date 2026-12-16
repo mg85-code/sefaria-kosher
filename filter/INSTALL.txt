@@ -1,12 +1,14 @@
-Kosher Sefaria Filter v2 - install on computer Chrome
+Kosher Sefaria Filter v3 - install on computer Chrome (2 minutes)
 
 1. Unzip kosher-sefaria-filter.zip.
 2. In Chrome, open chrome://extensions
 3. Turn on Developer mode (top right).
 4. Press Load unpacked.
 5. Choose the unzipped filter folder.
-6. Open sefaria.org. Non-approved seforim, versions, and Sheets are hidden or blocked.
-7. Press the extension icon any time to open the clean Seforim platform.
+Done. Open sefaria.org - non-approved seforim, versions, and Sheets are hidden or blocked.
+Press the extension icon any time: it shows the filter is On, and opens clean Seforim in one press.
+
+Updating: unzip the new file over the old folder, then press the reload arrow on chrome://extensions.
 
 Phone: Chrome on Android does not allow extensions like this. Use the clean platform on phone:
 https://sefaria-kosher.web.app

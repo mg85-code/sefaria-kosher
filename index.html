@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Seforim. A filtered front door to Sefaria. Only approved kosher seforim.">
+<title>Seforim · Kosher Sefaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#f5efe3;--paper:#fffdf7;--paper2:#fbf6ea;--ink:#17283d;--muted:#756a57;
+ --line:#e2d5ba;--line2:#efe5cf;--gold:#a97c24;--goldsoft:#f3e7c8;--navy:#17283d;
+ --shadow:0 10px 34px rgba(74,56,20,.10);--radius:20px;--fs:1;
+}
+html[data-theme="night"]{
+ --bg:#12161d;--paper:#1a2029;--paper2:#1f2733;--ink:#f0e9da;--muted:#a99f8a;
+ --line:#333d4c;--line2:#29323f;--gold:#d3a94f;--goldsoft:#2c2a20;--navy:#f0e9da;
+ --shadow:0 10px 34px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.he{font-family:"Noto Serif Hebrew","Times New Roman",serif}
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.topbar-in{max-width:1040px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:700;letter-spacing:.2px;padding:4px 2px}
+.brand small{display:block;font-family:Arial,sans-serif;font-size:10px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);margin-top:1px}
+.top-actions{display:flex;gap:8px}
+.chipbtn{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+.chipbtn:active{transform:scale(.97)}
+.wrap{max-width:1040px;margin:0 auto;padding:26px 18px 70px}
+.hero{text-align:center;padding:22px 6px 8px}
+.hero .kicker{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(44px,9vw,68px);line-height:1.02;margin:10px 0 8px;font-weight:600}
+.hero p{margin:0 auto;color:var(--muted);font-size:16px;line-height:1.55;max-width:520px}
+.rule{width:52px;height:3px;border-radius:3px;background:var(--gold);margin:20px auto 24px}
+.searchbox{max-width:680px;margin:0 auto}
+.searchrow{display:flex;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:var(--shadow)}
+.searchrow input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 16px;font-size:17px;text-align:center}
+.searchrow input::placeholder{color:var(--muted)}
+.go{background:var(--navy);color:var(--bg);border-radius:999px;padding:10px 22px;font-weight:700;font-size:15px}
+html[data-theme="night"] .go{background:var(--gold);color:#17130a}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin-top:12px;line-height:1.6}
+.hint button{color:var(--gold);font-weight:700;padding:2px 3px;text-decoration:underline;text-underline-offset:3px}
+section.block{margin-top:38px}
+.block-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:0 2px 14px}
+.block-head h2{font-family:Georgia,serif;font-size:25px;margin:0;font-weight:600}
+.block-head span{color:var(--muted);font-size:13px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:left;box-shadow:0 2px 10px rgba(74,56,20,.04);transition:border-color .15s,transform .15s;width:100%}
+.card:hover{border-color:var(--gold)}
+.card:active{transform:scale(.99)}
+.card .t{font-family:Georgia,serif;font-size:20px;font-weight:600;line-height:1.25}
+.card .h{font-size:19px;color:var(--gold);margin-top:3px}
+.card .s{color:var(--muted);font-size:13px;line-height:1.5;margin-top:7px}
+.card .k{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.catcard{text-align:center;padding:22px 12px}
+.catcard .t{font-size:21px}
+.catcard .h{font-size:17px}
+.catcard .s{margin-top:5px}
+.continue-card{background:linear-gradient(135deg,var(--paper),var(--goldsoft));text-align:center;padding:24px}
+.continue-card .t{font-size:26px}
+.rows{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.rowitem{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;border-bottom:1px solid var(--line2)}
+.rowitem:last-child{border-bottom:0}
+.rowitem:hover{background:var(--paper2)}
+.rowitem .main{flex:1;min-width:0}
+.rowitem .t{font-family:Georgia,serif;font-size:19px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rowitem .s{color:var(--muted);font-size:12.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rowitem .h{font-size:19px;color:var(--gold);text-align:right;max-width:42%}
+.rowitem .chev{color:var(--muted);font-size:20px}
+.note{color:var(--muted);font-size:13px;line-height:1.65;text-align:center;margin:20px auto;max-width:620px}
+.msg{text-align:center;padding:44px 16px;font-family:Georgia,serif;font-size:21px;line-height:1.5}
+.msg .sub{font-family:Arial,sans-serif;font-size:14px;color:var(--muted);margin-top:8px}
+.skel{height:74px;border-radius:var(--radius);background:linear-gradient(100deg,var(--paper2) 40%,var(--goldsoft) 50%,var(--paper2) 60%);background-size:200% 100%;animation:sh 1.2s infinite;margin:12px 0}
+@keyframes sh{to{background-position:-200% 0}}
+.viewhead{text-align:center;padding:14px 4px 4px}
+.viewhead .kicker{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.viewhead h2{font-family:Georgia,serif;font-size:clamp(32px,7vw,46px);margin:8px 0 4px;font-weight:600;line-height:1.12}
+.viewhead .h{font-size:25px;color:var(--gold)}
+.toolbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.pill{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600}
+.pill.primary{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+html[data-theme="night"] .pill.primary{background:var(--gold);color:#17130a;border-color:var(--gold)}
+.pill:disabled{opacity:.38;cursor:default}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:600}
+.chip.on{background:var(--goldsoft);border-color:var(--gold);color:var(--ink)}
+.within{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:13px 18px;font-size:16px;text-align:center;outline:0;margin-bottom:14px}
+details.toc{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);margin:10px 0;overflow:hidden}
+details.toc>summary{list-style:none;cursor:pointer;padding:17px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;font-family:Georgia,serif;font-size:19px;font-weight:600}
+details.toc>summary::-webkit-details-marker{display:none}
+details.toc>summary .h{color:var(--gold);font-size:18px;font-weight:500}
+details.toc .inside{padding:2px 14px 16px}
+.secgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.secbtn{border:1px solid var(--line);background:var(--paper2);border-radius:13px;padding:12px 4px;font-size:16px;font-weight:600;text-align:center}
+.secbtn:hover{border-color:var(--gold)}
+.seclabel{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;text-align:center;margin:10px 0}
+.reader-sheet{background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:10px clamp(16px,4vw,42px);margin-top:8px}
+.controls{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:14px 0 4px}
+.segctl{display:flex;background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:4px}
+.segctl button{border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;color:var(--muted)}
+.segctl button.on{background:var(--navy);color:var(--bg)}
+html[data-theme="night"] .segctl button.on{background:var(--gold);color:#17130a}
+.fontctl{display:flex;align-items:center;gap:2px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px}
+.fontctl button{width:38px;height:34px;border-radius:999px;font-weight:700}
+.tap-hint{text-align:center;color:var(--muted);font-size:12.5px;margin:10px 0 2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,38px);padding:18px 6px;border-bottom:1px solid var(--line2);cursor:pointer;border-radius:12px}
+.seg:last-child{border-bottom:0}
+.seg:hover{background:var(--paper2)}
+.seg.sel{background:var(--goldsoft)}
+.seg .en{line-height:1.72;font-size:calc(16.5px*var(--fs));font-family:Georgia,serif}
+.seg .heb{direction:rtl;text-align:right;line-height:1.95;font-size:calc(21px*var(--fs))}
+.seg .num{display:inline-block;color:var(--gold);font-family:Arial,sans-serif;font-size:11px;font-weight:700;vertical-align:super;margin:0 5px}
+body[data-lang="he"] .seg,body[data-lang="en"] .seg{grid-template-columns:1fr}
+body[data-lang="he"] .seg .en{display:none}
+body[data-lang="en"] .seg .heb{display:none}
+body[data-lang="he"] .seg .heb,body[data-lang="en"] .seg .en{max-width:720px;margin:0 auto;width:100%}
+.comm-panel{background:var(--paper2);border:1px solid var(--line);border-radius:18px;padding:18px;margin:4px 0 16px}
+.comm-panel h3{font-family:Georgia,serif;text-align:center;margin:2px 0 12px;font-size:20px}
+.comm-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.comm-body{line-height:1.85}
+.comm-body .heb{direction:rtl;text-align:right;font-size:calc(19px*var(--fs));margin:10px 0}
+.comm-body .en{font-family:Georgia,serif;font-size:calc(15.5px*var(--fs));margin:10px 0}
+.prevnext{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.prevnext button{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;font-weight:700;font-size:16px}
+.prevnext button:disabled{opacity:.38}
+.foot{color:var(--muted);font-size:12.5px;line-height:1.7;text-align:center;margin-top:44px}
+body[data-layout="stacked"] .seg{grid-template-columns:1fr}
+body[data-layout="stacked"] .seg .heb{order:-1}
+[hidden]{display:none!important}
+@media print{.topbar,.toolbar,.controls,.prevnext,.tap-hint,.comm-panel,.foot{display:none!important}body{background:#fff}.reader-sheet{border:0;box-shadow:none}.wrap{padding:0}}
+@media(max-width:640px){
+ .wrap{padding:18px 14px 60px}
+ .grid3{grid-template-columns:repeat(2,1fr)}
+ .hero{padding-top:12px}
+ .seg{gap:14px;padding:15px 2px}
+ .seg .heb{font-size:calc(19px*var(--fs))}
+ .seg .en{font-size:calc(14.5px*var(--fs))}
+ .rowitem .h{display:none}
+ .brand small{display:none}
+}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)} .grid3{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body data-lang="both">
+<div class="topbar"><div class="topbar-in">
+ <button class="brand" id="brandBtn">Seforim<small>Kosher Sefaria</small></button>
+ <div class="top-actions">
+  <button class="chipbtn" id="themeBtn">Night</button>
+  <button class="chipbtn" id="homeBtn">Home</button>
+ </div>
+</div></div>
+<main class="wrap">
+
+<div id="homeView">
+ <div class="hero">
+  <div class="kicker">Only approved kosher seforim</div>
+  <h1>Seforim</h1>
+  <p>A filtered front door to Sefaria. Text live from Sefaria.</p>
+  <div class="rule"></div>
+  <form class="searchbox" id="searchForm">
+   <div class="searchrow">
+    <input id="q" placeholder="Search a sefer or place" aria-label="Search approved seforim" autocomplete="off">
+    <button class="go" type="submit">Go</button>
+   </div>
+   <div class="hint">Try <button type="button" data-ex="Bereshis 1:1">Bereshis 1:1</button> · <button type="button" data-ex="Brachos 2a">Brachos 2a</button> · <button type="button" data-ex="Tanya">Tanya</button> · <button type="button" data-ex="תהילים">תהילים</button></div>
+  </form>
+ </div>
+ <div id="searchResults"></div>
+ <section class="block" id="continueBlock" hidden>
+  <div class="block-head"><h2>Continue</h2><span>Where you left off</span></div>
+  <div id="continueBox"></div>
+ </section>
+ <section class="block" id="todayBlock" hidden>
+  <div class="block-head"><h2>Today</h2><span id="todayDate"></span></div>
+  <div class="grid" id="todayGrid"></div>
+ </section>
+ <section class="block">
+  <div class="block-head"><h2>Start here</h2><span>Approved only</span></div>
+  <div class="grid" id="startGrid"><div class="skel"></div><div class="skel"></div></div>
+ </section>
+ <section class="block">
+  <div class="block-head"><h2>Library</h2><span id="libCount"></span></div>
+  <div class="grid3" id="cats"></div>
+ </section>
+ <section class="block" id="savedBlock" hidden>
+  <div class="block-head"><h2>Saved</h2><span>On this device</span></div>
+  <div class="rows" id="savedRows"></div>
+ </section>
+ <div class="note">Nothing unapproved appears in search. English, where shown, is Metsudah for now, pending approval. Otherwise Hebrew only.</div>
+</div>
+
+<div id="browseView" hidden>
+ <div class="toolbar"><button class="pill" data-back>Back</button></div>
+ <div class="viewhead"><div class="kicker">Library</div><h2 id="browseTitle"></h2><div class="h he" id="browseHe"></div><div class="rule"></div></div>
+ <input class="within" id="browseQ" placeholder="Search in this section" aria-label="Search in this section">
+ <div class="chips" id="browseChips"></div>
+ <div class="rows" id="browseRows"></div>
+ <div class="toolbar"><button class="pill" id="browseMore" hidden>Show more</button></div>
+</div>
+
+<div id="contentsView" hidden>
+ <div class="toolbar"><button class="pill" data-back>Back</button><button class="pill primary" id="startReadingBtn">Start reading</button></div>
+ <div class="viewhead"><div class="kicker">Contents</div><h2 id="contentsTitle"></h2><div class="h he" id="contentsHe"></div><div class="rule"></div></div>
+ <div id="contentsBody"><div class="skel"></div><div class="skel"></div></div>
+</div>
+
+<div id="readerView" hidden>
+ <div class="toolbar">
+  <button class="pill" data-back>Back</button>
+  <button class="pill" id="contentsBtn">Contents</button>
+  <button class="pill" id="saveBtn">Save</button>
+ </div>
+ <div class="viewhead"><h2 id="refTitle"></h2><div class="h he" id="heTitle"></div></div>
+ <div class="controls">
+  <div class="segctl" id="langCtl">
+   <button data-lang="he">Hebrew</button><button data-lang="both" class="on">Both</button><button data-lang="en">English</button>
+  </div>
+  <div class="fontctl"><button id="fontDown" aria-label="Smaller text">A−</button><button id="fontUp" aria-label="Bigger text">A+</button></div>
+ </div>
+ <div class="controls"><button class="chipbtn" id="toolsBtn">Tools</button></div>
+ <div class="controls" id="toolsRow" hidden>
+  <button class="chipbtn" id="layoutBtn">Stacked</button>
+  <button class="chipbtn" id="nikudBtn">Nikud on</button>
+  <button class="chipbtn" id="shareBtn">Share</button>
+  <button class="chipbtn" id="copyBtn">Copy place</button>
+  <button class="chipbtn" id="printBtn">Print</button>
+ </div>
+ <div class="tap-hint" id="tapHint">Tap a verse for commentaries.</div>
+ <div class="reader-sheet" id="textSheet"></div>
+ <div class="prevnext"><button id="prevBtn">Previous</button><button id="nextBtn">Next</button></div>
+ <div class="note" id="versionNote"></div>
+</div>
+
+<div class="foot">Text and links: Sefaria (sefaria.org), shown live, not copied. Version license shown with each text.<br>This filter is not made by Sefaria. · v2</div>
+</main>
+<script src="allowlist.js"></script>
+<script>
+"use strict";
+const API=new URLSearchParams(location.search).get("api")||"https://www.sefaria.org/api";
+const $=id=>document.getElementById(id);
+let INDEX=[],BYTITLE={},curRef=null,curTitle=null,curNext=null,curPrev=null,curSegRefs=[];
+let browseItems=[],browseShown=60,browseSub="All";
+const CATS=[
+ ["Tanach","תנ״ך",x=>x.cats[0]==="Tanakh"],
+ ["Mishnah","משנה",x=>x.cats[0]==="Mishnah"||x.cats[0]==="Tosefta"],
+ ["Talmud","תלמוד",x=>x.cats[0]==="Talmud"],
+ ["Halacha","הלכה",x=>x.cats[0]==="Halakhah"],
+ ["Chassidus","חסידות",x=>x.cats[0]==="Chasidut"],
+ ["Mussar","מוסר",x=>x.cats[0]==="Musar"],
+ ["Midrash","מדרש",x=>x.cats[0]==="Midrash"],
+ ["Siddur","סידור",x=>x.cats[0]==="Liturgy"],
+ ["Machshavah","מחשבה",x=>x.cats[0]==="Jewish Thought"]
+];
+const START=["Genesis","Exodus","Psalms","Mishnah Berakhot","Berakhot","Shulchan Arukh, Orach Chayim","Tanya","Mesillat Yesharim","Siddur Ashkenaz"];
+const ALIASES={bereshis:"Genesis",bereshit:"Genesis",bereishis:"Genesis",shemos:"Exodus",shemot:"Exodus",vayikra:"Leviticus",bamidbar:"Numbers",devarim:"Deuteronomy",deborim:"Deuteronomy",tehillim:"Psalms",tehilim:"Psalms",mishlei:"Proverbs",iyov:"Job",shir:"Song of Songs",eicha:"Lamentations",eichah:"Lamentations",koheles:"Ecclesiastes",kohelet:"Ecclesiastes",brachos:"Berakhot",berachos:"Berakhot",shabbos:"Shabbat",eruvin:"Eruvin",pesochim:"Pesachim",sukkos:"Sukkah",beitza:"Beitzah",beitzah:"Beitzah",megila:"Megillah",chagiga:"Chagigah",yevamos:"Yevamot",kesubos:"Ketubot",ketubos:"Ketubot",nedarim:"Nedarim",sota:"Sotah",gittin:"Gittin",kiddushin:"Kiddushin",sanhedrin:"Sanhedrin",makkos:"Makkot",shevuos:"Shevuot",horayos:"Horayot",zevachim:"Zevachim",menachos:"Menachot",chullin:"Chullin",bechoros:"Bekhorot",arachin:"Arakhin",temura:"Temurah",kerisos:"Keritot",meila:"Meilah",nida:"Niddah",rambam:"Mishneh Torah",shulchan:"Shulchan Arukh, Orach Chayim","shulchan aruch":"Shulchan Arukh, Orach Chayim","shulchan arukh":"Shulchan Arukh, Orach Chayim","orach chaim":"Shulchan Arukh, Orach Chayim","orach chayim":"Shulchan Arukh, Orach Chayim",kitzur:"Kitzur Shulchan Arukh","mishna berura":"Mishnah Berurah","mishnah berurah":"Mishnah Berurah","mesilas yesharim":"Mesillat Yesharim","mesillat yesharim":"Mesillat Yesharim",siddur:"Siddur Ashkenaz",chumash:"Genesis"};
+function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function clean(html){
+ const d=new DOMParser().parseFromString(String(html||""),"text/html");
+ d.querySelectorAll("script,iframe,style,object,embed,link,meta").forEach(e=>e.remove());
+ d.querySelectorAll("*").forEach(e=>{[...e.attributes].forEach(a=>{if(/^on/i.test(a.name)||/javascript:/i.test(a.value))e.removeAttribute(a.name)})});
+ d.querySelectorAll("a").forEach(a=>{const t=a.textContent;a.replaceWith(document.createTextNode(t))});
+ return d.body.innerHTML;
+}
+function flatten(t,out){out=out||[];if(Array.isArray(t))t.forEach(x=>flatten(x,out));else if(t!==null&&t!==undefined&&String(t).trim())out.push(String(t));return out}
+function norm(s){
+ return String(s||"").toLowerCase().normalize("NFKD").replace(/[\u0591-\u05c7]/g,"")
+  .replace(/[’'`]/g,"").replace(/[^a-z0-9\u05d0-\u05ea ]+/g," ").replace(/\s+/g," ").trim()
+  .replace(/kh/g,"ch").replace(/tz/g,"ts").replace(/ph/g,"f");
+}
+function lev(a,b){
+ if(Math.abs(a.length-b.length)>2)return 9;
+ const dp=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){let prev=dp[0];dp[0]=i;
+  for(let j=1;j<=b.length;j++){const tmp=dp[j];dp[j]=Math.min(dp[j]+1,dp[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=tmp}}
+ return dp[b.length];
+}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function readStore(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function show(view){
+ ["homeView","browseView","contentsView","readerView"].forEach(v=>$(v).hidden=v!==view);
+ window.scrollTo(0,0);
+}
+function goHome(){location.hash="";show("homeView");renderContinue();renderSaved()}
+function titleFromRef(ref){
+ const r=String(ref||"").replace(/_/g," ").trim();let best=null;
+ Object.keys(BYTITLE).forEach(t=>{if(r===t||r.startsWith(t+" ")||r.startsWith(t+",")||r.startsWith(t+":")){if(!best||t.length>best.length)best=t}});
+ if(best)return best;
+ const base=r.split(/[\s,:]/)[0];
+ return BYTITLE[base]?base:null;
+}
+function approvedRef(ref){
+ const t=titleFromRef(ref);
+ return t&&KOSHER.isApprovedTitle(t,BYTITLE[t]?BYTITLE[t].cats:[])?t:null;
+}
+async function fetchJSON(url){
+ const r=await fetch(url);
+ if(!r.ok)throw new Error("HTTP "+r.status);
+ return r.json();
+}
+async function loadIndex(){
+ const cached=readStore("ks_index_v2");
+ if(cached&&cached.items&&cached.items.length){
+  setIndex(cached.items);
+  if(Date.now()-cached.t>6*3600*1000)refreshIndex().catch(()=>{});
+  return;
+ }
+ await refreshIndex();
+}
+async function refreshIndex(){
+ const data=await fetchJSON(API+"/index");
+ const items=[];
+ (function walk(nodes,cats){
+  (nodes||[]).forEach(n=>{
+   if(n.contents)walk(n.contents,cats);
+   else if(n.title)items.push({title:n.title,heTitle:n.heTitle||"",cats:n.categories||cats||[],desc:n.enShortDesc||""});
+  });
+ })(data,[]);
+ const approved=items.filter(x=>KOSHER.isApprovedTitle(x.title,x.cats));
+ setIndex(approved);
+ store("ks_index_v2",{t:Date.now(),items:approved});
+}
+function setIndex(items){
+ INDEX=items;BYTITLE={};
+ INDEX.forEach(x=>BYTITLE[x.title]=x);
+ $("libCount").textContent=INDEX.length.toLocaleString()+" approved seforim";
+ renderCats();renderStart();
+}
+function cardHTML(x,kicker,sub){
+ return "<button class='card' data-open-title='"+esc(x.title)+"'>"
+  +(kicker?"<div class='k'>"+esc(kicker)+"</div>":"")
+  +"<div class='t'>"+esc(x.title)+"</div>"
+  +(x.heTitle?"<div class='h he'>"+esc(x.heTitle)+"</div>":"")
+  +"<div class='s'>"+esc(sub||x.cats.slice(0,2).join(" · "))+"</div></button>";
+}
+function bindCards(el){
+ el.querySelectorAll("[data-open-title]").forEach(b=>b.onclick=()=>openContents(b.dataset.openTitle));
+ el.querySelectorAll("[data-open-ref]").forEach(b=>b.onclick=()=>openRef(b.dataset.openRef));
+}
+function renderCats(){
+ $("cats").innerHTML=CATS.map((c,i)=>{
+  const n=INDEX.filter(c[2]).length;
+  return "<button class='card catcard' data-cat='"+i+"'><div class='t'>"+c[0]+"</div><div class='h he'>"+c[1]+"</div><div class='s'>"+n+" seforim</div></button>";
+ }).join("");
+ $("cats").querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>openBrowse(+b.dataset.cat));
+}
+function renderStart(){
+ const items=START.map(t=>BYTITLE[t]).filter(Boolean);
+ $("startGrid").innerHTML=items.map(x=>cardHTML(x)).join("");
+ bindCards($("startGrid"));
+}
+function renderContinue(){
+ const c=readStore("ks_continue");
+ if(!c||!c.ref||!approvedRef(c.ref)){$("continueBlock").hidden=true;return}
+ $("continueBlock").hidden=false;
+ $("continueBox").innerHTML="<button class='card continue-card' data-open-ref='"+esc(c.ref)+"'><div class='k'>Continue reading</div><div class='t'>"+esc(c.ref)+"</div>"+(c.heRef?"<div class='h he'>"+esc(c.heRef)+"</div>":"")+"</button>";
+ bindCards($("continueBox"));
+}
+function renderSaved(){
+ const s=readStore("ks_saved")||[];
+ const items=s.filter(r=>approvedRef(r));
+ $("savedBlock").hidden=!items.length;
+ $("savedRows").innerHTML=items.map(r=>rowHTML({title:r,heTitle:"",cats:[]},r)).join("");
+ bindCards($("savedRows"));
+}
+function rowHTML(x,ref){
+ const attr=ref?"data-open-ref='"+esc(ref)+"'":"data-open-title='"+esc(x.title)+"'";
+ return "<button class='rowitem' "+attr+"><span class='main'><span class='t'>"+esc(x.title)+"</span><span class='s' style='display:block'>"+esc(x.cats.join(" · "))+"</span></span>"
+  +(x.heTitle?"<span class='h he'>"+esc(x.heTitle)+"</span>":"")+"<span class='chev'>›</span></button>";
+}
+async function loadToday(){
+ try{
+  const d=await fetchJSON(API+"/calendars?timezone="+encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone||"America/New_York")+"&custom=ashkenazi");
+  const want=["Parashat Hashavua","Daf Yomi","Halakhah Yomit","Tanya Yomi","Daily Mishnah","Daily Rambam"];
+  const items=(d.calendar_items||[]).filter(x=>want.includes(x.title&&x.title.en)&&x.ref&&approvedRef(x.ref));
+  if(!items.length)return;
+  $("todayBlock").hidden=false;
+  $("todayDate").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+  $("todayGrid").innerHTML=items.map(x=>{
+   const ref=x.title.en==="Parashat Hashavua"?x.ref.split("-")[0]:x.ref;
+   return "<button class='card' data-open-ref='"+esc(ref)+"'><div class='k'>"+esc(x.title.en)+"</div><div class='t'>"+esc(x.displayValue.en||x.ref)+"</div>"
+    +(x.displayValue.he?"<div class='h he'>"+esc(x.displayValue.he)+"</div>":"")
+    +"<div class='s'>"+esc(x.ref)+"</div></button>";
+  }).join("");
+  bindCards($("todayGrid"));
+ }catch(e){}
+}
+function parseRefQuery(q){
+ const raw=q.trim().replace(/_/g," ");
+ const nq=norm(raw);
+ const candidates=[];
+ Object.entries(ALIASES).forEach(([a,t])=>{if(BYTITLE[t])candidates.push([norm(a),t])});
+ INDEX.forEach(x=>{candidates.push([norm(x.title),x.title]);if(x.heTitle)candidates.push([norm(x.heTitle),x.title])});
+ candidates.sort((a,b)=>b[0].length-a[0].length);
+ for(const [name,title] of candidates){
+  if(!name)continue;
+  if(nq===name)return null;
+  if(nq.startsWith(name+" ")){
+   const rest=nq.slice(name.length).trim();
+   const m=rest.match(/^(\d+)([ab])?(?:[:. ](\d+))?(?:\s*-\s*(\d+)(?:[:.](\d+))?)?$/);
+   if(m){
+    let ref=title+" "+m[1]+(m[2]||"");
+    if(m[3])ref+=":"+m[3];
+    if(m[4])ref+="-"+m[4]+(m[5]?":"+m[5]:"");
+    return ref;
+   }
+  }
+ }
+ return null;
+}
+function searchTitles(q){
+ const nq=norm(q);if(!nq)return[];
+ const aliasTitle=ALIASES[nq]||ALIASES[q.trim().toLowerCase()];
+ const scored=[];
+ INDEX.forEach(x=>{
+  const nt=norm(x.title),nh=norm(x.heTitle),nd=norm(x.desc);
+  let score=0;
+  if(aliasTitle===x.title)score+=120;
+  if(nt===nq||nh===nq)score+=110;
+  else if(nt.startsWith(nq)||nh.startsWith(nq))score+=80;
+  else if(nt.includes(nq)||nh.includes(nq))score+=55;
+  else{
+   const qt=nq.split(" "),tt=(nt+" "+nh).split(" ");
+   let hits=0;
+   qt.forEach(w=>{
+    if(tt.some(t=>t.startsWith(w)))hits+=22;
+    else if(w.length>=5&&tt.some(t=>lev(w,t)<=2))hits+=14;
+   });
+   score+=hits;
+   if(nd.includes(nq))score+=6;
+  }
+  if(START.includes(x.title))score+=4;
+  if(score>=14)scored.push([score,x]);
+ });
+ return scored.sort((a,b)=>b[0]-a[0]||a[1].title.localeCompare(b[1].title)).slice(0,30).map(x=>x[1]);
+}
+function doSearch(q){
+ const box=$("searchResults");
+ q=q.trim();
+ if(!q){box.innerHTML="";return}
+ const ref=parseRefQuery(q);
+ const titles=searchTitles(q);
+ let html="<section class='block'><div class='block-head'><h2>Results</h2><span>Approved only</span></div>";
+ if(ref&&approvedRef(ref)){
+  html+="<button class='card continue-card' data-open-ref='"+esc(ref)+"'><div class='k'>Open</div><div class='t'>"+esc(ref)+"</div><div class='s'>Press to read</div></button>";
+ }
+ if(titles.length)html+="<div class='rows' style='margin-top:12px'>"+titles.map(x=>rowHTML(x)).join("")+"</div>";
+ if(!ref&&!titles.length)html+="<div class='msg'>No approved sefer found.<div class='sub'>Try a name like Tanya, Brachos, or Bereshis 1.</div></div>";
+ html+="</section>";
+ box.innerHTML=html;bindCards(box);
+ box.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function openBrowse(i){
+ const c=CATS[i];
+ browseItems=INDEX.filter(c[2]).sort((a,b)=>a.title.localeCompare(b.title));
+ browseSub="All";browseShown=60;$("browseQ").value="";
+ $("browseTitle").textContent=c[0];$("browseHe").textContent=c[1];
+ const subs=["All",...new Set(browseItems.map(x=>x.cats[1]||x.cats[0]).filter(Boolean))];
+ $("browseChips").innerHTML=subs.map(s=>"<button class='chip"+(s==="All"?" on":"")+"' data-sub='"+esc(s)+"'>"+esc(s)+"</button>").join("");
+ $("browseChips").querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{
+  browseSub=b.dataset.sub;browseShown=60;
+  $("browseChips").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));
+  renderBrowse();
+ });
+ show("browseView");renderBrowse();
+}
+function renderBrowse(){
+ const q=norm($("browseQ").value);
+ let items=browseItems.filter(x=>browseSub==="All"||(x.cats[1]||x.cats[0])===browseSub);
+ if(q)items=items.filter(x=>norm(x.title+" "+x.heTitle).includes(q));
+ $("browseRows").innerHTML=items.length?items.slice(0,browseShown).map(x=>rowHTML(x)).join("")
+  :"<div class='msg'>Nothing here.<div class='sub'>Try another word.</div></div>";
+ bindCards($("browseRows"));
+ $("browseMore").hidden=items.length<=browseShown;
+ $("browseMore").textContent="Show more ("+(items.length-browseShown)+" more)";
+}
+function nodeTitle(node,lang){
+ const ts=node.titles||[];
+ const p=ts.find(t=>t.primary&&t.lang===lang)||ts.find(t=>t.lang===lang);
+ return p?p.text:"";
+}
+function firstRefFromSchema(title,schema){
+ let found=null;
+ (function walk(node,path){
+  if(found||!node)return;
+  if(node.nodeType==="JaggedArrayNode"){
+   const base=title+(path.length?", "+path.join(", "):"");
+   if(node.addressTypes&&node.addressTypes[0]==="Talmud")found=base+" 2a";
+   else if(node.depth>=2)found=base+" 1";
+   else found=base;
+   return;
+  }
+  (node.nodes||[]).forEach(child=>{
+   const t=nodeTitle(child,"en");
+   walk(child,t&&child.key!=="default"?[...path,t]:path);
+  });
+ })(schema,[]);
+ return found||title+" 1";
+}
+function sectionLabels(node){
+ const n=node.lengths&&node.lengths[0];
+ if(!n)return[];
+ if(node.addressTypes&&node.addressTypes[0]==="Talmud"){
+  const out=[];let daf=2,side="a";
+  for(let i=0;i<n;i++){out.push(daf+side);if(side==="a")side="b";else{side="a";daf++}}
+  return out;
+ }
+ return Array.from({length:n},(_,i)=>String(i+1));
+}
+function contentsHTML(title,node,path){
+ if(!node)return"";
+ if(node.nodeType==="JaggedArrayNode"){
+  const base=title+(path.length?", "+path.join(", "):"");
+  const labels=sectionLabels(node);
+  if(node.depth>=2&&labels.length){
+   const label=(node.sectionNames&&node.sectionNames[0])||"Section";
+   return "<div class='seclabel'>"+esc(label)+"</div><div class='secgrid'>"
+    +labels.map(l=>"<button class='secbtn' data-open-ref='"+esc(base+" "+l)+"'>"+esc(l)+"</button>").join("")+"</div>";
+  }
+  return "<button class='rowitem' data-open-ref='"+esc(base)+"' style='border:1px solid var(--line);border-radius:16px;background:var(--paper)'><span class='main'><span class='t'>Open</span></span><span class='chev'>›</span></button>";
+ }
+ return (node.nodes||[]).map(child=>{
+  const en=nodeTitle(child,"en"),he=nodeTitle(child,"he");
+  const childPath=en&&child.key!=="default"?[...path,en]:path;
+  if(child.nodeType==="JaggedArrayNode"&&child.depth<2){
+   const base=title+(childPath.length?", "+childPath.join(", "):"");
+   return "<button class='rowitem' data-open-ref='"+esc(base)+"' style='border:1px solid var(--line);border-radius:16px;background:var(--paper);margin:10px 0'><span class='main'><span class='t'>"+esc(en||title)+"</span></span>"+(he?"<span class='h he'>"+esc(he)+"</span>":"")+"<span class='chev'>›</span></button>";
+  }
+  return "<details class='toc'><summary><span>"+esc(en||title)+"</span>"+(he?"<span class='h he'>"+esc(he)+"</span>":"")+"</summary><div class='inside'>"
+   +contentsHTML(title,child,childPath)+"</div></details>";
+ }).join("");
+}
+let contentsFirstRef=null;
+async function openContents(title){
+ const x=BYTITLE[title];if(!x)return;
+ curTitle=title;contentsFirstRef=null;
+ $("contentsTitle").textContent=title;$("contentsHe").textContent=x.heTitle||"";
+ $("contentsBody").innerHTML="<div class='skel'></div><div class='skel'></div>";
+ show("contentsView");
+ location.hash="#/contents/"+encodeURIComponent(title);
+ try{
+  let schema=readStore("ks_schema_"+title);
+  if(!schema){
+   const d=await fetchJSON(API+"/v2/raw/index/"+encodeURIComponent(title));
+   schema=d.schema;store("ks_schema_"+title,schema);
+  }
+  contentsFirstRef=firstRefFromSchema(title,schema);
+  const about=x.desc?"<div class='note'>"+esc(x.desc)+"</div>":"";
+  $("contentsBody").innerHTML=about+contentsHTML(title,schema,[]);
+  bindCards($("contentsBody"));
+ }catch(e){
+  contentsFirstRef=title+" 1";
+  $("contentsBody").innerHTML="<div class='msg'>Contents could not load.<div class='sub'>You can still start reading.</div></div>";
+ }
+}
+let curData=null,curSegIndex=null,curLinks=[],settings=readStore("ks_settings")||{lang:"both",fs:1,theme:"day",layout:"side",nikud:true};
+function applySettings(){
+ document.body.dataset.lang=settings.lang;
+ document.body.dataset.layout=settings.layout;
+ document.documentElement.dataset.theme=settings.theme;
+ document.documentElement.style.setProperty("--fs",settings.fs);
+ $("themeBtn").textContent=settings.theme==="night"?"Day":"Night";
+ $("langCtl").querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===settings.lang));
+ store("ks_settings",settings);
+}
+function stripNikud(html){
+ const d=document.createElement("div");d.innerHTML=html;
+ const walker=document.createTreeWalker(d,NodeFilter.SHOW_TEXT);
+ let n;while(n=walker.nextNode())n.textContent=n.textContent.replace(/[\u0591-\u05c7]/g,"");
+ return d.innerHTML;
+}
+function segRefFor(i){
+ if(!curData)return curRef;
+ const sec=curData.sectionRef||curRef;
+ if(/:/.test(sec)&&!/:/.test(sec.split(" ").pop()))return sec;
+ const m=String(curRef).match(/:(\d+)(?:-|$)/);
+ if(m&&curData.ref&&curData.ref.includes("-"))return sec+":"+(parseInt(m[1],10)+i);
+ return sec+":"+(i+1);
+}
+async function openRef(ref,opts){
+ opts=opts||{};
+ ref=String(ref||"").replace(/_/g," ").trim();
+ show("readerView");
+ if(!opts.keepHash)location.hash="#/ref/"+encodeURIComponent(ref);
+ const title=approvedRef(ref);
+ curTitle=title;curRef=ref;curSegIndex=null;
+ $("textSheet").innerHTML="<div class='skel'></div><div class='skel'></div><div class='skel'></div>";
+ $("versionNote").textContent="";$("tapHint").hidden=false;
+ if(!title){
+  $("refTitle").textContent="Not in kosher list";$("heTitle").textContent="";
+  $("textSheet").innerHTML="<div class='msg'>This sefer is not in the approved kosher list.<div class='sub'>It is hidden here and in the filter.</div></div>";
+  curNext=curPrev=null;updatePrevNext();return;
+ }
+ $("refTitle").textContent=ref;$("heTitle").textContent=BYTITLE[title].heTitle||"";
+ const heVersion=opts.heVersion?("hebrew|"+opts.heVersion):"hebrew";
+ const url=API+"/v3/texts/"+encodeURIComponent(ref.replace(/ /g,"_"))
+  +"?version="+encodeURIComponent(heVersion)
+  +"&version="+encodeURIComponent("english|Metsudah Chumash, Metsudah Publications, 2009");
+ try{
+  const d=await fetchJSON(url);
+  curData=d;curRef=d.ref||ref;curNext=d.next;curPrev=d.prev;
+  $("refTitle").textContent=curRef;$("heTitle").textContent=d.heRef||"";
+  renderText();
+  updatePrevNext();updateSaveBtn();
+  const versions=(d.versions||[]).filter(v=>KOSHER.isApprovedVersion(v));
+  $("versionNote").textContent=versions.map(v=>(v.language==="he"?"Hebrew: ":"English: ")+v.versionTitle+" ("+(v.license||"license as on Sefaria")+")").join(" · ")+" · Source: Sefaria";
+  store("ks_continue",{ref:curRef,heRef:d.heRef||"",t:Date.now()});
+  loadVersionPicker(title);
+  const vm=ref.match(/:(\d+)$/);
+  if(vm&&!ref.includes("-")){
+   const idx=parseInt(vm[1],10)-1;
+   const el=document.querySelector("[data-seg='"+idx+"']");
+   if(el&&idx>2)setTimeout(()=>el.scrollIntoView({block:"center"}),60);
+  }
+ }catch(e){
+  $("textSheet").innerHTML="<div class='msg'>Could not load from Sefaria.<div class='sub'>Check connection, then try again.</div><div class='toolbar'><button class='pill primary' id='retryBtn'>Try again</button></div></div>";
+  const rb=$("retryBtn");if(rb)rb.onclick=()=>openRef(ref,opts);
+  curNext=curPrev=null;updatePrevNext();
+ }
+}
+function renderText(){
+ if(!curData)return;
+ const versions=(curData.versions||[]).filter(v=>KOSHER.isApprovedVersion(v));
+ const he=versions.find(v=>v.language==="he"),en=versions.find(v=>v.language==="en");
+ const heSegs=he?flatten(he.text):[],enSegs=en?flatten(en.text):[];
+ const n=Math.max(heSegs.length,enSegs.length);
+ const highlights=new Set(readStore("ks_highlights")||[]);
+ if(!n){
+  $("textSheet").innerHTML="<div class='msg'>No approved text here.<div class='sub'>Try Contents or Next.</div></div>";
+  return;
+ }
+ curSegRefs=Array.from({length:n},(_,i)=>segRefFor(i));
+ $("textSheet").innerHTML=Array.from({length:n},(_,i)=>{
+  let heb=clean(heSegs[i]||"");
+  if(!settings.nikud)heb=stripNikud(heb);
+  const hl=highlights.has(curSegRefs[i])?" style='background:var(--goldsoft)'":"";
+  return "<div class='seg' data-seg='"+i+"' tabindex='0' role='button' aria-label='Open connections for segment "+(i+1)+"'"+hl+">"
+   +(en?"<div class='en'><span class='num'>"+(i+1)+"</span>"+clean(enSegs[i]||"")+"</div>":"<div class='en'><span class='num'>"+(i+1)+"</span></div>")
+   +"<div class='heb he'>"+heb+"</div></div>";
+ }).join("");
+ if(!en&&settings.lang==="en")$("tapHint").textContent="No approved English here yet. Hebrew is shown.";
+ else $("tapHint").textContent="Tap a verse or line for commentaries and links. Double tap a Hebrew word for dictionary.";
+ document.querySelectorAll("[data-seg]").forEach(el=>{
+  el.onclick=()=>selectSegment(+el.dataset.seg,el);
+  el.onkeydown=e=>{if(e.key==="Enter")selectSegment(+el.dataset.seg,el)};
+  el.ondblclick=e=>{
+   const sel=String(window.getSelection&&window.getSelection()).trim();
+   if(sel&&/[\u05d0-\u05ea]/.test(sel))lookupWord(sel.replace(/[^\u05d0-\u05ea]/g,""));
+  };
+ });
+}
+function updatePrevNext(){
+ $("prevBtn").disabled=!curPrev;$("nextBtn").disabled=!curNext;
+ $("prevBtn").textContent=curPrev?"Previous":"Previous";
+ $("nextBtn").textContent=curNext?"Next":"Next";
+}
+function updateSaveBtn(){
+ const s=readStore("ks_saved")||[];
+ $("saveBtn").textContent=s.includes(curRef)?"Saved":"Save";
+}
+async function selectSegment(i,el){
+ curSegIndex=i;
+ document.querySelectorAll(".seg.sel").forEach(x=>x.classList.remove("sel"));
+ el.classList.add("sel");
+ let panel=$("connPanel");
+ if(!panel){panel=document.createElement("div");panel.id="connPanel";panel.className="comm-panel"}
+ el.after(panel);
+ const segRef=curSegRefs[i]||curRef;
+ panel.innerHTML="<h3>"+esc(segRef)+"</h3><div class='comm-chips'>"
+  +"<button class='chip on' data-tab='commentary'>Commentaries</button>"
+  +"<button class='chip' data-tab='links'>Links</button>"
+  +"<button class='chip' data-tab='tools'>Tools</button></div>"
+  +"<div id='connBody'><div class='note'>Loading connections...</div></div>";
+ panel.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+  panel.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));
+  renderConnTab(b.dataset.tab,segRef);
+ });
+ try{
+  const links=await fetchJSON(API+"/links/"+encodeURIComponent(segRef.replace(/ /g,"_"))+"?with_text=0");
+  curLinks=(Array.isArray(links)?links:[]).filter(l=>{
+   const t=l.index_title||titleFromRef(l.ref||"");
+   return t&&KOSHER.isApprovedTitle(t,BYTITLE[t]?BYTITLE[t].cats:[])&&!KOSHER.blockedText(l.ref||"");
+  });
+ }catch(e){curLinks=[]}
+ renderConnTab("commentary",segRef);
+ panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function renderConnTab(tab,segRef){
+ const body=$("connBody");if(!body)return;
+ if(tab==="tools"){
+  const notes=readStore("ks_notes")||{};
+  const highlights=new Set(readStore("ks_highlights")||[]);
+  body.innerHTML="<div class='toolbar'>"
+   +"<button class='pill' id='hlBtn'>"+(highlights.has(segRef)?"Remove highlight":"Highlight")+"</button>"
+   +"<button class='pill' id='copySegBtn'>Copy place</button></div>"
+   +"<textarea id='noteBox' rows='3' placeholder='Your note on this place' style='width:100%;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:12px;font:inherit'>"+esc(notes[segRef]||"")+"</textarea>"
+   +"<div class='toolbar'><button class='pill primary' id='noteSaveBtn'>Save note</button></div>";
+  $("hlBtn").onclick=()=>{
+   const h=new Set(readStore("ks_highlights")||[]);
+   h.has(segRef)?h.delete(segRef):h.add(segRef);
+   store("ks_highlights",[...h]);renderText();
+   const el=document.querySelector("[data-seg='"+curSegIndex+"']");if(el)selectSegment(curSegIndex,el);
+  };
+  $("copySegBtn").onclick=()=>copyText(segRef+" · "+location.href);
+  $("noteSaveBtn").onclick=()=>{
+   const n=readStore("ks_notes")||{};n[segRef]=$("noteBox").value;store("ks_notes",n);
+   $("noteSaveBtn").textContent="Saved";
+  };
+  return;
+ }
+ const list=curLinks.filter(l=>tab==="commentary"?l.category==="Commentary":l.category!=="Commentary");
+ const seen={},uniq=[];
+ list.forEach(l=>{const k=(l.index_title||"")+"|"+(l.ref||"");if(!seen[k]){seen[k]=1;uniq.push(l)}});
+ if(!uniq.length){
+  body.innerHTML="<div class='note'>No approved "+(tab==="commentary"?"commentaries":"links")+" here.</div>";
+  return;
+ }
+ body.innerHTML="<div class='comm-chips'>"+uniq.slice(0,24).map((l,i)=>
+  "<button class='chip' data-link='"+i+"'>"+esc((l.collectiveTitle&&l.collectiveTitle.en)||l.index_title||l.ref)+"</button>").join("")
+  +"</div><div class='comm-body' id='linkBody'><div class='note'>Press a name to read it here.</div></div>";
+ body.querySelectorAll("[data-link]").forEach(b=>b.onclick=()=>openLinkText(uniq[+b.dataset.link]));
+ const first=uniq.find(l=>/^Rashi on/.test(l.index_title||""))||uniq[0];
+ if(tab==="commentary"&&first)openLinkText(first);
+}
+async function openLinkText(link){
+ const body=$("linkBody");if(!body)return;
+ if(!approvedRef(link.ref)){body.innerHTML="<div class='note'>Not in kosher list.</div>";return}
+ body.innerHTML="<div class='note'>Loading...</div>";
+ try{
+  const d=await fetchJSON(API+"/v3/texts/"+encodeURIComponent(link.ref.replace(/ /g,"_"))+"?version=hebrew");
+  const v=(d.versions||[]).filter(x=>KOSHER.isApprovedVersion(x))[0];
+  const segs=v?flatten(v.text):[];
+  body.innerHTML="<h3>"+esc(link.index_title||link.ref)+"</h3>"
+   +segs.map(s=>"<div class='heb he'>"+clean(settings.nikud?s:stripNikud(clean(s)))+"</div>").join("")
+   +"<div class='toolbar'><button class='pill' id='openFullBtn'>Open full place</button></div>"
+   +"<div class='note'>"+esc(v?v.versionTitle+" ("+(v.license||"")+") · Source: Sefaria":"")+"</div>";
+  $("openFullBtn").onclick=()=>openRef(link.ref);
+ }catch(e){body.innerHTML="<div class='note'>Could not load.</div>"}
+}
+async function lookupWord(word){
+ if(!word)return;
+ let panel=$("connPanel");
+ if(!panel){panel=document.createElement("div");panel.id="connPanel";panel.className="comm-panel";$("textSheet").prepend(panel)}
+ panel.innerHTML="<h3 class='he'>"+esc(word)+"</h3><div class='note'>Looking up dictionary...</div>";
+ panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+ try{
+  const d=await fetchJSON(API+"/words/"+encodeURIComponent(word));
+  const entries=Array.isArray(d)?d:(d.entries||[]);
+  if(!entries.length)throw new Error("none");
+  panel.innerHTML="<h3 class='he'>"+esc(word)+"</h3>"+entries.slice(0,5).map(e=>{
+   const head=e.headword||e.word||word;
+   const senses=flatten(e.content&&e.content.senses?e.content.senses.map(s=>s.definition||""):[e.definition||""]);
+   return "<div class='comm-body'><div class='heb he'>"+esc(head)+"</div>"+senses.map(s=>"<div class='en'>"+esc(s)+"</div>").join("")+"</div>";
+  }).join("")+"<div class='note'>Dictionary via Sefaria. Check the source before relying on it.</div>";
+ }catch(e){
+  panel.innerHTML="<h3 class='he'>"+esc(word)+"</h3><div class='note'>No dictionary entry found here.</div>";
+ }
+}
+let versionPickerToken=0;
+async function loadVersionPicker(title){
+ const token=++versionPickerToken;
+ const old=$("versionPicker");if(old)old.remove();
+ try{
+  const d=await fetchJSON(API+"/versions/"+encodeURIComponent(title));
+  if(token!==versionPickerToken)return;
+  const list=(Array.isArray(d)?d:(d.versions||[])).filter(v=>KOSHER.isApprovedVersion(v));
+  const he=list.filter(v=>v.language==="he");
+  if(he.length<2)return;
+  const wrap=document.createElement("div");wrap.id="versionPicker";wrap.className="controls";
+  wrap.innerHTML="<label style='color:var(--muted);font-size:13px;font-weight:700'>Hebrew version</label>"
+   +"<select id='heVersionSel' style='max-width:92vw;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 14px'>"
+   +he.slice(0,20).map(v=>"<option value='"+esc(v.versionTitle)+"'>"+esc(v.versionTitle)+"</option>").join("")+"</select>";
+  $("textSheet").before(wrap);
+  $("heVersionSel").onchange=e=>openRef(curRef,{heVersion:e.target.value});
+ }catch(e){}
+}
+async function copyText(t){
+ try{await navigator.clipboard.writeText(t);return true}catch(e){
+  const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy")}catch(_){}
+  ta.remove();return true;
+ }
+}
+function route(){
+ const h=location.hash||"";
+ let m=h.match(/#\/ref\/(.+)/);
+ if(m){openRef(decodeURIComponent(m[1]),{keepHash:true});return}
+ m=h.match(/#\/contents\/(.+)/);
+ if(m){openContents(decodeURIComponent(m[1]));return}
+ show("homeView");renderContinue();renderSaved();
+}
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{
+ if(!$("readerView").hidden&&curTitle){openContents(curTitle)}
+ else goHome();
+});
+$("brandBtn").onclick=goHome;
+$("homeBtn").onclick=goHome;
+$("themeBtn").onclick=()=>{settings.theme=settings.theme==="night"?"day":"night";applySettings()};
+$("searchForm").onsubmit=e=>{
+ e.preventDefault();
+ const q=$("q").value;
+ const ref=parseRefQuery(q);
+ if(ref&&approvedRef(ref)){openRef(ref);return}
+ doSearch(q);
+};
+let searchTimer=null;
+$("q").addEventListener("input",e=>{
+ clearTimeout(searchTimer);
+ searchTimer=setTimeout(()=>doSearch(e.target.value),220);
+});
+document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{
+ $("q").value=b.dataset.ex;
+ const ref=parseRefQuery(b.dataset.ex);
+ if(ref)openRef(ref);else doSearch(b.dataset.ex);
+});
+$("browseQ").addEventListener("input",()=>{browseShown=60;renderBrowse()});
+$("browseMore").onclick=()=>{browseShown+=60;renderBrowse()};
+$("startReadingBtn").onclick=()=>{if(contentsFirstRef)openRef(contentsFirstRef)};
+$("contentsBtn").onclick=()=>{if(curTitle)openContents(curTitle)};
+$("prevBtn").onclick=()=>{if(curPrev)openRef(curPrev)};
+$("nextBtn").onclick=()=>{if(curNext)openRef(curNext)};
+$("saveBtn").onclick=()=>{
+ const s=new Set(readStore("ks_saved")||[]);
+ s.has(curRef)?s.delete(curRef):s.add(curRef);
+ store("ks_saved",[...s]);updateSaveBtn();
+};
+$("langCtl").querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{settings.lang=b.dataset.lang;applySettings();renderText()});
+$("fontUp").onclick=()=>{settings.fs=Math.min(1.45,+(settings.fs+0.08).toFixed(2));applySettings()};
+$("fontDown").onclick=()=>{settings.fs=Math.max(0.82,+(settings.fs-0.08).toFixed(2));applySettings()};
+$("layoutBtn").onclick=()=>{
+ settings.layout=settings.layout==="stacked"?"side":"stacked";
+ $("layoutBtn").textContent=settings.layout==="stacked"?"Side by side":"Stacked";
+ applySettings();
+};
+$("nikudBtn").onclick=()=>{
+ settings.nikud=!settings.nikud;
+ $("nikudBtn").textContent=settings.nikud?"Nikud on":"Nikud off";
+ applySettings();renderText();
+};
+$("shareBtn").onclick=async()=>{
+ const data={title:curRef,text:curRef,url:location.href};
+ if(navigator.share){try{await navigator.share(data);return}catch(e){}}
+ await copyText(curRef+" · "+location.href);
+ $("shareBtn").textContent="Copied";setTimeout(()=>$("shareBtn").textContent="Share",1400);
+};
+$("copyBtn").onclick=async()=>{
+ await copyText(curRef+" · "+location.href);
+ $("copyBtn").textContent="Copied";setTimeout(()=>$("copyBtn").textContent="Copy place",1400);
+};
+$("printBtn").onclick=()=>window.print();
+$("toolsBtn").onclick=()=>{const r=$("toolsRow");r.hidden=!r.hidden;$("toolsBtn").textContent=r.hidden?"Tools":"Hide tools"};
+document.addEventListener("keydown",e=>{
+ const tag=(e.target.tagName||"").toLowerCase();
+ if(tag==="input"||tag==="textarea"||tag==="select")return;
+ if(e.key==="/"){e.preventDefault();goHome();$("q").focus()}
+ else if(e.key==="ArrowRight"&&curPrev&&!$("readerView").hidden)openRef(curPrev);
+ else if(e.key==="ArrowLeft"&&curNext&&!$("readerView").hidden)openRef(curNext);
+ else if(e.key==="Escape")goHome();
+ else if(e.key==="+"||e.key==="=")$("fontUp").click();
+ else if(e.key==="-")$("fontDown").click();
+});
+window.addEventListener("hashchange",route);
+(async()=>{
+ applySettings();
+ $("layoutBtn").textContent=settings.layout==="stacked"?"Side by side":"Stacked";
+ $("nikudBtn").textContent=settings.nikud?"Nikud on":"Nikud off";
+ renderContinue();renderSaved();
+ try{
+  await loadIndex();
+ }catch(e){
+  $("startGrid").innerHTML="<div class='msg'>Could not load Sefaria.<div class='sub'>Check connection and refresh.</div></div>";
+  return;
+ }
+ renderContinue();renderSaved();loadToday();
+ route();
+})();
+</script>
+</body>
+</html>

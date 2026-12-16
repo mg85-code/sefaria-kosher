@@ -1,0 +1,30 @@
+# Seforim · Kosher Sefaria
+
+Live: https://sefaria-kosher.web.app
+
+A filtered front door to Sefaria. Text is shown live from Sefaria, not copied.
+Only approved kosher seforim appear in browse, search, text, commentaries, and links.
+
+Also included: a Chrome filter for the original Sefaria site, in `filter/`.
+It keeps the original Sefaria pages and hides what is not on the approved list.
+
+## Rules
+- Allowlist only. Anything not approved is hidden or blocked.
+- No Reform, Conservative, Hadar, or YCT sources.
+- JPS translations, old and new, are out.
+- Modern Orthodox and Zohar/Kabbalah are held out until approved.
+- English is Metsudah where available, provisional pending approval. Otherwise Hebrew only.
+- Sheets are blocked.
+
+## Files
+- `index.html` and `allowlist.js`: the platform. GitHub Pages can serve this folder as is.
+- `filter/`: Chrome extension and userscript for sefaria.org. See `filter/INSTALL.txt`.
+- `allowlist.js`: the shared approved list. Platform and filter use the same rules.
+- `FEATURES.md`: feature parity checklist, done, partial, blocked, later.
+
+## Adding a sefer
+Only after approval: add the exact title or classic prefix in `allowlist.js`,
+copy the same file into `filter/`, rebuild the filter zip, redeploy.
+
+This project is not made by Sefaria. Text and links: Sefaria (sefaria.org).
+Version license is shown with each text.

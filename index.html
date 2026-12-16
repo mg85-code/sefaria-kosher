@@ -616,6 +616,49 @@ textarea{border-radius:14px!important}
 .hero h1,.home-h,h1,h2,h3,.card .t,details.toc>summary,.msg,#suggest .st,.saved-row .t,.ft-row .t,.drawer h3,.rowitem .t,.today-card .t,.block-head h2,.viewhead h2,.comm-panel h3,.page-card h3{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
 .donebtn{height:44px;min-height:44px}
 @media(max-width:640px){.prevnext{position:static}}
+
+/* v6.1 classy sleek, reorganized */
+:root{--bg:#f7f7f5;--paper:#ffffff;--paper2:#f0f2f0;--ink:#14181a;--muted:#687078;--line:#e6e8e6;--line2:#eef0ee;--accent:#0b5d4e;--accentsoft:#e7f0ed;--gold:#0b5d4e;--goldsoft:#e7f0ed;--navy:#0b5d4e;--shadow:0 1px 2px rgba(20,24,26,.05),0 8px 24px rgba(20,24,26,.05)}
+html[data-theme="night"]{--bg:#101315;--paper:#1a1e21;--paper2:#22272b;--ink:#f4f4f1;--muted:#a9b0b6;--line:#2c3237;--line2:#252b30;--accent:#63c7b2;--accentsoft:#16302a;--gold:#63c7b2;--goldsoft:#16302a;--navy:#63c7b2}
+.topbar{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+.logo{background:var(--accent);border-radius:11px}
+.home-h{font-size:clamp(30px,7vw,42px);letter-spacing:-.03em;margin-top:26px}
+.tagline{font-size:15px;margin-bottom:22px}
+.searchrow{border:1.5px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
+.searchrow:focus-within{border-color:var(--accent)}
+.searchrow input{padding:12px 18px}
+.go{border-radius:999px;padding:12px 26px}
+section.block{margin-top:38px}
+.block-head h2{font-size:22px;letter-spacing:-.02em}
+.block-head h2 .he{color:var(--accent)}
+.card{border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);padding:20px}
+.catcard{border-top:1px solid var(--line2);padding:20px 18px}
+.catcard .h{font-size:30px;color:var(--accent);line-height:1.1}
+.catcard .t{font-size:17px;margin-top:10px}
+.catcard .s{font-size:13px;margin-top:3px}
+.today-card{border-radius:20px}
+.today-card .k{color:var(--accent)}
+.donebtn{height:40px;min-height:40px;border-width:1.5px;padding:0 18px}
+.continue-card{background:var(--ink);border-color:var(--ink);color:#fff}
+.continue-card .t,.continue-card .h{color:#fff}
+.continue-card .k{color:#9fd8c9}.continue-card .s{color:#c9ced2}
+.rows{border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow)}
+.rowitem{padding:17px 20px}
+.reader-sheet{border:1px solid var(--line2);border-radius:24px}
+.bottomnav{background:transparent;border-top:0;padding:0 14px calc(12px + env(safe-area-inset-bottom))}
+.bottomnav-in{background:var(--paper);border:1px solid var(--line);border-radius:999px;box-shadow:0 12px 32px rgba(20,24,26,.14);padding:5px;max-width:560px}
+.bottomnav button{border-radius:999px;padding:6px 2px 5px}
+.bottomnav button.on{background:var(--accentsoft);color:var(--accent)}
+.pill{border-radius:999px}
+.viewhead h2{letter-spacing:-.02em}
+.modehead{margin:22px 0 4px}
+.modehead h1{font-size:34px;letter-spacing:-.03em;margin:0}
+.modehead p{color:var(--muted);margin:6px 0 0;font-size:15px}
+@media(max-width:640px){.grid3{grid-template-columns:1fr 1fr}.wrap{padding-bottom:110px}}
+body.mode-sub .block-head{display:none}
+.pill,.chipbtn,.go,.bigbtn{font-family:inherit}
+.catcard{border-top:1px solid var(--line2)!important}
+.transbar{margin-top:22px}
 </style>
 </head>
 <body data-lang="both">
@@ -631,10 +674,6 @@ textarea{border-radius:14px!important}
 <main class="wrap">
 
 <div id="homeView">
- <section class="block" id="continueBlock" hidden>
-  <div class="block-head"><h2><span class="he">המשך</span> Continue</h2><span>where you stopped</span></div>
-  <div id="continueBox"></div>
- </section>
  <div class="hero" id="heroBox">
   <h1 class="home-h">What do you want to learn?</h1><p class="tagline">Only kosher seforim.</p>
   <form class="searchbox" id="searchForm">
@@ -648,6 +687,10 @@ textarea{border-radius:14px!important}
   </form>
  </div>
  <div id="searchResults"></div>
+ <section class="block" id="continueBlock" hidden>
+  <div class="block-head"><h2><span class="he">המשך</span> Continue</h2></div>
+  <div id="continueBox"></div>
+ </section>
  <section class="block" id="todayBlock" hidden>
   <div class="block-head"><h2><span class="he">היום</span> Today</h2><span id="todayDate"></span></div>
   <div class="grid" id="todayGrid"></div><div class="streak" id="todayStreak"></div>
@@ -657,7 +700,7 @@ textarea{border-radius:14px!important}
   <div class="grid3" id="cats"></div>
  </section>
  <section class="block" id="savedBlock" hidden>
-  <div class="block-head"><h2><span class="he">שמורים</span> Saved</h2><span>On this device</span></div>
+  <div class="block-head"><h2><span class="he">שמורים</span> Saved</h2></div>
   <div class="rows" id="savedRows"></div>
  </section>
  
@@ -721,7 +764,7 @@ textarea{border-radius:14px!important}
 <button data-nav="saved"><span class="ic" aria-hidden="true">☆</span>Saved</button>
 <button data-nav="more"><span class="ic" aria-hidden="true">•••</span>More</button>
 </div></nav>
-<div class="foot">Text and links: Sefaria (sefaria.org), shown live, not copied. Version license shown with each text.<br>This filter is not made by Sefaria. · <a href="#/help">Help and about</a> · <a href="#/download">Get the app</a> · v6</div>
+<div class="foot">Text from Sefaria, shown live. · v6</div>
 </main>
 <script src="allowlist.js"></script>
 <script>
@@ -1397,7 +1440,7 @@ async function loadVersionPicker(title){
   wrap.innerHTML="<label style='color:var(--muted);font-size:13px;font-weight:700'>Hebrew version</label>"
    +"<select id='heVersionSel' style='max-width:92vw;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 14px'>"
    +he.slice(0,20).map(v=>"<option value='"+esc(v.versionTitle)+"'>"+esc(v.versionTitle)+"</option>").join("")+"</select>";
-  $("textSheet").before(wrap);
+  $("textSheet").after(wrap);
   $("heVersionSel").onchange=e=>openRef(curRef,{heVersion:e.target.value});
  }catch(e){}
 }
@@ -1907,7 +1950,7 @@ loadVersionPicker=async function(title){
  const old=$("versionPicker");if(old)old.remove();
  const wrap=document.createElement("div");wrap.id="versionPicker";wrap.className="transbar";
  wrap.innerHTML="<div class='transnote'>Loading translations…</div>";
- $("textSheet").before(wrap);
+ $("textSheet").after(wrap);
  try{
   const list=await getVersions(title);
   const he=list.filter(v=>v.language==="he"),en=list.filter(v=>v.language==="en");
@@ -2023,6 +2066,38 @@ openAuthors=function(){
  inp.oninput=()=>{const q=norm(inp.value);
   body.querySelectorAll("[data-author]").forEach(b=>{b.style.display=!q||norm(b.dataset.author).includes(q)?"":"none"})};
 };
+
+/* v6.1 information architecture: each nav is its own clear screen */
+function setMode(mode){document.body.classList.toggle("mode-sub",mode!=="home");
+ const home=$("homeView");if(!home||home.hidden)return;
+ const hero=$("heroBox"),cont=$("continueBlock"),today=$("todayBlock"),lib=$("libraryBlock"),saved=$("savedBlock");
+ let head=$("modeHead");
+ if(!head){head=document.createElement("div");head.id="modeHead";head.className="modehead";home.prepend(head)}
+ const titles={library:["Library","All kosher seforim."],today:["Today","Daily learning."],saved:["Saved","Your bookmarks."]};
+ if(mode==="home"){
+  head.hidden=true;hero.hidden=false;
+  cont.hidden=!$("continueBox").innerHTML;today.hidden=!$("todayGrid").innerHTML;
+  lib.hidden=false;saved.hidden=true;
+ }else{
+  head.hidden=false;head.innerHTML="<h1>"+titles[mode][0]+"</h1><p>"+titles[mode][1]+"</p>";
+  hero.hidden=true;cont.hidden=true;
+  today.hidden=mode!=="today";lib.hidden=mode!=="library";saved.hidden=mode!=="saved";
+  if(mode==="saved"&&!$("savedRows").innerHTML){saved.hidden=false;$("savedRows").innerHTML="<div class='msg'>Nothing saved yet.<div class='sub'>Press Save while reading.</div></div>"}
+  if(mode==="today"&&!$("todayGrid").innerHTML){today.hidden=false;$("todayGrid").innerHTML="<div class='msg'>Loading today…</div>";loadToday()}
+ }
+ window.scrollTo({top:0});
+ document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav===mode));
+}
+window.addEventListener("hashchange",()=>{
+ const h=location.hash;
+ if(h==="#/library")setTimeout(()=>setMode("library"),30);
+ else if(h==="#/today")setTimeout(()=>setMode("today"),30);
+ else if(h==="#/saved")setTimeout(()=>setMode("saved"),30);
+ else if(h===""||h==="#/"||h==="#/home")setTimeout(()=>setMode("home"),30);
+});
+setTimeout(()=>{const h=location.hash;
+ if(h==="#/library")setMode("library");else if(h==="#/today")setMode("today");
+ else if(h==="#/saved")setMode("saved");else if(!h||h==="#/")setMode("home")},1400);
 
 </script>
 </body>

@@ -7,7 +7,7 @@
    JPS (old or new), Modern Orthodox, or Zohar/Kabbalah without Mendel yes. */
 (function(global){
 "use strict";
-var BLOCKED=[/jps/i,/jewish publication society/i,/gender-sensitive/i,/steinsaltz/i,/sacks/i,/reform/i,/conservative/i,/egalitarian/i,/mishkan t/i,/etz hayim/i,/open orthodox/i,/chovevei/i,/yct\b/i,/drisha/i,/hadar(?! zekenim)/i,/kabbalah/i,/sheets?\b/i,/everett fox/i,/contemporary torah/i,/modernized tanakh/i,/jewish english torah/i,/philosophical tanakh/i];
+var BLOCKED=[/jps/i,/jewish publication society/i,/gender-sensitive/i,/steinsaltz/i,/sacks/i,/reform/i,/conservative/i,/egalitarian/i,/mishkan t/i,/etz hayim/i,/open orthodox/i,/chovevei/i,/yct\b/i,/drisha/i,/hadar(?! zekenim)/i,/kabbalah/i,/sheets?\b/i,/everett fox/i,/contemporary torah/i,/modernized tanakh/i,/jewish english torah/i,/philosophical tanakh/i,/reggio/i,/\blinear\b/i];
 var BLOCKED_CATS=["Kabbalah","Second Temple","Reference"];
 var APPROVED_TITLES=new Set(["Tanya","Torah Ohr","Likkutei Torah","Derekh Mitzvotekha","Kuntres HaHitpa'alut","The Gate of Unity","Mesillat Yesharim","Orchot Tzadikim","Sha'arei Teshuvah","Cheshbon HaNefesh","Shemirat HaLashon","Pele Yoetz","Kitzur Shulchan Arukh","Ben Ish Hai","Arukh HaShulchan","Arukh HaShulchan HeAtid","Chayyei Adam","Chokhmat Adam","Halakhot Gedolot","Piskei Recanati","Siddur Ashkenaz","Siddur Sefard","Siddur Edot HaMizrach","Weekday Siddur Chabad","Pesach Haggadah","Pesach Haggadah Edot Hamizrah","Duties of the Heart","Kuzari","Eight Chapters","Sefat Emet","Degel Machaneh Ephraim","Mei HaShiloach","Kedushat Levi","Noam Elimelekh","Mishnah Berurah","Ahavat Chesed","Chafetz Chaim","Shev Shmateta","Ta'amei HaMinhagim","Mateh Efrayim","Keset HaSofer","Maaseh Rav","Akdamut Milin","Birkat Hamazon","Hallel","Kabbalat Shabbat","Kinnot for Tisha B'Av (Ashkenaz)","Perek Shirah","Tikkun HaKlali","Ma'avar Yabbok","Leshon Chakhamim","Ma'aneh Lashon Chabad","Seder Ma'amadot","Hadran","Hadran for Tanakh","Ketubah Text","Yizkor","Seder Tisha B'Av (Edot HaMizrach)","Ohr HaTzafun","Chovat HaTalmidim","Sichot Avodat Levi","Ma'amar Mezakeh HaRabim","Tur"]);
 var APPROVED_PREFIXES=["Rashi on","Rashbam on","Ramban on","Sforno on","Or HaChaim on","Malbim on","Ba'al HaTurim on","Kli Yakar on","Alshekh on","Rav Hirsch on","Chizkuni on","Radak on","Abarbanel on","Da'at Zekenim on","Hadar Zekenim on","Meshech Chochmah","Haamek Davar","Bartenura on","Rambam on Mishnah","Tosafot Yom Tov on","Ikar Tosafot Yom Tov on","Yachin on","Boaz on","Rashi on Berakhot","Tosafot on","Ritva on","Rashba on","Ran on","Meiri on","Maharsha on","Maharam on","Pnei Yehoshua on","Magen Avraham on","Turei Zahav on","Siftei Kohen on","Be'er Hetev on","Mishnah Berurah on","Ateret Zekenim on","Beit Yosef on","Darkhei Moshe on","Bayit Chadash on","Perishah on","Derishah on","Onkelos","Targum Jonathan on","Pnei Moshe on","Korban HaEdah on","Mareh HaPanim on"];
@@ -17,12 +17,12 @@ function isApprovedTitle(title,cats){
  if(!title||blockedText(title))return false;
  cats=cats||[];
  if(cats.some(function(c){return BLOCKED_CATS.indexOf(c)>=0}))return false;
+ if(APPROVED_TITLES.has(title))return true;
  if(cats.indexOf("Modern Commentary on Tanakh")>=0||cats.indexOf("Modern Commentary on Mishnah")>=0||cats.indexOf("Modern Commentary on Talmud")>=0)return false;
  if(cats[0]==="Jewish Thought"&&cats[1]==="Modern")return false;
  if(cats[0]==="Halakhah"&&cats[1]==="Modern")return false;
  if(cats[0]==="Musar"&&cats[1]==="Modern")return false;
  if(cats[0]==="Midrash"&&cats[1]==="Modern Texts")return false;
- if(APPROVED_TITLES.has(title))return true;
  if(APPROVED_PREFIXES.some(function(p){return title.indexOf(p)===0}))return true;
  if(!cats.length&&BASE_TITLES.test(title))return true;
  if(cats.length){
@@ -34,7 +34,7 @@ function isApprovedTitle(title,cats){
   if(a==="Tosefta")return true;
   if(a==="Talmud"&&(/^Seder /.test(c)||c==="Minor Tractates"))return true;
   if(a==="Talmud"&&c==="Rishonim on Talmud")return true;
-  if(a==="Midrash"&&(b==="Aggadah"||b==="Halakhah")&&c!=="Commentary")return true;
+  if(a==="Midrash"&&(b==="Aggadah"||b==="Halakhah"))return true;
   if(a==="Halakhah"&&b==="Mishneh Torah"&&c!=="Commentary")return true;
   if(a==="Halakhah"&&(b==="Shulchan Arukh"||b==="Shulchan Arukh HaRav"||b==="Tur")&&c!=="Commentary")return true;
   if(a==="Halakhah"&&(b==="Rishonim"||b==="Sifrei Mitzvot"))return true;
@@ -55,7 +55,9 @@ function isApprovedTitle(title,cats){
   if(a==="Halakhah"&&b==="Tur")return true;
   if(a==="Halakhah"&&b==="Acharonim"&&!/Treasures Hidden|Shabbat HaAretz/.test(title))return true;
   if(a==="Chasidut"&&b==="Other Chasidut Works"&&title!=="Flames of Faith")return true;
-  if(a==="Responsa"&&(b==="Rishonim"||b==="Acharonim"))return true;
+  if(a==="Responsa"&&(b==="Rishonim"||b==="Acharonim"||b==="Geonim"))return true;
+  if(a==="Liturgy"&&b==="Haggadah")return true;
+  if(a==="Halakhah"&&b==="Commentary"&&title!=="Zohar HaRakia")return true;
   return false;
  }
  return false;

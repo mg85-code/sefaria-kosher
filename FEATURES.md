@@ -153,7 +153,7 @@ Metsudah English is provisional, pending Mendel approval.
   bottom nav with icons and labels, one main action per screen, short labels,
   no extra words. Home asks "What do you want to learn?" with Search first,
   then Today, then Library.
-- Source audit Dec 16, 2026: approved 2,155 -> 5,680 of 6,677 titles.
+- Source audit Dec 16, 2026: approved 2,155 -> 5,680 of 6,677 titles; verify pass Dec 16, 2026 -> 5,730 (classic Haggadah/Halakhah/Midrash/Geonim commentaries back in; Reggio and Linear editions held out).
   Classic kosher categories wrongly excluded are back: Tanach Rishonim and
   Acharonim (Ibn Ezra, Rabbeinu Bahya, Ralbag, Chatam Sofer...), Mishnah
   Acharonim, Bavli and Yerushalmi Acharonim, Mishneh Torah and Shulchan
@@ -177,3 +177,8 @@ Metsudah English is provisional, pending Mendel approval.
 - Account sync not faked: Backup export/import instead. Transliteration and
   audio: no approved source verified, not added.
 - Icons, WhatsApp card, APK v6 same signing key, filter v6 zip in repo.
+
+## Verify pass Dec 16, 2026 (v6.1)
+- Live checked: home, library, today, saved, more, plans, topics, backup, settings, help, download, history, authors, reader, contents, search, full-text, translation selector, commentary, note, save, night. Mock-API browser test 45 checks.
+- Fixed: No English now hides English even if API returns it; service-worker guard for webviews without SW; Reggio/Linear held; classic commentaries approved (5,730 total).
+- APK v6 hosted, WhatsApp card live, GitHub pushed.

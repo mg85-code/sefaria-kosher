@@ -838,7 +838,7 @@ async function fetchJSON(url){
  return r.json();
 }
 async function loadIndex(){
- const cached=readStore("ks_index_v2");
+ const cached=readStore("ks_index_v3");
  if(cached&&cached.items&&cached.items.length){
   setIndex(cached.items);
   if(Date.now()-cached.t>6*3600*1000)refreshIndex().catch(()=>{});
@@ -857,7 +857,7 @@ async function refreshIndex(){
  })(data,[]);
  const approved=items.filter(x=>KOSHER.isApprovedTitle(x.title,x.cats));
  setIndex(approved);
- store("ks_index_v2",{t:Date.now(),items:approved});
+ store("ks_index_v3",{t:Date.now(),items:approved});
 }
 function setIndex(items){
  INDEX=items;BYTITLE={};
@@ -1282,7 +1282,7 @@ function renderText(keepScroll){
  curSegRefs=[];
  readerSections.forEach((sec,si)=>{
   const versions=(sec.data.versions||[]).filter(v=>KOSHER.isApprovedVersion(v));
-  const he=versions.find(v=>v.language==="he"),en=versions.find(v=>v.language==="en");
+  const he=versions.find(v=>v.language==="he");let en=versions.find(v=>v.language==="en");const _vp=readStore("ks_version_pref_"+curTitle)||{};if(_vp.en==="none")en=null;
   if(en)anyEn=true;
   const heSegs=he?flatten(he.text):[],enSegs=en?flatten(en.text):[];
   const n=Math.max(heSegs.length,enSegs.length);
@@ -1393,7 +1393,7 @@ async function openLinkText(link){
  try{
   const d=await fetchText(link.ref,title);
   const versions=(d.versions||[]).filter(x=>KOSHER.isApprovedVersion(x));
-  const he=versions.find(v=>v.language==="he"),en=versions.find(v=>v.language==="en");
+  const he=versions.find(v=>v.language==="he");let en=versions.find(v=>v.language==="en");const _vp=readStore("ks_version_pref_"+curTitle)||{};if(_vp.en==="none")en=null;
   const heSegs=he?flatten(he.text):[],enSegs=en?flatten(en.text):[];
   let html="<h3>"+esc(link.index_title||link.ref)+"</h3>";
   if(en&&settings.lang!=="he"){
@@ -1644,7 +1644,7 @@ window.addEventListener("scroll",()=>{
 let installPrompt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;
  const b=document.createElement("button");b.className="chipbtn";b.textContent="Install app";b.onclick=async()=>{b.remove();installPrompt.prompt()};document.querySelector(".top-actions").prepend(b)});
-if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(navigator.serviceWorker&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 renderRecent();
 
 /* v4 pages, authors, full-text search */

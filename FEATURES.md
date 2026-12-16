@@ -5,75 +5,122 @@ JPS old and new out. Reform, Conservative, Hadar, YCT out.
 Modern Orthodox and Zohar/Kabbalah held out until Mendel says otherwise.
 Metsudah English is provisional, pending Mendel approval.
 
-## Done in v2
-- Library browse by category, subcategory chips, search inside a section
-- Search approved titles, Hebrew titles, aliases (Bereshis, Brachos), basic typo tolerance
-- Ref jump from search (Bereshis 1:1, Brachos 2a)
-- Contents picker from each sefer structure: chapters, daf/amud, simanim, parts, siddur sections
-- Text reading: Hebrew, English, Both; side by side or stacked
-- Nikud on/off (also removes cantillation marks)
-- Font size, night mode, settings saved on device
-- Tap a verse or Gemara line: connections panel for that exact segment
-- Commentaries by segment, approved only, read inline or open full place
-- Cross-references and other links by type, approved only
-- Hebrew versions picker, approved versions only
-- Dictionary lookup: double tap a Hebrew word
-- Today: parsha, Daf Yomi, Halakhah Yomit, Tanya Yomi, Daily Mishnah, Daily Rambam, filtered
-- Continue reading, Saved places, history on this device
-- Notes and highlights per place, saved on this device
-- Share, copy place, print view
-- Keyboard: slash search, arrows previous/next, plus/minus font, Escape home
-- Previous/next at bottom, direct place links, blocked place page
-- About line for a sefer in Contents, version and license shown
-- Index cached on device for faster repeat opens
-- Filter extension: hides blocked links, search results, version items, Sheets; blocked page with way back; popup
+## How Sefaria works, and why (from developers.sefaria.org)
+- A sefer is an **Index** (title, categories, schema, authors). An edition or
+  translation is a **Version** of that Index. That is why filtering must check
+  both: an approved sefer can still carry a blocked translation (JPS), and an
+  approved version title can sit on a blocked sefer.
+- A **Ref** (Genesis 1:1, Berakhot 2a) is the one address for every segment.
+  Schema (JaggedArrayNode, addressTypes like Talmud daf/amud) tells the app how
+  refs are built, so Contents, Previous/Next, and continuous scroll all come
+  from the same structure. The texts API returns next/prev refs, so the reader
+  never guesses what comes after a section.
+- **Links** are a graph between segments: commentaries, cross-references,
+  parallel passages. Tapping a verse asks the links API for that exact segment,
+  which is why commentary opens in place instead of a separate search.
+- **Calendars** returns daily learning (parsha, Daf Yomi, Tanya Yomi...) as refs,
+  so Today is just a filtered list of refs to open.
+- **Search** is Elasticsearch over segments. Each hit carries ref, version,
+  lang, and categories, which is what makes strict client-side filtering
+  possible: check title and version before anything renders.
+- **Topics and Sheets** mix sources of every kind on one page, with no per-item
+  version control strong enough for our rule. That is why they stay out.
+- **Lexicon** (words API) is a dictionary keyed by Hebrew headword, used for
+  double-tap lookup.
 
+## Done in v4
+- Full-text search inside seforim (POST /api/search-wrapper, CORS verified live
+  2026-12-16). Every hit is filtered before rendering: title must be in the
+  approved index and pass the allowlist with the hit categories, and the
+  version must be approved (Hebrew, or Metsudah English). Snippets come only
+  from hits that passed both checks. Leakage tests with mock JPS, Zohar,
+  Sacks, Steinsaltz, and Modern Commentary hits render zero of them.
+- Continuous scroll: next section loads inline with a divider, title and URL
+  update, "Keep reading" button fallback, auto-append on scroll.
+- Commentary English where an approved Metsudah English version exists
+  (for example Rashi Chumash, Metsudah Publications), labeled with version.
+  Otherwise Hebrew only, labeled. Versions are checked first, so a blocked
+  English version is never even requested for display.
+- Author pages from approved index titles and categories (Rashi, Rambam,
+  Alter Rebbe, Chofetz Chaim, and every approved "X on ..." commentator),
+  plus "By author" button on Contents from the raw index authors field.
+- Today checkmarks: mark each item done, count for today, day streak, total
+  finished. Saved on device.
+- Saved page with tags: add tags, filter chips, remove. History page with
+  clear. Settings page: language, layout, nikud, theme Day/Night/Auto, text
+  size, all saved. Help/About page with the kosher rule and attribution.
+- Download page: Android app button (/dl/kosher-sefaria.apk), install steps,
+  PWA install prompt handling with Add to Home screen fallback.
+- Share: Share Seforim button and reader Share use the phone share sheet,
+  WhatsApp fallback, copy-link fallback. Share text carries the ref and link.
+- WhatsApp card: Open Graph and Twitter meta with a 1200x630 og-image.png
+  (cream/navy/gold, Seforim, Kosher Sefaria, ספרים), favicon, apple-touch-icon,
+  theme-color.
+- Print view cleaned: no nav, controls, or buttons; text and title only.
+- Design refined: warmer cards, bigger reader type, clearer bottom sheet,
+  five-item bottom nav (Home, Library, Today, Saved, More), quick tiles,
+  day/night contrast checked.
+- Filter v4: allowlist synced (Metsudah anywhere in a version title counts,
+  since titles vary), popup unchanged in spirit, zip rebuilt.
 
 ## Done in v3 (ease and convenience)
 - Continue first on Home, one tap back to exact ref and line; place saved per sefer while scrolling
-- Bottom nav frozen on phone: Home, Library, Today, Saved; big tap targets (44px), focus rings
-- Live search suggestions as you type, approved only: titles, Hebrew, aliases, exact ref (Bereshis 1:1)
-- Recent searches chips; clear search button; keyboard arrows/Enter/Escape in suggestions
-- Forgiving spelling: Bereshis/Bereishit, Brachos/Berakhot, Shabbos/Shabbat and more aliases
+- Bottom nav frozen on phone, big tap targets (44px), focus rings
+- Live search suggestions as you type, approved only; recent searches; forgiving spelling
 - Today cached for instant open, first items prefetched when idle
-- Reader: sticky Back/Contents/Save bar, reading progress bar, big sticky Previous/Next on phone
-- Tap verse/Gemara line: commentary bottom sheet over the page, close and you are exactly where you were
-- Contents drawer over reader, no losing your place; Start reading becomes Continue when a place is saved
-- Back uses real history; deep links for ref, contents, library, today, saved; scroll restored
-- PWA: installable, manifest and icons, service worker caches shell and Sefaria responses, last-read text offline
-- Library subcategory chips show counts; Saved gives a clear message when empty; toast on save
-- Filter v3: popup shows On status, one-press clean Seforim or filtered Sefaria, simpler install/update steps
+- Reader: sticky Back/Contents/Save bar, reading progress, big Previous/Next
+- Tap verse/Gemara line: commentary bottom sheet; Contents drawer over reader
+- Back uses real history; deep links; scroll restored
+- PWA: installable, manifest and icons, service worker, last-read text offline
+- Filter: popup On status, one-press clean Seforim or filtered Sefaria
 
-## Still needs tons of work (honest, in order)
-1. Full text search inside seforim, only with proven strict filtering of every result and version
-2. More approved English translations and commentary English, after approval and license check
-3. Continuous scroll into next chapter/daf, and swipe between sections
-4. Account and sync across devices (saved, notes, highlights, place)
-5. Author pages and topics rebuilt from approved seforim only
-6. Chrome Web Store listing so the filter installs in one press, no Developer mode
-7. Real-device testing on Mendel phone, and live Sefaria API retest when rate limit clears
+## Done in v2
+- Library browse by category, subcategory chips with counts, search in section
+- Search approved titles, Hebrew titles, aliases, ref jump (Bereshis 1:1, Brachos 2a)
+- Contents picker from schema: chapters, daf/amud, simanim, parts, siddur sections
+- Text: Hebrew, English, Both; side by side or stacked; nikud; font; night mode
+- Tap a segment: commentaries and links by type, approved only
+- Hebrew versions picker, approved versions only; dictionary double-tap
+- Today: parsha, Daf Yomi, Halakhah Yomit, Tanya Yomi, Daily Mishnah, Daily Rambam
+- Continue, Saved, notes, highlights, share, copy, print, keyboard shortcuts
+- Blocked place page; index cached on device
+- Filter extension for original Sefaria: hides blocked links, results, versions, Sheets
 
-## Partial
-- Full text search inside seforim: not used yet. Search is titles, Hebrew titles, aliases, and places.
-  Reason: strict filtering of every result and version needs more testing.
-- English translations: Metsudah Chumash only where available. Other seforim are Hebrew only for now.
-- Commentary English: Hebrew only for now.
-- Continuous scroll into next chapter: Previous/Next buttons instead.
-- Author pages: about line only, no author library yet.
-- Topics: not shown. Topic pages mix approved and unapproved sources.
-- Account, sync, public notes: local on this device only. No fake account.
+## Parity matrix
+| Sefaria feature | Status | Note |
+|---|---|---|
+| Library browse / table of contents | Done | Approved categories only |
+| Title and ref search | Done | Aliases, Hebrew, typo tolerance |
+| Full-text search | Done v4 | Hard title+version filter, leakage-tested |
+| Reader, versions picker | Done | Approved versions only |
+| English translation | Partial | Metsudah only, provisional; else Hebrew labeled |
+| Commentary panel per segment | Done | Bottom sheet, English where Metsudah exists |
+| Cross-references / links graph | Done | By type, approved only |
+| Continuous scroll | Done v4 | Inline next section + button |
+| Calendars / daily learning | Done | Filtered refs, checkmarks v4 |
+| Dictionary / lexicon | Done | Double-tap Hebrew word |
+| Authors | Done v4 | From approved titles/categories |
+| Saved, notes, highlights, history | Done | Local only, tags v4 |
+| Settings | Done v4 | Language, layout, nikud, theme auto, size |
+| Share / deep links | Done | WhatsApp card v4 |
+| Topics | Blocked for now | Topic pages mix unapproved sources; rebuild only if provably filtered |
+| Sheets | Blocked | User content, cannot be strictly filtered |
+| Account and sync | Later | Needs backend and Mendel decision; no fake account |
+| Public notes / social | Blocked | Unfiltered user content |
+| Chrome Web Store filter | Later | Needs store listing so install is one press |
+| More English translations | Later | Each needs approval and license check |
 
 ## Blocked by kosher rule
-- Sheets: blocked. User sheets can contain anything and cannot be strictly filtered yet.
+- Sheets, public notes, social features: unfiltered user content.
 - Reform, Conservative, Hadar, YCT, egalitarian sources: hidden and blocked.
 - JPS translations old and new: hidden and blocked.
 - Modern Orthodox and Zohar/Kabbalah: held out until Mendel decides.
 - Unapproved translations and versions: never shown in picker, search, or text.
 
-## Later, if Mendel wants
-- Full text search with strict result filtering
-- More approved English translations after approval and license check
-- Author pages with approved seforim only
-- Topics rebuilt from approved seforim only
-- Account and sync across devices
-- Chrome Web Store listing so filter installs in one press
+## Still needs work (honest, in order)
+1. Real-device testing on Mendel phone; live full-text search feel and speed.
+2. More approved English translations and commentary English, after approval and license check.
+3. Topics rebuilt from approved seforim only, if it can be proven safe.
+4. Account and sync across devices (saved, notes, highlights, place, streak).
+5. Chrome Web Store listing for one-press filter install.
+6. Swipe between sections; richer author bios from approved sources only.

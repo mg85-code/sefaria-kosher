@@ -1,11 +1,12 @@
 // ==UserScript==
 // @name Kosher Sefaria Filter
-// @version 2.0
+// @version 4.0
 // @description Hides non-approved seforim on Sefaria. Allowlist only.
 // @match https://www.sefaria.org/*
 // @match https://sefaria.org/*
 // @run-at document-start
 // ==/UserScript==
+
 
 /* Kosher allowlist for Sefaria filtering. Shared by platform and filter.
    Rule: allowlist only. Anything not approved here is hidden/blocked.
@@ -61,9 +62,11 @@ function isApprovedVersion(v){
  var t=v.versionTitle||"";
  if(blockedText(t))return false;
  if(v.language==="he"||v.actualLanguage==="he")return true;
- /* English provisional: Metsudah only, CC-BY, pending Mendel approval.
-    Kehot is copyrighted, held out. Koren/Steinsaltz held out for now. */
- return /^Metsudah/.test(t);
+ /* English provisional: Metsudah only, pending Mendel approval.
+    Metsudah titles vary ("Metsudah Chumash...", "Rashi Chumash, Metsudah
+    Publications, 2009"), so Metsudah anywhere in the version title counts.
+    Kehot is copyrighted, held out. Koren/Steinsaltz/JPS held out (blocked above). */
+ return /Metsudah/i.test(t);
 }
 global.KOSHER={isApprovedTitle:isApprovedTitle,isApprovedVersion:isApprovedVersion,blockedText:blockedText,APPROVED_TITLES:Array.from(APPROVED_TITLES),APPROVED_PREFIXES:APPROVED_PREFIXES};
 })(typeof window!=="undefined"?window:globalThis);

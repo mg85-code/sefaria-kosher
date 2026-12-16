@@ -6,6 +6,19 @@
 <meta name="description" content="Seforim. A filtered front door to Sefaria. Only approved kosher seforim.">
 <title>Seforim · Kosher Sefaria</title>
 <meta name="theme-color" content="#17283d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Seforim">
+<meta property="og:title" content="Seforim · Kosher Sefaria">
+<meta property="og:description" content="Only approved kosher seforim. A filtered front door to Sefaria, text live from Sefaria.">
+<meta property="og:url" content="https://sefaria-kosher.web.app">
+<meta property="og:image" content="https://sefaria-kosher.web.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Seforim, Kosher Sefaria. Only approved kosher seforim.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Seforim · Kosher Sefaria">
+<meta name="twitter:description" content="Only approved kosher seforim. A filtered front door to Sefaria, text live from Sefaria.">
+<meta name="twitter:image" content="https://sefaria-kosher.web.app/og-image.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -180,11 +193,11 @@ button,input,select,summary{min-height:44px}
 #progressBar{height:100%;width:0;background:var(--gold);transition:width .15s}
 .sheet-backdrop{position:fixed;inset:0;background:rgba(20,16,8,.38);z-index:70}
 .comm-panel.sheet{position:fixed;left:0;right:0;bottom:0;z-index:71;margin:0 auto;max-width:820px;max-height:72vh;overflow:auto;border-radius:24px 24px 0 0;padding:14px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -12px 44px rgba(0,0,0,.25);animation:up .22s ease}
-@keyframes up{from{transform:translateY(26px);opacity:.6}to{transform:none;opacity:1}}
+@keyframes up{from{transform:translateY(26px)}to{transform:none}}
 .sheet-grab{width:46px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 10px}
 .sheet-close{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:18px}
 .drawer{position:fixed;top:0;bottom:0;left:0;width:min(88vw,400px);z-index:71;background:var(--bg);box-shadow:12px 0 44px rgba(0,0,0,.22);overflow:auto;padding:18px 16px calc(24px + env(safe-area-inset-bottom));animation:slide .22s ease}
-@keyframes slide{from{transform:translateX(-30px);opacity:.6}to{transform:none;opacity:1}}
+@keyframes slide{from{transform:translateX(-30px)}to{transform:none}}
 .drawer h3{font-family:Georgia,serif;text-align:center;margin:4px 40px 14px;font-size:22px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:90;background:var(--navy);color:var(--bg);border-radius:999px;padding:12px 20px;font-weight:700;font-size:14px;box-shadow:var(--shadow)}
 html[data-theme="night"] #toast{background:var(--gold);color:#17130a}
@@ -197,6 +210,77 @@ html[data-theme="night"] #toast{background:var(--gold);color:#17130a}
 }
 @media(min-width:900px){.bottomnav-in{max-width:520px}}
 @media print{.bottomnav,#progressWrap,.sheet-backdrop{display:none!important}body{padding-bottom:0}}
+
+/* v4 refine */
+:root{--radius:22px}
+html[data-theme="night"]{--muted:#b8ad97;--line:#3a4657}
+body{line-height:1.5}
+.wrap{max-width:1080px}
+.hero h1{letter-spacing:.5px}
+.card{border-radius:22px;padding:20px;box-shadow:0 3px 14px rgba(74,56,20,.05)}
+.card .t{font-size:21px}
+.rows{border-radius:22px}
+.rowitem{padding:17px 18px}
+.reader-sheet{border-radius:28px;padding:14px clamp(16px,4.5vw,48px)}
+.seg{padding:20px 8px}
+.seg .heb{line-height:2.05}
+.seg .en{line-height:1.8}
+.comm-panel.sheet{border-radius:28px 28px 0 0;padding:16px 20px calc(22px + env(safe-area-inset-bottom))}
+.bottomnav-in{grid-template-columns:repeat(5,1fr)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:760px;margin:22px auto 0}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 6px 12px;text-align:center;font-weight:700;font-size:13px;color:var(--ink)}
+.tile .ic{display:block;font-size:21px;font-family:Georgia,serif;color:var(--gold);line-height:1.2;margin-bottom:4px}
+.tile:hover{border-color:var(--gold)}
+@media(max-width:640px){.tiles{grid-template-columns:repeat(5,1fr);gap:7px}.tile{font-size:11.5px;padding:12px 2px 10px;border-radius:15px}}
+.today-card{position:relative;text-align:left}
+.today-card .openbtn{display:block;width:100%;text-align:left;padding:0}
+.donebtn{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-size:19px;color:var(--line);line-height:1}
+.today-card .k,.today-card .t{padding-right:52px}
+.donebtn.done{background:var(--gold);border-color:var(--gold);color:#fffdf7}
+.today-card.isdone{opacity:.72}
+.today-card.isdone .t{text-decoration:line-through;text-decoration-color:var(--gold);text-decoration-thickness:2px}
+.streak{text-align:center;color:var(--muted);font-size:13.5px;margin-top:12px}
+.streak b{color:var(--gold)}
+.sec-divider{display:flex;align-items:center;gap:14px;margin:26px 4px 6px;color:var(--gold);font-family:Georgia,serif;font-weight:700;font-size:17px;text-align:center}
+.sec-divider:before,.sec-divider:after{content:"";flex:1;height:1px;background:var(--line)}
+.sec-divider .h{font-size:18px}
+#keepReading{width:100%;margin:16px 0 4px;padding:17px;border-radius:20px;border:1.5px dashed var(--gold);background:var(--goldsoft);font-weight:700;font-size:16px;color:var(--ink)}
+.page-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;margin:14px 0;line-height:1.7}
+.page-card h3{font-family:Georgia,serif;margin:4px 0 10px;font-size:21px;text-align:center}
+.page-card p{margin:10px 0;color:var(--ink)}
+.page-card .muted{color:var(--muted);font-size:14px}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 2px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.setrow:last-child{border-bottom:0}
+.setrow .lab{font-weight:700}
+.setrow .sub{color:var(--muted);font-size:13px}
+.tagchip{display:inline-block;background:var(--goldsoft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin:3px 4px 0 0}
+.saved-row{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line2)}
+.saved-row:last-child{border-bottom:0}
+.saved-row .main{flex:1;min-width:0;text-align:left;padding:0}
+.saved-row .t{font-family:Georgia,serif;font-size:18px;font-weight:600}
+.taginput{border:1px solid var(--line);background:var(--paper2);border-radius:999px;padding:9px 14px;font-size:14px;width:150px;outline:0}
+.ft-row{display:block;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:10px 0}
+.ft-row:hover{border-color:var(--gold)}
+.ft-row .t{font-family:Georgia,serif;font-size:18px;font-weight:700}
+.ft-row .h{color:var(--gold);font-size:16px;margin-left:8px}
+.ft-row .snip{margin-top:7px;line-height:1.75;font-size:15.5px}
+.ft-row .snip.he{direction:rtl;text-align:right;font-size:18px}
+.ft-row .snip b{background:var(--goldsoft);border-radius:4px;padding:0 2px}
+.ft-row .ver{color:var(--muted);font-size:12px;margin-top:7px}
+.bigbtn{display:block;text-align:center;background:var(--navy);color:var(--bg);border-radius:999px;padding:16px 22px;font-weight:700;font-size:16px;text-decoration:none;margin:14px auto;max-width:420px}
+html[data-theme="night"] .bigbtn{background:var(--gold);color:#17130a}
+.bigbtn.alt{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.foot a{color:var(--gold);font-weight:700}
+@media print{
+ .topbar,.bottomnav,.toolbar,.controls,.prevnext,.tap-hint,.comm-panel,.tiles,#keepReading,.donebtn,#progressWrap,.sheet-backdrop,#toast{display:none!important}
+ body{background:#fff;padding-bottom:0}
+ .wrap{padding:0;max-width:none}
+ .reader-sheet{border:0;box-shadow:none;border-radius:0;padding:0}
+ .seg{break-inside:avoid;cursor:default}
+ .seg:hover{background:none}
+ .viewhead h2{font-size:30px}
+ .foot{margin-top:24px}
+}
 </style>
 </head>
 <body data-lang="both">
@@ -229,10 +313,18 @@ html[data-theme="night"] #toast{background:var(--gold);color:#17130a}
    <div id="recentRow"></div>
   </form>
  </div>
+ <nav class="tiles" aria-label="More">
+ <button class="tile" data-page="authors"><span class="ic">✎</span>Authors</button>
+ <button class="tile" data-page="history"><span class="ic">↺</span>History</button>
+ <button class="tile" data-page="settings"><span class="ic">⚙</span>Settings</button>
+ <button class="tile" data-page="download"><span class="ic">↓</span>Get app</button>
+ <button class="tile" data-page="help"><span class="ic">?</span>Help</button>
+</nav>
+ <div class="toolbar"><button class="pill" id="shareHomeBtn">Share Seforim</button></div>
  <div id="searchResults"></div>
  <section class="block" id="todayBlock" hidden>
   <div class="block-head"><h2>Today</h2><span id="todayDate"></span></div>
-  <div class="grid" id="todayGrid"></div>
+  <div class="grid" id="todayGrid"></div><div class="streak" id="todayStreak"></div>
  </section>
  <section class="block" id="startBlock">
   <div class="block-head"><h2>Start here</h2><span>Approved only</span></div>
@@ -261,7 +353,7 @@ html[data-theme="night"] #toast{background:var(--gold);color:#17130a}
 <div id="contentsView" hidden>
  <div class="toolbar"><button class="pill" data-back>Back</button><button class="pill primary" id="startReadingBtn">Start reading</button></div>
  <div class="viewhead"><div class="kicker">Contents</div><h2 id="contentsTitle"></h2><div class="h he" id="contentsHe"></div><div class="rule"></div></div>
- <div id="contentsBody"><div class="skel"></div><div class="skel"></div></div>
+ <div id="contentsAuthor"></div><div id="contentsBody"><div class="skel"></div><div class="skel"></div></div>
 </div>
 
 <div id="readerView" hidden>
@@ -287,8 +379,15 @@ html[data-theme="night"] #toast{background:var(--gold);color:#17130a}
  </div>
  <div class="tap-hint" id="tapHint">Tap a verse for commentaries.</div>
  <div class="reader-sheet" id="textSheet"></div>
+ <button id="keepReading" hidden>Keep reading</button><div id="readSentinel"></div>
  <div class="prevnext"><button id="prevBtn">Previous</button><button id="nextBtn">Next</button></div>
  <div class="note" id="versionNote"></div>
+</div>
+
+<div id="pageView" hidden>
+ <div class="toolbar"><button class="pill" data-back>Back</button></div>
+ <div class="viewhead"><div class="kicker" id="pageKicker"></div><h2 id="pageTitle"></h2><div class="h he" id="pageHe"></div><div class="rule"></div></div>
+ <div id="pageBody"></div>
 </div>
 
 <div id="progressWrap" hidden><div id="progressBar"></div></div>
@@ -298,8 +397,9 @@ html[data-theme="night"] #toast{background:var(--gold);color:#17130a}
 <button data-nav="library"><span class="ic">▦</span>Library</button>
 <button data-nav="today"><span class="ic">☀</span>Today</button>
 <button data-nav="saved"><span class="ic">★</span>Saved</button>
+<button data-nav="more"><span class="ic">☰</span>More</button>
 </div></nav>
-<div class="foot">Text and links: Sefaria (sefaria.org), shown live, not copied. Version license shown with each text.<br>This filter is not made by Sefaria. · v3</div>
+<div class="foot">Text and links: Sefaria (sefaria.org), shown live, not copied. Version license shown with each text.<br>This filter is not made by Sefaria. · <a href="#/help">Help and about</a> · <a href="#/download">Get the app</a> · v4</div>
 </main>
 <script src="allowlist.js"></script>
 <script>
@@ -347,7 +447,7 @@ function readStore(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){re
 const scrollPos={};let curView="homeView";
 function show(view,keepScroll){
  scrollPos[curView]=window.scrollY;
- ["homeView","browseView","contentsView","readerView"].forEach(v=>$(v).hidden=v!==view);
+ ["homeView","browseView","contentsView","readerView","pageView"].forEach(v=>$(v).hidden=v!==view);
  curView=view;
  window.scrollTo(0,keepScroll?(scrollPos[view]||0):0);
  document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",view==="homeView"&&b.dataset.nav==="home"||view==="browseView"&&b.dataset.nav==="library"));
@@ -429,12 +529,16 @@ function renderContinue(){
  $("continueBox").innerHTML="<button class='card continue-card' data-open-ref='"+esc(c.ref)+"'><div class='k'>Continue reading · one tap</div><div class='t'>"+esc(c.ref)+"</div>"+(c.heRef?"<div class='h he'>"+esc(c.heRef)+"</div>":"")+"<div class='s'>Tap to go straight back"+(c.seg!=null?" to line "+(c.seg+1):"")+"</div></button>";
  bindCards($("continueBox"));
 }
+function savedTags(){return readStore("ks_saved_tags")||{}}
 function renderSaved(){
  const s=readStore("ks_saved")||[];
  const items=s.filter(r=>approvedRef(r));
+ const tags=savedTags();
  $("savedBlock").hidden=!items.length;
- $("savedRows").innerHTML=items.map(r=>rowHTML({title:r,heTitle:"",cats:[]},r)).join("");
+ $("savedRows").innerHTML=items.slice(0,8).map(r=>rowHTML({title:r,heTitle:(tags[r]||[]).join(" · "),cats:[]},r)).join("")
+  +(items.length>8?"<button class='rowitem' id='savedAllBtn'><span class='main'><span class='t'>All saved ("+items.length+")</span></span><span class='chev'>›</span></button>":"");
  bindCards($("savedRows"));
+ const ab=$("savedAllBtn");if(ab)ab.onclick=()=>location.hash="#/savedpage";
 }
 function rowHTML(x,ref){
  const attr=ref?"data-open-ref='"+esc(ref)+"'":"data-open-title='"+esc(x.title)+"'";
@@ -453,19 +557,43 @@ async function loadToday(){
   renderTodayItems(items);
  }catch(e){}
 }
+function todayKey(x){return x.title.en+"|"+x.ref}
 function renderTodayItems(items){
   $("todayBlock").hidden=false;
   $("todayDate").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+  const day=new Date().toISOString().slice(0,10);
+  const done=new Set((readStore("ks_today_done")||{})[day]||[]);
   $("todayGrid").innerHTML=items.map(x=>{
    const ref=x.title.en==="Parashat Hashavua"?x.ref.split("-")[0]:x.ref;
-   return "<button class='card' data-open-ref='"+esc(ref)+"'><div class='k'>"+esc(x.title.en)+"</div><div class='t'>"+esc(x.displayValue.en||x.ref)+"</div>"
+   const k=todayKey(x),isDone=done.has(k);
+   return "<div class='card today-card"+(isDone?" isdone":"")+"'><button class='openbtn' data-open-ref='"+esc(ref)+"'><div class='k'>"+esc(x.title.en)+"</div><div class='t'>"+esc(x.displayValue.en||x.ref)+"</div>"
     +(x.displayValue.he?"<div class='h he'>"+esc(x.displayValue.he)+"</div>":"")
-    +"<div class='s'>"+esc(x.ref)+" · tap to read</div></button>";
+    +"<div class='s'>"+esc(x.ref)+" · tap to read</div></button>"
+    +"<button class='donebtn"+(isDone?" done":"")+"' data-done='"+esc(k)+"' aria-label='Mark done' title='Mark done'>✓</button></div>";
   }).join("");
   bindCards($("todayGrid"));
+  $("todayGrid").querySelectorAll("[data-done]").forEach(b=>b.onclick=()=>{
+   const all=readStore("ks_today_done")||{};const set=new Set(all[day]||[]);
+   set.has(b.dataset.done)?set.delete(b.dataset.done):set.add(b.dataset.done);
+   all[day]=[...set];store("ks_today_done",all);
+   renderTodayItems(items);toast(set.has(b.dataset.done)?"Done. Yasher koach.":"Unmarked");
+  });
+  renderStreak(done.size,items.length);
   const prefetch=()=>items.slice(0,3).forEach(x=>{const ref=x.title.en==="Parashat Hashavua"?x.ref.split("-")[0]:x.ref;
    fetch(API+"/v3/texts/"+encodeURIComponent(ref.replace(/ /g,"_"))+"?version=hebrew").catch(()=>{})});
   if("requestIdleCallback" in window)requestIdleCallback(prefetch,{timeout:4000});else setTimeout(prefetch,2500);
+}
+function renderStreak(doneCount,total){
+ const all=readStore("ks_today_done")||{};
+ let streak=0;const d=new Date();
+ if(!(all[d.toISOString().slice(0,10)]||[]).length)d.setDate(d.getDate()-1);
+ while((all[d.toISOString().slice(0,10)]||[]).length){streak++;d.setDate(d.getDate()-1)}
+ const totalDone=Object.values(all).reduce((a,v)=>a+(v?v.length:0),0);
+ const el=$("todayStreak");if(!el)return;
+ el.innerHTML="<b>"+doneCount+" of "+total+" done today</b>"
+  +(streak>1?" · "+streak+" day streak":"")
+  +(totalDone?" · "+totalDone+" finished in all":"")
+  +" · press ✓ when finished";
 }
 function parseRefQuery(q){
  const raw=q.trim().replace(/_/g," ");
@@ -528,8 +656,12 @@ function doSearch(q){
  }
  if(titles.length)html+="<div class='rows' style='margin-top:12px'>"+titles.map(x=>rowHTML(x)).join("")+"</div>";
  if(!ref&&!titles.length)html+="<div class='msg'>No approved sefer found.<div class='sub'>Try a name like Tanya, Brachos, or Bereshis 1.</div></div>";
+ html+="<div class='toolbar'><button class='pill primary' id='fullTextBtn'>Search inside seforim for \u201c"+esc(q)+"\u201d</button></div>"
+  +"<div class='note'>Inside search shows approved seforim and approved versions only. Everything else is hidden.</div>"
+  +"<div id='fullTextResults'></div>";
  html+="</section>";
  box.innerHTML=html;bindCards(box);
+ const ftb=$("fullTextBtn");if(ftb)ftb.onclick=()=>doFullTextSearch(q,0);
  box.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function openBrowse(i){
@@ -624,11 +756,14 @@ async function openContents(title){
   let schema=readStore("ks_schema_"+title);
   if(!schema){
    const d=await fetchJSON(API+"/v2/raw/index/"+encodeURIComponent(title));
-   schema=d.schema;store("ks_schema_"+title,schema);
+   schema=d.schema;if(d.authors)schema._authors=d.authors;
+   store("ks_schema_"+title,schema);
   }
   contentsFirstRef=firstRefFromSchema(title,schema);
  const place=readStore("ks_place_"+title);
  if(place&&place.ref&&approvedRef(place.ref)){contentsFirstRef=place.ref;$("startReadingBtn").textContent="Continue "+place.ref}else $("startReadingBtn").textContent="Start reading";
+  const slugs=(schema&&schema._authors)||[];
+  renderContentsAuthor(title,slugs);
   const about=x.desc?"<div class='note'>"+esc(x.desc)+"</div>":"";
   $("contentsBody").innerHTML=about+contentsHTML(title,schema,[]);
   bindCards($("contentsBody"));
@@ -637,10 +772,12 @@ async function openContents(title){
   $("contentsBody").innerHTML="<div class='msg'>Contents could not load.<div class='sub'>You can still start reading.</div></div>";
  }
 }
-let curData=null,curSegIndex=null,curLinks=[],settings=readStore("ks_settings")||{lang:"both",fs:1,theme:"day",layout:"side",nikud:true};
+let curData=null,curSegIndex=null,curLinks=[],settings=readStore("ks_settings")||{lang:"both",fs:1,theme:"day",themeMode:"day",layout:"side",nikud:true};
 function applySettings(){
  document.body.dataset.lang=settings.lang;
  document.body.dataset.layout=settings.layout;
+ if(!settings.themeMode)settings.themeMode=settings.theme||"day";
+ settings.theme=settings.themeMode==="auto"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):settings.themeMode;
  document.documentElement.dataset.theme=settings.theme;
  document.documentElement.style.setProperty("--fs",settings.fs);
  $("themeBtn").textContent=settings.theme==="night"?"Day":"Night";
@@ -653,45 +790,69 @@ function stripNikud(html){
  let n;while(n=walker.nextNode())n.textContent=n.textContent.replace(/[\u0591-\u05c7]/g,"");
  return d.innerHTML;
 }
-function segRefFor(i){
- if(!curData)return curRef;
- const sec=curData.sectionRef||curRef;
- if(/:/.test(sec)&&!/:/.test(sec.split(" ").pop()))return sec;
- const m=String(curRef).match(/:(\d+)(?:-|$)/);
- if(m&&curData.ref&&curData.ref.includes("-"))return sec+":"+(parseInt(m[1],10)+i);
- return sec+":"+(i+1);
+function segRefsForSection(data,ref,n){
+ const sec=data.sectionRef||ref;
+ const m=String(ref).match(/:(\d+)(?:-|$)/);
+ const base=(m&&data.ref&&data.ref.includes("-"))?parseInt(m[1],10):1;
+ return Array.from({length:n},(_,i)=>sec+":"+(base+i));
+}
+let readerSections=[],appending=false,appendCount=0;
+async function getVersions(title){
+ const cached=readStore("ks_versions_"+title);
+ if(cached&&cached.list&&Date.now()-cached.t<7*24*3600*1000)return cached.list;
+ const d=await fetchJSON(API+"/versions/"+encodeURIComponent(title));
+ const list=(Array.isArray(d)?d:(d.versions||[])).filter(v=>KOSHER.isApprovedVersion(v));
+ store("ks_versions_"+title,{t:Date.now(),list:list});
+ return list;
+}
+async function fetchText(ref,title,heVersion){
+ let enTitle=null;
+ try{
+  const list=await getVersions(title);
+  const en=list.find(v=>v.language==="en");
+  if(en)enTitle=en.versionTitle;
+ }catch(e){enTitle="Metsudah Chumash, Metsudah Publications, 2009"}
+ const he=heVersion?("hebrew|"+heVersion):"hebrew";
+ let url=API+"/v3/texts/"+encodeURIComponent(ref.replace(/ /g,"_"))+"?version="+encodeURIComponent(he);
+ if(enTitle)url+="&version="+encodeURIComponent("english|"+enTitle);
+ return fetchJSON(url);
+}
+function noteVersions(d){
+ const versions=(d.versions||[]).filter(v=>KOSHER.isApprovedVersion(v));
+ $("versionNote").textContent=versions.map(v=>(v.language==="he"?"Hebrew: ":"English: ")+v.versionTitle+" ("+(v.license||"license as on Sefaria")+")").join(" · ")+" · Source: Sefaria";
+}
+function rememberPlace(title,d,ref){
+ store("ks_continue",{ref:ref,heRef:d.heRef||"",t:Date.now()});
+ store("ks_place_"+title,{ref:ref,heRef:d.heRef||"",t:Date.now()});
+ try{store("ks_last_text",{ref:ref,data:d,t:Date.now()})}catch(e){}
+ let h=(readStore("ks_history")||[]).filter(x=>x.ref!==ref);
+ h.unshift({ref:ref,heRef:d.heRef||"",t:Date.now()});
+ store("ks_history",h.slice(0,100));
 }
 async function openRef(ref,opts){
  opts=opts||{};
  ref=String(ref||"").replace(/_/g," ").trim();
+ closeSheet();
  show("readerView");
  if(!opts.keepHash)location.hash="#/ref/"+encodeURIComponent(ref);
  const title=approvedRef(ref);
- curTitle=title;curRef=ref;curSegIndex=null;
+ curTitle=title;curRef=ref;curSegIndex=null;readerSections=[];appendCount=0;
  $("textSheet").innerHTML="<div class='skel'></div><div class='skel'></div><div class='skel'></div>";
- $("versionNote").textContent="";$("tapHint").hidden=false;
+ $("versionNote").textContent="";$("tapHint").hidden=false;$("keepReading").hidden=true;
  if(!title){
   $("refTitle").textContent="Not in kosher list";$("heTitle").textContent="";
   $("textSheet").innerHTML="<div class='msg'>This sefer is not in the approved kosher list.<div class='sub'>It is hidden here and in the filter.</div></div>";
   curNext=curPrev=null;updatePrevNext();return;
  }
  $("refTitle").textContent=ref;$("heTitle").textContent=BYTITLE[title].heTitle||"";
- const heVersion=opts.heVersion?("hebrew|"+opts.heVersion):"hebrew";
- const url=API+"/v3/texts/"+encodeURIComponent(ref.replace(/ /g,"_"))
-  +"?version="+encodeURIComponent(heVersion)
-  +"&version="+encodeURIComponent("english|Metsudah Chumash, Metsudah Publications, 2009");
  try{
-  const d=await fetchJSON(url);
+  const d=await fetchText(ref,title,opts.heVersion);
   curData=d;curRef=d.ref||ref;curNext=d.next;curPrev=d.prev;
+  readerSections=[{ref:curRef,heRef:d.heRef||"",data:d}];
   $("refTitle").textContent=curRef;$("heTitle").textContent=d.heRef||"";
   renderText();
-  updatePrevNext();updateSaveBtn();
-  const versions=(d.versions||[]).filter(v=>KOSHER.isApprovedVersion(v));
-  $("versionNote").textContent=versions.map(v=>(v.language==="he"?"Hebrew: ":"English: ")+v.versionTitle+" ("+(v.license||"license as on Sefaria")+")").join(" · ")+" · Source: Sefaria";
-  store("ks_continue",{ref:curRef,heRef:d.heRef||"",t:Date.now()});
-  store("ks_place_"+title,{ref:curRef,heRef:d.heRef||"",t:Date.now()});
-  try{store("ks_last_text",{ref:curRef,data:d,t:Date.now()})}catch(e){}
-  saveRecent(curRef);
+  updatePrevNext();updateSaveBtn();updateKeepReading();noteVersions(d);
+  rememberPlace(title,d,curRef);
   loadVersionPicker(title);
   const vm=ref.match(/:(\d+)$/);
   if(vm&&!ref.includes("-")){
@@ -701,33 +862,67 @@ async function openRef(ref,opts){
   }
  }catch(e){
   const last=readStore("ks_last_text");
-  if(last&&last.ref===ref&&last.data){curData=last.data;curRef=last.data.ref||ref;curNext=last.data.next;curPrev=last.data.prev;$("refTitle").textContent=curRef;$("heTitle").textContent=last.data.heRef||"";renderText();updatePrevNext();updateSaveBtn();$("versionNote").textContent="Offline. Last read copy on this device. Source: Sefaria";return}
+  if(last&&last.ref===ref&&last.data){curData=last.data;curRef=last.data.ref||ref;curNext=last.data.next;curPrev=last.data.prev;readerSections=[{ref:curRef,heRef:last.data.heRef||"",data:last.data}];$("refTitle").textContent=curRef;$("heTitle").textContent=last.data.heRef||"";renderText();updatePrevNext();updateSaveBtn();updateKeepReading();$("versionNote").textContent="Offline. Last read copy on this device. Source: Sefaria";return}
   $("textSheet").innerHTML="<div class='msg'>Could not load from Sefaria.<div class='sub'>Check connection, then try again.</div><div class='toolbar'><button class='pill primary' id='retryBtn'>Try again</button></div></div>";
   const rb=$("retryBtn");if(rb)rb.onclick=()=>openRef(ref,opts);
   curNext=curPrev=null;updatePrevNext();
  }
 }
-function renderText(){
- if(!curData)return;
- const versions=(curData.versions||[]).filter(v=>KOSHER.isApprovedVersion(v));
- const he=versions.find(v=>v.language==="he"),en=versions.find(v=>v.language==="en");
- const heSegs=he?flatten(he.text):[],enSegs=en?flatten(en.text):[];
- const n=Math.max(heSegs.length,enSegs.length);
+function updateKeepReading(){
+ const b=$("keepReading");
+ if(curNext&&approvedRef(curNext)){b.hidden=false;b.textContent="Keep reading · "+curNext}
+ else b.hidden=true;
+}
+async function appendNext(){
+ if(appending||!curNext||curView!=="readerView")return;
+ const nextRef=curNext,title=approvedRef(nextRef);
+ if(!title){curNext=null;updateKeepReading();return}
+ appending=true;appendCount++;
+ const b=$("keepReading");b.textContent="Loading "+nextRef+" ...";
+ try{
+  const d=await fetchText(nextRef,title);
+  curData=d;curRef=d.ref||nextRef;curNext=d.next;curPrev=d.prev;curTitle=title;
+  readerSections.push({ref:curRef,heRef:d.heRef||"",data:d});
+  if(readerSections.length>12)readerSections=readerSections.slice(-12);
+  $("refTitle").textContent=curRef;$("heTitle").textContent=d.heRef||"";
+  try{history.replaceState(null,"","#/ref/"+encodeURIComponent(curRef))}catch(e){}
+  renderText(true);
+  updatePrevNext();updateSaveBtn();updateKeepReading();noteVersions(d);
+  rememberPlace(title,d,curRef);
+ }catch(e){
+  b.hidden=false;b.textContent="Could not load next. Press to try again.";
+ }finally{appending=false}
+}
+function renderText(keepScroll){
+ if(!readerSections.length)return;
+ const y=window.scrollY;
  const highlights=new Set(readStore("ks_highlights")||[]);
- if(!n){
-  $("textSheet").innerHTML="<div class='msg'>No approved text here.<div class='sub'>Try Contents or Next.</div></div>";
-  return;
- }
- curSegRefs=Array.from({length:n},(_,i)=>segRefFor(i));
- $("textSheet").innerHTML=Array.from({length:n},(_,i)=>{
-  let heb=clean(heSegs[i]||"");
-  if(!settings.nikud)heb=stripNikud(heb);
-  const hl=highlights.has(curSegRefs[i])?" style='background:var(--goldsoft)'":"";
-  return "<div class='seg' data-seg='"+i+"' tabindex='0' role='button' aria-label='Open connections for segment "+(i+1)+"'"+hl+">"
-   +(en?"<div class='en'><span class='num'>"+(i+1)+"</span>"+clean(enSegs[i]||"")+"</div>":"<div class='en'><span class='num'>"+(i+1)+"</span></div>")
-   +"<div class='heb he'>"+heb+"</div></div>";
- }).join("");
- if(!en&&settings.lang==="en")$("tapHint").textContent="No approved English here yet. Hebrew is shown.";
+ let html="",segIdx=0,anyEn=false,anyText=false;
+ curSegRefs=[];
+ readerSections.forEach((sec,si)=>{
+  const versions=(sec.data.versions||[]).filter(v=>KOSHER.isApprovedVersion(v));
+  const he=versions.find(v=>v.language==="he"),en=versions.find(v=>v.language==="en");
+  if(en)anyEn=true;
+  const heSegs=he?flatten(he.text):[],enSegs=en?flatten(en.text):[];
+  const n=Math.max(heSegs.length,enSegs.length);
+  if(si>0)html+="<div class='sec-divider'><span>"+esc(sec.ref)+"</span>"+(sec.heRef?"<span class='h he'>"+esc(sec.heRef)+"</span>":"")+"</div>";
+  if(!n){html+="<div class='msg'>No approved text here.<div class='sub'>Try Contents or Next.</div></div>";return}
+  anyText=true;
+  const refs=segRefsForSection(sec.data,sec.ref,n);
+  for(let i=0;i<n;i++){
+   let heb=clean(heSegs[i]||"");
+   if(!settings.nikud)heb=stripNikud(heb);
+   const hl=highlights.has(refs[i])?" style='background:var(--goldsoft)'":"";
+   html+="<div class='seg' data-seg='"+segIdx+"' tabindex='0' role='button' aria-label='Open connections for "+esc(refs[i])+"'"+hl+">"
+    +"<div class='en'><span class='num'>"+(i+1)+"</span>"+(en?clean(enSegs[i]||""):"")+"</div>"
+    +"<div class='heb he'>"+heb+"</div></div>";
+   curSegRefs.push(refs[i]);segIdx++;
+  }
+ });
+ if(!anyText&&!html)html="<div class='msg'>No approved text here.<div class='sub'>Try Contents or Next.</div></div>";
+ $("textSheet").innerHTML=html;
+ if(!anyEn&&settings.lang==="en")$("tapHint").textContent="No approved English here yet. Hebrew is shown.";
+ else if(!anyEn)$("tapHint").textContent="Hebrew only here. Tap a line for commentaries. Double tap a Hebrew word for dictionary.";
  else $("tapHint").textContent="Tap a verse or line for commentaries and links. Double tap a Hebrew word for dictionary.";
  document.querySelectorAll("[data-seg]").forEach(el=>{
   el.onclick=()=>selectSegment(+el.dataset.seg,el);
@@ -737,6 +932,7 @@ function renderText(){
    if(sel&&/[\u05d0-\u05ea]/.test(sel))lookupWord(sel.replace(/[^\u05d0-\u05ea]/g,""));
   };
  });
+ if(keepScroll)window.scrollTo(0,y);
 }
 function updatePrevNext(){
  $("prevBtn").disabled=!curPrev;$("nextBtn").disabled=!curNext;
@@ -787,7 +983,7 @@ function renderConnTab(tab,segRef){
    store("ks_highlights",[...h]);renderText();
    const el=document.querySelector("[data-seg='"+curSegIndex+"']");if(el)selectSegment(curSegIndex,el);
   };
-  $("copySegBtn").onclick=()=>copyText(segRef+" · "+location.href);
+  $("copySegBtn").onclick=()=>copyText("Seforim: "+segRef+"\n"+location.href);
   $("noteSaveBtn").onclick=()=>{
    const n=readStore("ks_notes")||{};n[segRef]=$("noteBox").value;store("ks_notes",n);
    $("noteSaveBtn").textContent="Saved";
@@ -810,18 +1006,30 @@ function renderConnTab(tab,segRef){
 }
 async function openLinkText(link){
  const body=$("linkBody");if(!body)return;
- if(!approvedRef(link.ref)){body.innerHTML="<div class='note'>Not in kosher list.</div>";return}
+ const title=approvedRef(link.ref);
+ if(!title){body.innerHTML="<div class='note'>Not in kosher list.</div>";return}
  body.innerHTML="<div class='note'>Loading...</div>";
  try{
-  const d=await fetchJSON(API+"/v3/texts/"+encodeURIComponent(link.ref.replace(/ /g,"_"))+"?version=hebrew");
-  const v=(d.versions||[]).filter(x=>KOSHER.isApprovedVersion(x))[0];
-  const segs=v?flatten(v.text):[];
-  body.innerHTML="<h3>"+esc(link.index_title||link.ref)+"</h3>"
-   +segs.map(s=>"<div class='heb he'>"+clean(settings.nikud?s:stripNikud(clean(s)))+"</div>").join("")
-   +"<div class='toolbar'><button class='pill' id='openFullBtn'>Open full place</button></div>"
-   +"<div class='note'>"+esc(v?v.versionTitle+" ("+(v.license||"")+") · Source: Sefaria":"")+"</div>";
-  $("openFullBtn").onclick=()=>openRef(link.ref);
- }catch(e){body.innerHTML="<div class='note'>Could not load.</div>"}
+  const d=await fetchText(link.ref,title);
+  const versions=(d.versions||[]).filter(x=>KOSHER.isApprovedVersion(x));
+  const he=versions.find(v=>v.language==="he"),en=versions.find(v=>v.language==="en");
+  const heSegs=he?flatten(he.text):[],enSegs=en?flatten(en.text):[];
+  let html="<h3>"+esc(link.index_title||link.ref)+"</h3>";
+  if(en&&settings.lang!=="he"){
+   html+="<div class='note'>English: "+esc(en.versionTitle)+"</div>"
+    +enSegs.map(x=>"<div class='en'>"+clean(x)+"</div>").join("");
+  }
+  if(settings.lang!=="en"||!en){
+   html+=heSegs.map(x=>"<div class='heb he'>"+clean(settings.nikud?x:stripNikud(clean(x)))+"</div>").join("");
+  }
+  if(!en)html+="<div class='note'>Hebrew only here. No approved English yet.</div>";
+  if(!heSegs.length&&!enSegs.length)html+="<div class='note'>No approved text here.</div>";
+  html+="<div class='toolbar'><button class='pill' id='openFullBtn'>Open full place</button></div>"
+   +"<div class='note'>"+esc(versions.map(v=>v.versionTitle+" ("+(v.license||"license as on Sefaria")+")").join(" · "))+" · Source: Sefaria</div>";
+  body.innerHTML=html;
+  $("openFullBtn").onclick=()=>{closeSheet();openRef(link.ref)};
+ }catch(e){body.innerHTML="<div class='note'>Could not load. <button class='chipbtn' id='linkRetry'>Try again</button></div>";
+  const r=$("linkRetry");if(r)r.onclick=()=>openLinkText(link)}
 }
 async function lookupWord(word){
  if(!word)return;
@@ -845,9 +1053,8 @@ async function loadVersionPicker(title){
  const token=++versionPickerToken;
  const old=$("versionPicker");if(old)old.remove();
  try{
-  const d=await fetchJSON(API+"/versions/"+encodeURIComponent(title));
+  const list=await getVersions(title);
   if(token!==versionPickerToken)return;
-  const list=(Array.isArray(d)?d:(d.versions||[])).filter(v=>KOSHER.isApprovedVersion(v));
   const he=list.filter(v=>v.language==="he");
   if(he.length<2)return;
   const wrap=document.createElement("div");wrap.id="versionPicker";wrap.className="controls";
@@ -871,6 +1078,15 @@ function route(){
  if(m){openRef(decodeURIComponent(m[1]),{keepHash:true});return}
  m=h.match(/#\/contents\/(.+)/);
  if(m){openContents(decodeURIComponent(m[1]));return}
+ m=h.match(/#\/author\/(.+)/);
+ if(m){openAuthor(decodeURIComponent(m[1]));return}
+ if(h==="#/authors"){openAuthors();return}
+ if(h==="#/history"){openHistory();return}
+ if(h==="#/settings"){openSettings();return}
+ if(h==="#/help"){openHelp();return}
+ if(h==="#/download"){openDownload();return}
+ if(h==="#/more"){openMore();return}
+ if(h==="#/savedpage"){openSavedPage();return}
  show("homeView",true);renderContinue();renderSaved();
  if(h==="#/library")scrollToId("libraryBlock");
  else if(h==="#/today")scrollToId("todayBlock");
@@ -883,7 +1099,7 @@ document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{
 });
 $("brandBtn").onclick=goHome;
 $("homeBtn").onclick=goHome;
-$("themeBtn").onclick=()=>{settings.theme=settings.theme==="night"?"day":"night";applySettings()};
+$("themeBtn").onclick=()=>{settings.themeMode=settings.theme==="night"?"day":"night";applySettings()};
 $("searchForm").onsubmit=e=>{
  e.preventDefault();
  const q=$("q").value;
@@ -922,7 +1138,7 @@ $("nextBtn").onclick=()=>{if(curNext)openRef(curNext)};
 $("saveBtn").onclick=()=>{
  const s=new Set(readStore("ks_saved")||[]);
  s.has(curRef)?s.delete(curRef):s.add(curRef);
- store("ks_saved",[...s]);updateSaveBtn();toast(s.has(curRef)?"Saved":"Removed from Saved");
+ store("ks_saved",[...s]);updateSaveBtn();toast(s.has(curRef)?"Saved. Add a tag in Saved.":"Removed from Saved");
 };
 $("langCtl").querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{settings.lang=b.dataset.lang;applySettings();renderText()});
 $("fontUp").onclick=()=>{settings.fs=Math.min(1.45,+(settings.fs+0.08).toFixed(2));applySettings()};
@@ -937,14 +1153,9 @@ $("nikudBtn").onclick=()=>{
  $("nikudBtn").textContent=settings.nikud?"Nikud on":"Nikud off";
  applySettings();renderText();
 };
-$("shareBtn").onclick=async()=>{
- const data={title:curRef,text:curRef,url:location.href};
- if(navigator.share){try{await navigator.share(data);return}catch(e){}}
- await copyText(curRef+" · "+location.href);
- $("shareBtn").textContent="Copied";setTimeout(()=>$("shareBtn").textContent="Share",1400);
-};
+$("shareBtn").onclick=()=>shareSeforim(curRef,location.href);
 $("copyBtn").onclick=async()=>{
- await copyText(curRef+" · "+location.href);
+ await copyText("Seforim: "+curRef+"\n"+location.href);
  $("copyBtn").textContent="Copied";setTimeout(()=>$("copyBtn").textContent="Copy place",1400);
 };
 $("printBtn").onclick=()=>window.print();
@@ -962,13 +1173,14 @@ document.addEventListener("keydown",e=>{
 window.addEventListener("hashchange",route);
 (async()=>{
  applySettings();
+ if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener&&matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(settings.themeMode==="auto")applySettings()});
  $("layoutBtn").textContent=settings.layout==="stacked"?"Side by side":"Stacked";
  $("nikudBtn").textContent=settings.nikud?"Nikud on":"Nikud off";
  renderContinue();renderSaved();
  try{
   await loadIndex();
  }catch(e){
-  $("startGrid").innerHTML="<div class='msg'>Could not load Sefaria.<div class='sub'>Check connection and refresh.</div></div>";
+  $("startGrid").innerHTML="<div class='msg'>Could not load Sefaria.<div class='sub'>Check connection, then try again.</div><div class='toolbar'><button class='pill primary' onclick='location.reload()'>Try again</button></div></div>";
   return;
  }
  renderContinue();renderSaved();loadToday();
@@ -1028,8 +1240,11 @@ async function openContentsDrawer(title){
 document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{
  const n=b.dataset.nav;
  if(n==="home"){location.hash="";show("homeView");window.scrollTo(0,0);renderContinue();renderSaved()}
- else{location.hash="#/"+n;show("homeView",true);renderContinue();renderSaved();scrollToId(n==="library"?"libraryBlock":n==="today"?"todayBlock":"savedBlock")}
+ else if(n==="saved"){location.hash="#/savedpage"}
+ else if(n==="more"){location.hash="#/more"}
+ else{location.hash="#/"+n;show("homeView",true);renderContinue();renderSaved();scrollToId(n==="library"?"libraryBlock":"todayBlock")}
 });
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{location.hash="#/"+b.dataset.page});
 let scrollTick=false;
 window.addEventListener("scroll",()=>{
  if(curView!=="readerView"||scrollTick)return;scrollTick=true;
@@ -1051,6 +1266,264 @@ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installProm
  const b=document.createElement("button");b.className="chipbtn";b.textContent="Install app";b.onclick=async()=>{b.remove();installPrompt.prompt()};document.querySelector(".top-actions").prepend(b)});
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 renderRecent();
+
+/* v4 pages, authors, full-text search */
+function openPage(kicker,title,he,html){
+ $("pageKicker").textContent=kicker||"";
+ $("pageTitle").textContent=title||"";
+ $("pageHe").textContent=he||"";
+ $("pageBody").innerHTML=html;
+ show("pageView");
+ document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav==="more"));
+ bindCards($("pageBody"));
+}
+function openMore(){
+ const rows=[["authors","Authors","Approved seforim by author"],["history","History","Places you read recently"],["savedpage","Saved","Bookmarks and tags"],["settings","Settings","Language, text size, theme"],["download","Get the app","Android app and install"],["help","Help and about","What this is, the kosher rule"]];
+ openPage("Seforim","More","","<div class='rows'>"+rows.map(r=>"<button class='rowitem' data-goto='"+r[0]+"'><span class='main'><span class='t'>"+r[1]+"</span><span class='s' style='display:block'>"+r[2]+"</span></span><span class='chev'>›</span></button>").join("")+"</div>");
+ $("pageBody").querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>location.hash="#/"+b.dataset.goto);
+}
+/* Authors: derived from approved index titles and categories only */
+const AUTHOR_HE={"Rashi":"רש״י","Ramban":"רמב״ן","Rambam":"רמב״ם","Sforno":"ספורנו","Or HaChaim":"אור החיים","Malbim":"מלבי״ם","Radak":"רד״ק","Abarbanel":"אברבנאל","Bartenura":"ברטנורא","Tosafot":"תוספות","Alter Rebbe":"אדמו״ר הזקן","Chofetz Chaim":"חפץ חיים","Ramchal":"רמח״ל","Maharal":"מהר״ל","Magen Avraham":"מגן אברהם","Mishnah Berurah":"משנה ברורה","Beit Yosef":"בית יוסף","Rav Hirsch":"הרב הירש","Kli Yakar":"כלי יקר","Alshekh":"אלשיך","Chizkuni":"חזקוני","Ritva":"ריטב״א","Rashba":"רשב״א","Maharsha":"מהרש״א","Meiri":"מאירי"};
+const AUTHOR_EXTRA=[
+ ["Rambam",x=>/^Mishneh Torah/.test(x.title)||x.title==="Eight Chapters"||x.title==="Guide for the Perplexed"],
+ ["Alter Rebbe",x=>["Tanya","Torah Ohr","Likkutei Torah","Shulchan Arukh HaRav"].includes(x.title)||/^Shulchan Arukh HaRav/.test(x.title)],
+ ["Chofetz Chaim",x=>["Chafetz Chaim","Ahavat Chesed","Shemirat HaLashon"].includes(x.title)||/^Mishnah Berurah/.test(x.title)],
+ ["Ramchal",x=>["Mesillat Yesharim","Derech Hashem"].includes(x.title)],
+ ["Bachya ibn Pakuda",x=>x.title==="Duties of the Heart"],
+ ["Yehuda Halevi",x=>x.title==="Kuzari"],
+ ["Maharal",x=>x.cats.includes("Maharal")],
+ ["Onkelos",x=>/^Onkelos/.test(x.title)],
+ ["Targum Jonathan",x=>/^Targum Jonathan/.test(x.title)]
+];
+function authorBooks(name){
+ const prefix=name+" on";
+ const extra=AUTHOR_EXTRA.find(a=>a[0]===name);
+ return INDEX.filter(x=>x.title.indexOf(prefix)===0||(extra&&extra[1](x)))
+  .sort((a,b)=>a.title.localeCompare(b.title));
+}
+function allAuthors(){
+ const names=new Set(AUTHOR_EXTRA.map(a=>a[0]));
+ (KOSHER.APPROVED_PREFIXES||[]).forEach(p=>{if(/ on$/.test(p))names.add(p.replace(/ on$/,""))});
+ return [...names].map(n=>({name:n,he:AUTHOR_HE[n]||"",books:authorBooks(n)}))
+  .filter(a=>a.books.length).sort((a,b)=>b.books.length-a.books.length||a.name.localeCompare(b.name));
+}
+function openAuthors(){
+ const list=allAuthors();
+ openPage("Authors","Authors","מחברים",
+  "<div class='note'>Approved seforim only, grouped by author.</div><div class='rows'>"
+  +list.map(a=>"<button class='rowitem' data-author='"+esc(a.name)+"'><span class='main'><span class='t'>"+esc(a.name)+"</span><span class='s' style='display:block'>"+a.books.length+" approved seforim</span></span>"
+   +(a.he?"<span class='h he'>"+esc(a.he)+"</span>":"")+"<span class='chev'>›</span></button>").join("")+"</div>");
+ $("pageBody").querySelectorAll("[data-author]").forEach(b=>b.onclick=()=>location.hash="#/author/"+encodeURIComponent(b.dataset.author));
+}
+function openAuthor(name){
+ let books=authorBooks(name);
+ if(!books.length&&BYTITLE[name])books=[BYTITLE[name]];
+ openPage("Author",name,AUTHOR_HE[name]||"",
+  books.length?"<div class='note'>"+books.length+" approved seforim</div><div class='rows'>"+books.map(x=>rowHTML(x)).join("")+"</div>"
+  :"<div class='msg'>No approved seforim listed for this author here.</div>");
+}
+const SLUG_AUTHOR={"rashi":"Rashi","rambam":"Rambam","moses-maimonides":"Rambam","nachmanides":"Ramban","ramban":"Ramban","shneur-zalman-of-liadi":"Alter Rebbe","yisrael-meir-kagan":"Chofetz Chaim","moshe-chaim-luzzatto":"Ramchal","ovadiah-bartenura":"Bartenura","samson-raphael-hirsch":"Rav Hirsch"};
+function renderContentsAuthor(title,slugs){
+ const box=$("contentsAuthor");if(!box)return;
+ let name=null;
+ (slugs||[]).forEach(sl=>{if(SLUG_AUTHOR[sl])name=SLUG_AUTHOR[sl]});
+ if(!name){const a=allAuthors().find(a=>a.books.some(x=>x.title===title));if(a)name=a.name}
+ if(!name){box.innerHTML="";return}
+ box.innerHTML="<div class='toolbar'><button class='pill' id='authorBtn'>By "+esc(name)+" · more seforim</button></div>";
+ $("authorBtn").onclick=()=>location.hash="#/author/"+encodeURIComponent(name);
+}
+/* History */
+function openHistory(){
+ const h=(readStore("ks_history")||[]).filter(x=>approvedRef(x.ref));
+ openPage("History","History","היסטוריה",
+  h.length?"<div class='note'>Recent places, on this device only.</div><div class='rows'>"
+   +h.map(x=>"<button class='rowitem' data-open-ref='"+esc(x.ref)+"'><span class='main'><span class='t'>"+esc(x.ref)+"</span><span class='s' style='display:block'>"+new Date(x.t).toLocaleDateString(undefined,{month:"short",day:"numeric"})+"</span></span>"
+    +(x.heRef?"<span class='h he'>"+esc(x.heRef)+"</span>":"")+"<span class='chev'>›</span></button>").join("")
+   +"</div><div class='toolbar'><button class='pill' id='clearHist'>Clear history</button></div>"
+  :"<div class='msg'>Nothing here yet.<div class='sub'>Places you read will appear here.</div></div>");
+ const c=$("clearHist");
+ if(c)c.onclick=()=>{if(c.dataset.arm){store("ks_history",[]);openHistory();toast("History cleared")}else{c.dataset.arm="1";c.textContent="Press again to clear"}};
+}
+/* Saved page with tags */
+let savedFilter="All";
+function openSavedPage(){
+ const items=(readStore("ks_saved")||[]).filter(r=>approvedRef(r));
+ const tags=savedTags();
+ const allTags=[...new Set(Object.values(tags).flat())].sort();
+ if(savedFilter!=="All"&&!allTags.includes(savedFilter))savedFilter="All";
+ const shown=items.filter(r=>savedFilter==="All"||(tags[r]||[]).includes(savedFilter));
+ openPage("Saved","Saved","שמורים",
+  items.length?
+   "<div class='note'>Bookmarks and tags, on this device only.</div>"
+   +"<div class='chips' style='justify-content:center'>"+["All",...allTags].map(t=>"<button class='chip"+(t===savedFilter?" on":"")+"' data-tagfilter='"+esc(t)+"'>"+esc(t)+"</button>").join("")+"</div>"
+   +"<div class='rows'>"+shown.map(r=>"<div class='saved-row'><button class='main' data-open-ref='"+esc(r)+"'><span class='t'>"+esc(r)+"</span>"
+     +((tags[r]||[]).length?"<span style='display:block'>"+tags[r].map(t=>"<span class='tagchip'>"+esc(t)+"</span>").join("")+"</span>":"")
+     +"</button><input class='taginput' placeholder='Add tag' data-taginput='"+esc(r)+"' aria-label='Add tag for "+esc(r)+"'>"
+     +"<button class='chipbtn' data-removesaved='"+esc(r)+"'>Remove</button></div>").join("")+"</div>"
+   +(shown.length?"":"<div class='msg'>Nothing with this tag.</div>")
+  :"<div class='msg'>Nothing saved yet.<div class='sub'>Press Save while reading, then add tags here.</div></div>");
+ $("pageBody").querySelectorAll("[data-tagfilter]").forEach(b=>b.onclick=()=>{savedFilter=b.dataset.tagfilter;openSavedPage()});
+ $("pageBody").querySelectorAll("[data-taginput]").forEach(inp=>{
+  inp.onkeydown=e=>{
+   if(e.key!=="Enter")return;
+   const tag=inp.value.trim();if(!tag)return;
+   const t=savedTags();const ref=inp.dataset.taginput;
+   t[ref]=[...new Set([...(t[ref]||[]),tag])];store("ks_saved_tags",t);
+   openSavedPage();toast("Tag added");
+  };
+ });
+ $("pageBody").querySelectorAll("[data-removesaved]").forEach(b=>b.onclick=()=>{
+  store("ks_saved",(readStore("ks_saved")||[]).filter(r=>r!==b.dataset.removesaved));
+  renderSaved();openSavedPage();toast("Removed from Saved");
+ });
+}
+/* Settings */
+function segHTML(id,options,current){
+ return "<div class='segctl' id='"+id+"'>"+options.map(o=>"<button data-val='"+o[0]+"'"+(o[0]===current?" class='on'":"")+">"+o[1]+"</button>").join("")+"</div>";
+}
+function openSettings(){
+ openPage("Settings","Settings","הגדרות",
+  "<div class='page-card'>"
+  +"<div class='setrow'><div><div class='lab'>Language</div><div class='sub'>English only where an approved version exists</div></div>"+segHTML("setLang",[["he","Hebrew"],["both","Both"],["en","English"]],settings.lang)+"</div>"
+  +"<div class='setrow'><div><div class='lab'>Layout</div><div class='sub'>Side by side or stacked</div></div>"+segHTML("setLayout",[["side","Side by side"],["stacked","Stacked"]],settings.layout)+"</div>"
+  +"<div class='setrow'><div><div class='lab'>Nikud</div><div class='sub'>Vowel marks in Hebrew</div></div>"+segHTML("setNikud",[["on","On"],["off","Off"]],settings.nikud?"on":"off")+"</div>"
+  +"<div class='setrow'><div><div class='lab'>Theme</div><div class='sub'>Auto follows your phone</div></div>"+segHTML("setTheme",[["day","Day"],["night","Night"],["auto","Auto"]],settings.themeMode||"day")+"</div>"
+  +"<div class='setrow'><div><div class='lab'>Text size</div><div class='sub he' style='font-size:19px'>בראשית ברא אלקים</div></div><div class='fontctl'><button id='setFontDown'>A−</button><button id='setFontUp'>A+</button></div></div>"
+  +"</div>"
+  +"<div class='page-card'><h3>On this device</h3><p class='muted'>Saved places, tags, notes, highlights, history, and daily checkmarks stay on this device. There is no account yet.</p>"
+  +"<div class='toolbar'><button class='pill' onclick='location.hash=\"#/history\"'>History</button><button class='pill' onclick='location.hash=\"#/savedpage\"'>Saved and tags</button></div></div>");
+ const wire=(id,fn)=>{const el=$(id);if(el)el.querySelectorAll("[data-val]").forEach(b=>b.onclick=()=>{fn(b.dataset.val);applySettings();openSettings()})};
+ wire("setLang",v=>settings.lang=v);
+ wire("setLayout",v=>{settings.layout=v;$("layoutBtn").textContent=v==="stacked"?"Side by side":"Stacked"});
+ wire("setNikud",v=>{settings.nikud=v==="on";$("nikudBtn").textContent=settings.nikud?"Nikud on":"Nikud off"});
+ wire("setTheme",v=>settings.themeMode=v);
+ $("setFontUp").onclick=()=>{settings.fs=Math.min(1.45,+(settings.fs+0.08).toFixed(2));applySettings();openSettings()};
+ $("setFontDown").onclick=()=>{settings.fs=Math.max(0.82,+(settings.fs-0.08).toFixed(2));applySettings();openSettings()};
+}
+/* Help and download */
+function openHelp(){
+ openPage("Help","Help and about","עזרה",
+  "<div class='page-card'><h3>What this is</h3>"
+  +"<p>Seforim is a filtered front door to Sefaria. The text is shown live from Sefaria, not copied here. This filter is not made by Sefaria.</p>"
+  +"<p><b>The kosher rule:</b> allowlist only. Only approved seforim, commentaries, links, and versions appear. Anything not approved is hidden or blocked, in browse, search, text, and commentaries.</p>"
+  +"<p>English is shown only where an approved version exists. For now that is Metsudah, pending final approval. Everywhere else, Hebrew only, and it says so.</p>"
+  +"<p class='muted'>Version and license are shown under each text. Source: Sefaria (sefaria.org).</p></div>"
+  +"<div class='page-card'><h3>How to use it</h3>"
+  +"<p>Search a sefer or a place, like <b>Bereshis 1:1</b> or <b>Brachos 2a</b>. Press <b>Search inside seforim</b> to search the words inside approved seforim.</p>"
+  +"<p>Tap a verse or Gemara line for commentaries. Keep scrolling and the next section loads under it. Press Save to bookmark, add tags in Saved, and mark Today items done with the ✓.</p>"
+  +"<p>Double tap a Hebrew word for the dictionary.</p></div>"
+  +"<div class='page-card'><h3>Filter for Sefaria itself</h3>"
+  +"<p>There is also a Chrome filter that keeps the original Sefaria pages and hides what is not approved. Ask for the filter file and install steps, or use this app on your phone.</p>"
+  +"<div class='toolbar'><button class='pill primary' onclick='location.hash=\"#/download\"'>Get the app</button></div></div>");
+}
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{deferredInstall=e});
+function openDownload(){
+ openPage("Get the app","Get the app","הורדה",
+  "<div class='page-card'><h3>Android app</h3>"
+  +"<p>Download the app file, open it, and press Install. If your phone asks, allow installs from your browser for this one file.</p>"
+  +"<a class='bigbtn' href='/dl/kosher-sefaria.apk' download>Download Android app</a>"
+  +"<p class='muted'>If the download does not start yet, use Install below. Same seforim, same kosher rule.</p></div>"
+  +"<div class='page-card'><h3>Install this site as an app</h3>"
+  +"<p>Works on Android and computer, no store needed.</p>"
+  +"<button class='bigbtn alt' id='installBtn'>Install Seforim</button>"
+  +"<p class='muted'>If nothing happens: open the browser menu (⋮) and press <b>Add to Home screen</b> or <b>Install app</b>. On iPhone: Share, then <b>Add to Home Screen</b>.</p></div>"
+  +"<div class='page-card'><h3>Chrome filter for Sefaria</h3>"
+  +"<p>For a computer: the filter keeps original Sefaria pages and hides non-approved seforim, versions, and Sheets. Ask for the filter file and the short install steps.</p></div>");
+ $("installBtn").onclick=async()=>{
+  if(deferredInstall){deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null}
+  else toast("Use the browser menu: Add to Home screen");
+ };
+}
+/* Full-text search inside seforim. Hard filter before anything renders:
+   title must be in the approved index AND pass the allowlist with the
+   result categories, version must be approved (Hebrew, or Metsudah English).
+   Snippet comes only from a result that passed both checks. */
+function filterSearchHits(hits){
+ const out=[],byRef={};
+ (hits||[]).forEach(h=>{
+  const src=(h&&h._source)||{};
+  const ref=src.ref,version=src.version||"",lang=src.lang;
+  if(!ref||KOSHER.blockedText(ref)||KOSHER.blockedText(version))return;
+  const title=titleFromRef(ref);
+  if(!title||!BYTITLE[title])return;
+  if(!KOSHER.isApprovedTitle(title,BYTITLE[title].cats))return;
+  if(src.categories&&src.categories.length&&!KOSHER.isApprovedTitle(title,src.categories))return;
+  if(lang==="en"){if(!KOSHER.isApprovedVersion({language:"en",versionTitle:version}))return}
+  else if(lang!=="he")return;
+  const hl=h.highlight||{};
+  const snip=((hl.naive_lemmatizer||hl.exact||[])[0])||"";
+  const item={ref:ref,heRef:src.heRef||"",title:title,lang:lang,version:version,snippet:snip};
+  if(byRef[ref]!==undefined){
+   if(out[byRef[ref]].lang!=="he"&&lang==="he")out[byRef[ref]]=item;
+   return;
+  }
+  byRef[ref]=out.length;out.push(item);
+ });
+ return out;
+}
+function snippetHTML(snip){
+ return esc(String(snip||"").replace(/<(?!\/?b>)[^>]*>/g,""))
+  .replace(/&lt;b&gt;/g,"<b>").replace(/&lt;\/b&gt;/g,"</b>");
+}
+let ftState=null;
+async function doFullTextSearch(q,start){
+ const box=$("fullTextResults");if(!box)return;
+ if(start===0){ftState={q:q,shown:0};box.innerHTML="<div class='note'>Searching inside approved seforim...</div>"}
+ const isHe=/[\u05d0-\u05ea]/.test(q);
+ try{
+  const r=await fetch(API+"/search-wrapper",{method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({query:q,type:"text",field:isHe?"naive_lemmatizer":"exact",size:60,start:start,slop:2,
+    sort_method:"score",sort_fields:["pagesheetrank"],
+    source_proj:["ref","heRef","version","lang","categories","path"]})});
+  if(r.status===429)throw new Error("busy");
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const d=await r.json();
+  const hits=(d.hits&&d.hits.hits)||[];
+  const kept=filterSearchHits(hits);
+  ftState.shown+=kept.length;
+  const rows=kept.map(x=>"<button class='ft-row' data-open-ref='"+esc(x.ref)+"'><span class='t'>"+esc(x.ref)+"</span>"
+   +(x.heRef?"<span class='h he'>"+esc(x.heRef)+"</span>":"")
+   +(x.snippet?"<div class='snip"+(x.lang==="he"?" he":"")+"'>"+snippetHTML(x.snippet)+"</div>":"")
+   +"<div class='ver'>"+(x.lang==="he"?"Hebrew":"English")+" · "+esc(x.version)+"</div></button>").join("");
+  const head=start===0?"<div class='block-head' style='margin-top:22px'><h2>Inside seforim</h2><span>Approved only</span></div>"
+   +(kept.length?"":"<div class='msg'>No approved results inside seforim.<div class='sub'>Unapproved results are hidden. Try other words.</div></div>"):"";
+  const more=hits.length>=60?"<div class='toolbar'><button class='pill' id='ftMore'>Show more results</button></div>":"";
+  if(start===0)box.innerHTML=head+"<div id='ftRows'>"+rows+"</div>"+more;
+  else{$("ftRows").insertAdjacentHTML("beforeend",rows);
+   const old=$("ftMore");if(old)old.remove();
+   if(more)box.insertAdjacentHTML("beforeend",more);}
+  bindCards(box);
+  const mb=$("ftMore");if(mb)mb.onclick=()=>doFullTextSearch(q,start+60);
+ }catch(e){
+  const msg=e.message==="busy"?"Sefaria search is busy right now. Wait a little and try again.":"Search inside seforim could not load. Check connection and try again.";
+  if(start===0)box.innerHTML="<div class='msg'>"+msg+"<div class='toolbar'><button class='pill primary' id='ftRetry'>Try again</button></div></div>";
+  else toast(msg);
+  const rb=$("ftRetry");if(rb)rb.onclick=()=>doFullTextSearch(q,0);
+ }
+}
+
+async function shareSeforim(title,url){
+ const text="Seforim · Kosher Sefaria\nOnly approved kosher seforim.\n"+(title?title+"\n":"")+url;
+ if(navigator.share){try{await navigator.share({title:title||"Seforim · Kosher Sefaria",text:text,url:url});return}catch(e){if(e&&e.name==="AbortError")return}}
+ window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+ await copyText(text);toast("Link copied. WhatsApp opened.");
+}
+$("shareHomeBtn").onclick=()=>shareSeforim("","https://sefaria-kosher.web.app");
+window.KS={filterSearchHits:filterSearchHits,allAuthors:allAuthors,authorBooks:authorBooks};
+/* Continuous scroll */
+$("keepReading").onclick=()=>appendNext();
+let scrolledSinceAppend=false;
+window.addEventListener("scroll",()=>{scrolledSinceAppend=true},{passive:true});
+if("IntersectionObserver" in window){
+ const io=new IntersectionObserver(entries=>{
+  if(entries.some(e=>e.isIntersecting)&&scrolledSinceAppend&&appendCount<40){
+   scrolledSinceAppend=false;appendNext();
+  }
+ },{rootMargin:"700px"});
+ io.observe($("readSentinel"));
+}
+
 </script>
 </body>
 </html>

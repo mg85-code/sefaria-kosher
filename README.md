@@ -5,6 +5,12 @@ Live: https://sefaria-kosher.web.app
 A filtered front door to Sefaria. Text is shown live from Sefaria, not copied.
 Only approved kosher seforim appear in browse, search, text, commentaries, and links.
 
+v4 adds full-text search inside approved seforim (hard title and version
+filter), continuous scroll, commentary English where a Metsudah version
+exists, author pages, Today checkmarks and streak, Saved tags, History,
+Settings, Help, a Download page, and a WhatsApp share card
+(`og-image.png`, 1200x630, source `og-image.svg`).
+
 Also included: a Chrome filter for the original Sefaria site, in `filter/`.
 It keeps the original Sefaria pages and hides what is not on the approved list.
 
@@ -17,7 +23,7 @@ It keeps the original Sefaria pages and hides what is not on the approved list.
 - Sheets are blocked.
 
 ## Files
-- `index.html`, `allowlist.js`, `manifest.webmanifest`, `sw.js`, icons: the platform (installable PWA). GitHub Pages can serve this folder as is.
+- `index.html`, `allowlist.js`, `manifest.webmanifest`, `sw.js`, icons, `og-image.svg`: the platform (installable PWA). GitHub Pages can serve this folder as is. `og-image.png` is hosted on Firebase (the GitHub push tool is text-only).
 - `filter/`: Chrome extension and userscript for sefaria.org. See `filter/INSTALL.txt`.
 - `allowlist.js`: the shared approved list. Platform and filter use the same rules.
 - `FEATURES.md`: feature parity checklist, done, partial, blocked, later.

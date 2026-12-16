@@ -659,6 +659,7 @@ body.mode-sub .block-head{display:none}
 .pill,.chipbtn,.go,.bigbtn{font-family:inherit}
 .catcard{border-top:1px solid var(--line2)!important}
 .transbar{margin-top:22px}
+.today-card{padding:16px 18px}.today-card .k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}.today-card .h{font-size:20px}.today-card .s{margin-top:2px}
 </style>
 </head>
 <body data-lang="both">
@@ -2082,7 +2083,7 @@ function setMode(mode){document.body.classList.toggle("mode-sub",mode!=="home");
   head.hidden=false;head.innerHTML="<h1>"+titles[mode][0]+"</h1><p>"+titles[mode][1]+"</p>";
   hero.hidden=true;cont.hidden=true;
   today.hidden=mode!=="today";lib.hidden=mode!=="library";saved.hidden=mode!=="saved";
-  if(mode==="saved"&&!$("savedRows").innerHTML){saved.hidden=false;$("savedRows").innerHTML="<div class='msg'>Nothing saved yet.<div class='sub'>Press Save while reading.</div></div>"}
+  if(mode==="saved"){saved.hidden=false;if(!$("savedRows").querySelector(".rowitem,.saved-row"))$("savedRows").innerHTML="<div class='msg'>Nothing saved yet.<div class='sub'>Press Save while reading.</div></div>"}
   if(mode==="today"&&!$("todayGrid").innerHTML){today.hidden=false;$("todayGrid").innerHTML="<div class='msg'>Loading today…</div>";loadToday()}
  }
  window.scrollTo({top:0});

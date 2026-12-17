@@ -221,3 +221,34 @@ Metsudah English is provisional, pending Mendel approval.
 - Still open for Mendel: Zohar/Kabbalah, Shadal/Reggio and other held
   items above, final name/domain, GitHub Pages one-step enablement,
   phone feel check.
+
+## v7.1 (Dec 16, 2026 evening, Mendel phone feedback)
+- Reader default Hebrew only; Both only if chosen. Stored Both migrated.
+- Hebrew spacing/bidi fixed across Today, rows, headings, reader.
+- Search magnifying glass; smaller home heading; "only kosher seforim"
+  moved to brand line and footer.
+- Library drill-down like Sefaria: Tanach > Chumash/Neviim/Kesuvim/Targum/
+  Rishonim/Acharonim/Modern; Talmud > Bavli/Yerushalmi > sedorim > masechtos;
+  mefarshim under each sefer in Contents; breadcrumbs; counts labeled.
+- Back top-left; Previous/Next static at bottom with target names.
+- One Aa Reading sheet: Language, English translation (short names),
+  Hebrew text, Text size slider, Nikud, Taamim (new, off by default), Night,
+  Share/Copy/Print. No nested buttons.
+- Obvious English translation selector in reader. Root cause of missing
+  selector/text: wrong versions endpoint (/api/versions 404); fixed to
+  /api/texts/versions. Timeout 15s + one retry; clear Loading text.
+- Verse/segment numbers clear small pills in every language mode.
+- Commentary picker: no pills. Searchable grouped list rows (Targum/
+  Rishonim/Acharonim/Modern), names in chosen language only, deduped with
+  parts count, selected row highlighted with check and stays, sheet height
+  stable (verified same height tapping through), name shown above text.
+- Download page clear: 1 Android app, 2 Install on phone, 3 Computer
+  filter for original Sefaria.org with Download filter button
+  (/dl/kosher-sefaria-filter.zip hosted live) and plain Chrome steps.
+- Comparative pass vs Sefaria/Torah Texts: added Taamim toggle, Today
+  prev/next day, Random sefer, copy segment text, commentary count.
+  Not added: Sheets (blocked by kosher rule), account sync (Backup instead),
+  audio/transliteration/manuscripts (no approved source verified),
+  compare-texts and richer topics graph (later).
+- Approved English: Metsudah, Steinsaltz, Koren, Sacks (Mendel Dec 16).
+  5,933 approved. JPS/Reform/Conservative/Zohar still out.

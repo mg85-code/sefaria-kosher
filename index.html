@@ -1306,6 +1306,68 @@ html[data-theme="night"] #startRows{background:#17181b}
 .lib-random{border-color:var(--line);background:var(--paper)}
 .bottomnav{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--line2)}
 @media(max-width:700px){.hero{padding-top:28px}.home-h{font-size:30px}#todayGrid{padding:4px 16px}#todayGrid .today-card{padding:15px 40px 15px 20px}body[data-lang="en"] #todayGrid .today-card{padding:15px 20px 15px 40px}.catcard{padding:14px 15px}}
+
+/* v8.7 Mendel: library like Sefaria, clean top, spacing, swipe tabs */
+.iconbtn{width:40px;height:40px;border-radius:999px;display:grid;place-items:center;color:var(--ink);border:1px solid var(--line2);background:var(--paper)}
+.iconbtn svg{width:19px;height:19px}
+.topbar-in{gap:14px}
+.searchrow{gap:10px;padding:5px 6px 5px 20px}
+body[data-lang="he"] .searchrow{flex-direction:row-reverse;padding:5px 20px 5px 6px}
+.search-ic{display:grid;place-items:center;color:var(--muted);flex:0 0 auto}
+.search-ic svg{width:20px;height:20px}
+.searchrow input{padding:13px 2px;min-width:0}
+.hero{padding-top:30px}
+section.block{margin-top:34px}
+.block-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+body[data-lang="he"] .block-head{direction:rtl}
+.continue-card{padding:20px 24px}
+.continue-card .t{line-height:1.45;word-spacing:.06em}
+.he-t,.he{word-spacing:.04em}
+.rowitem .t,.rowitem .s{word-spacing:.05em}
+#browseView .viewhead{text-align:center;margin:10px auto 4px}
+#browseView .viewhead .h{text-align:center!important;direction:inherit}
+#browseView .viewhead .subtitle{text-align:center;color:var(--muted);font-size:14px;margin-top:2px}
+#browseView .kicker{display:none}
+#browseView .rule{margin:14px auto 0}
+.crumbs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+body[data-lang="he"] .crumbs{flex-direction:row-reverse}
+.crumbs button{border:1px solid var(--line2);background:var(--paper);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:600;min-height:38px}
+.crumbs span{align-self:center;color:var(--muted)}
+#browseView .toolbar{justify-content:center;gap:10px}
+#browseView .within{max-width:520px;margin:16px auto 18px;display:block;text-align:center;border-radius:16px;padding:13px 18px;background:var(--paper);border:1px solid var(--line);box-shadow:0 8px 24px rgba(90,65,15,.06)}
+#browseRows .subgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+#browseRows .subrow{background:var(--paper);border:1px solid var(--line2);border-radius:16px;padding:16px 18px;min-height:64px;box-shadow:0 6px 18px rgba(90,65,15,.05);text-align:start}
+body[data-lang="he"] #browseRows .subrow{direction:rtl;text-align:right}
+#browseRows .subrow .t{font-size:17px;font-weight:650;white-space:normal;line-height:1.35}
+#browseRows .subrow .s{display:block;margin-top:3px}
+#browseRows .rows-card{background:var(--paper);border:1px solid var(--line2);border-radius:20px;padding:4px 18px;box-shadow:0 12px 32px rgba(90,65,15,.06)}
+html[data-theme="night"] #browseRows .rows-card,html[data-theme="night"] #browseRows .subrow{background:#17181b}
+#browseRows .rows-card .rowitem{padding:15px 2px}
+body[data-lang="he"] .rowitem{direction:rtl;text-align:right}
+body[data-lang="he"] .rowitem .main{text-align:right}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.secbtn{font-variant-numeric:normal}
+.feedback-card textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink);resize:vertical}
+.feedback-card input{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink);margin-bottom:10px}
+.fb-types{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.fb-types button{border:1px solid var(--line2);background:var(--paper);border-radius:999px;padding:8px 16px;font-weight:600;min-height:40px}
+.fb-types button.on{background:var(--ink);color:var(--goldsoft);border-color:var(--ink)}
+.tabslide{animation:tabslide .22s ease}
+.toolbar{justify-content:center;gap:10px;flex-wrap:wrap}
+body[data-lang="he"] .feedback-card{direction:rtl;text-align:right}
+body[data-lang="he"] .feedback-card textarea,body[data-lang="he"] .feedback-card input{text-align:right}
+body[data-lang="he"] .page-card h3{direction:rtl;text-align:right}
+button{transition:transform .15s ease,background .15s ease,border-color .15s ease}
+button:active{transform:scale(.98)}
+.rowitem,.subrow,.catcard,.today-card{transition:background .15s ease,transform .15s ease}
+.bottomnav button{transition:color .15s ease}
+.bottomnav button.on .ic{transform:translateY(-1px)}
+.bottomnav .ic{transition:transform .18s ease}
+@keyframes tabslide{from{opacity:.35;transform:translateX(var(--slide,14px))}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tabslide{animation:none}}
+.modehead{text-align:center;margin:8px 0 2px}
+.modehead h1{font-family:"Frank Ruhl Libre","Noto Serif Hebrew",serif;font-size:30px}
+.modehead p{display:none}
 </style>
 </head>
 <body data-lang="he">
@@ -1315,7 +1377,7 @@ html[data-theme="night"] #startRows{background:#17181b}
   <button data-nav="home"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg></span><span data-he="בית" data-en="Home">Home</span></button><button data-nav="library"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4v16M10 4v16M15 5l4 14"/></svg></span><span data-he="ספרייה" data-en="Library">Library</span></button><button data-nav="today"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg></span><span data-he="היום" data-en="Today">Today</span></button><button data-nav="saved"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v16l-5-4-5 4z"/></svg></span><span data-he="שמורים" data-en="Saved">Saved</span></button><button data-nav="more"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span><span data-he="עוד" data-en="More">More</span></button>
  </nav>
  <div class="top-actions">
-  <button class="chipbtn" id="themeBtn">Night</button>
+  <button class="iconbtn" id="themeBtn" aria-label="Night mode"></button>
  </div>
 </div></div>
 <main class="wrap">
@@ -1408,9 +1470,9 @@ html[data-theme="night"] #startRows{background:#17181b}
 <button data-nav="saved"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v16l-5-4-5 4z"/></svg></span><span data-he="שמורים" data-en="Saved">Saved</span></button>
 <button data-nav="more"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span><span data-he="עוד" data-en="More">More</span></button>
 </div></nav>
-<div class="foot">Only kosher seforim · Text from Sefaria · v8.5</div>
+<div class="foot">Only kosher seforim · Text from Sefaria · v8.7</div>
 </main>
-<script src="allowlist.js?v=8.6"></script>
+<script src="allowlist.js?v=8.7"></script>
 <script>
 "use strict";
 const API=new URLSearchParams(location.search).get("api")||"https://www.sefaria.org/api";
@@ -1556,7 +1618,7 @@ function cardHTML(x,kicker,sub){
  return "<button class='card' data-open-title='"+esc(x.title)+"'>"
   +(kicker?"<div class='k'>"+esc(kicker)+"</div>":"")
   +"<div class='t"+heCls(nm)+"'>"+esc(nm)+"</div>"
-  +"<div class='s'>"+esc(sub||x.cats.slice(0,2).map(catLabel).join(""))+"</div></button>";
+  +"<div class='s'>"+esc(sub||x.cats.slice(0,2).map(catLabel).join(" · "))+"</div></button>";
 }
 function bindCards(el){
  el.querySelectorAll("[data-open-title]").forEach(b=>b.onclick=()=>openContents(b.dataset.openTitle));
@@ -1573,7 +1635,7 @@ function renderCats(){
 function renderStart(){
  const el=$("startRows");if(!el)return;
  const items=START.map(t=>BYTITLE[t]).filter(Boolean);
- el.innerHTML=items.map(x=>rowHTML({...x,cats:[x.cats.slice(0,2).map(catLabel).join("")].filter(Boolean)})).join("");
+ el.innerHTML=items.map(x=>rowHTML({...x,cats:[x.cats.slice(0,2).map(catLabel).join(" · ")].filter(Boolean)})).join("");
  bindCards(el);
 }
 function renderContinue(){
@@ -1601,7 +1663,7 @@ function rowHTML(x,ref){
  const nm=x.refLabel||nameOf(x);
  return "<button class='rowitem' "+attr+">"
   +"<span class='main'><span class='t"+heCls(nm)+"'>"+esc(nm)+"</span>"
-  +(x.cats&&x.cats.length?"<span class='s'>"+esc(x.cats.join(""))+"</span>":"")+"</span></button>";
+  +(x.cats&&x.cats.length?"<span class='s'>"+esc(x.cats.join(" · "))+"</span>":"")+"</span></button>";
 }
 let _todayJob=null;
 function loadToday(){
@@ -1743,7 +1805,7 @@ function doSearch(q){
  const titles=searchTitles(q);
  let html="<section class='block'><div class='block-head'><h2>Results</h2><span>Approved only</span></div>";
  if(ref&&approvedRef(ref)){
-  const rt=titleFromRef(ref);const nm=uiLang()==="he"&&rt&&BYTITLE[rt]&&BYTITLE[rt].heTitle?BYTITLE[rt].heTitle+ref.slice(rt.length):ref;
+  const rt=titleFromRef(ref);const nm=refLabel(ref,heRefOf(ref));
   html+="<button class='card continue-card' data-open-ref='"+esc(ref)+"'><span class='t"+heCls(nm)+"'>"+esc(nm)+"</span></button>";
  }
  if(titles.length)html+="<div class='rows' style='margin-top:12px'>"+titles.map(x=>rowHTML(x)).join("")+"</div>";
@@ -1775,7 +1837,7 @@ function renderBrowse(){
  $("browseTitle").textContent=items.length.toLocaleString()+(uiLang()==="he"?" ספרים":" seforim");
  $("browseHe").textContent=catLabel(last);
  $("browseHe").style.direction=uiLang()==="he"?"rtl":"ltr";$("browseHe").style.textAlign=uiLang()==="he"?"right":"left";
- $("browseCrumbs").innerHTML=browsePath.map((p,i)=>"<button data-crumb='"+i+"'>"+esc(catLabel(p))+"</button>"+(i<browsePath.length-1?"<span>›</span>":"")).join("");
+ $("browseCrumbs").innerHTML=browsePath.length<2?"":browsePath.map((p,i)=>"<button data-crumb='"+i+"'>"+esc(catLabel(p))+"</button>"+(i<browsePath.length-1?"<span>›</span>":"")).join("");
  $("browseCrumbs").querySelectorAll("[data-crumb]").forEach(b=>b.onclick=()=>{browsePath=browsePath.slice(0,+b.dataset.crumb+1);browseShown=60;$("browseQ").value="";renderBrowse();window.scrollTo(0,0)});
  if(q){
   const found=items.filter(x=>((x._nt||"")+" "+(x._nh||"")).includes(q));
@@ -1839,9 +1901,9 @@ function contentsHTML(title,node,path){
   const base=title+(path.length?", "+path.join(", "):"");
   const labels=sectionLabels(node);
   if(node.depth>=2&&labels.length){
-   const label=(node.sectionNames&&node.sectionNames[0])||"Section";
-   return "<div class='seclabel'>"+esc(label)+"</div><div class='secgrid'>"
-    +labels.map(l=>"<button class='secbtn' data-open-ref='"+esc(base+" "+l)+"'>"+esc(l)+"</button>").join("")+"</div>";
+   const label=uiLang()==="he"?"":((node.sectionNames&&node.sectionNames[0])||"Section");
+   return (label?"<div class='seclabel'>"+esc(label)+"</div>":"")+"<div class='secgrid'>"
+    +labels.map(l=>"<button class='secbtn' data-open-ref='"+esc(base+" "+l)+"'>"+esc(secLabel(l))+"</button>").join("")+"</div>";
   }
   return "<button class='rowitem' data-open-ref='"+esc(base)+"'><span class='main'><span class='t'>Open</span></span></button>";
  }
@@ -1876,10 +1938,10 @@ async function openContents(title){
   }
   contentsFirstRef=firstRefFromSchema(title,schema);
  const place=readStore("ks_place_"+title);
- if(place&&place.ref&&approvedRef(place.ref)){contentsFirstRef=place.ref;$("startReadingBtn").textContent="Continue "+place.ref}else $("startReadingBtn").textContent="Start reading";
+ if(place&&place.ref&&approvedRef(place.ref)){contentsFirstRef=place.ref;$("startReadingBtn").textContent=(uiLang()==="he"?"המשך ":"Continue ")+refLabel(place.ref,heRefOf(place.ref))}else $("startReadingBtn").textContent=uiLang()==="he"?"התחל ללמוד":"Start reading";
   const slugs=(schema&&schema._authors)||[];
   renderContentsAuthor(title,slugs);
-  const about=x.desc?"<div class='note'>"+esc(x.desc)+"</div>":"";
+  const about=(x.desc&&uiLang()!=="he")?"<div class='note'>"+esc(x.desc)+"</div>":"";
   const mef=mefarshimOf(title);
   $("contentsBody").innerHTML=about+contentsHTML(title,schema,[])
    +(mef.length?"<div class='mef-head'>"+(uiLang()==="he"?"מפרשים":"Mefarshim")+" ("+mef.length+")</div><div class='rows'>"+mef.map(x=>rowHTML({...x,cats:[]})).join("")+"</div>":"");
@@ -1897,6 +1959,10 @@ function nameOf(x){if(!x)return"";return uiLang()==="he"?(x.heTitle||x.title||""
 function heCls(txt){return /[\u05d0-\u05ea]/.test(txt||"")?" he-t":""}
 function catLabel(c){return uiLang()==="he"?(CAT_HE[c]||catName(c)):catName(c)}
 function refLabel(ref,heRef){if(uiLang()!=="he")return ref||heRef||"";const h=heRefOf(ref)||cleanHe(heRef);return h?isoHe(h):(ref||"")}
+function renderChrome(){const he=uiLang()==="he";
+ document.querySelectorAll("[data-back] span,#browseBack span").forEach(el=>el.textContent=he?"חזרה":"Back");
+ const cb=$("contentsBtn");if(cb)cb.textContent=he?"☰ תוכן":"☰ Contents";
+ if(typeof updateSaveBtn==="function")updateSaveBtn();}
 function renderHint(){
  const h=$("hintRow");if(!h)return;
  const items=uiLang()==="he"?[["בראשית א׳","Bereshis 1:1"],["ברכות ב׳","Brachos 2a"],["תניא","Tanya"],["תהילים","תהילים"]]:[["Bereshis 1:1","Bereshis 1:1"],["Brachos 2a","Brachos 2a"],["Tanya","Tanya"],["Tehillim","תהילים"]];
@@ -1910,8 +1976,8 @@ function renderHeads(){
  const q=$("q");if(q){q.style.direction=he?"rtl":"ltr";q.style.textAlign=he?"right":"left"}if(q)q.placeholder=he?"חיפוש ספר, מקום או מילים":"Search sefer, place, or words";
  const sb=$("searchBtn");if(sb)sb.textContent=he?"חיפוש":"Search";
  const rb=$("randomBtn");if(rb)rb.textContent=he?"ספר אקראי":"Random sefer";
- const tb=$("themeBtn");if(tb)tb.textContent=settings.theme==="night"?(he?"יום":"Day"):(he?"לילה":"Night");
- renderHint();
+ setThemeIcon();
+ renderHint();renderChrome();
  const lc=$("libCount");if(lc&&INDEX.length)lc.textContent=INDEX.length.toLocaleString()+(he?" ספרים":" seforim");
 }
 function rerenderLang(){
@@ -1936,7 +2002,7 @@ function applySettings(){
  settings.theme=settings.themeMode==="auto"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):settings.themeMode;
  document.documentElement.dataset.theme=settings.theme;
  document.documentElement.style.setProperty("--fs",settings.fs);
- $("themeBtn").textContent=settings.theme==="night"?"Day":"Night";
+ setThemeIcon();
  $("langCtl").querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===settings.lang));
  store("ks_settings",settings);
  if(window.__v8ready)rerenderLang();
@@ -2072,7 +2138,7 @@ function isoHe(t){return "\u2067"+t+"\u2069"}
 function heRefOf(ref){const t=titleFromRef(ref);if(!t||!BYTITLE[t]||!BYTITLE[t].heTitle)return "";let suf=ref.slice(t.length).trim();if(!suf)return BYTITLE[t].heTitle;if(!/^[0-9]+[ab]?(?::[0-9]+[ab]?)*(?:-[0-9]+[ab]?(?::[0-9]+[ab]?)*)?$/.test(suf))return "";const conv=part=>part.split(":").map(x=>{const m=x.match(/^(\d+)([ab])?$/);return heNum(+m[1])+(m[2]==="a"?".":m[2]==="b"?":":"")}).join(":");return (BYTITLE[t].heTitle+" "+suf.split("-").map(conv).join("–")).replace(/[׳״](?=[:–])/g,"")}
 function updateKeepReading(){
  const b=$("keepReading");
- if(curNext&&approvedRef(curNext)){b.hidden=false;b.textContent="Keep reading · "+refLabel(curNext,heRefOf(curNext));
+ if(curNext&&approvedRef(curNext)){b.hidden=false;b.textContent=(uiLang()==="he"?"המשך · ":"Keep reading · ")+refLabel(curNext,heRefOf(curNext));
   const nx=curNext,nt=approvedRef(nx);
   const pre=()=>{if(curNext===nx)fetchText(nx,nt).catch(()=>{})};
   if("requestIdleCallback" in window)requestIdleCallback(pre,{timeout:3500});else setTimeout(pre,1800);
@@ -2149,7 +2215,7 @@ function updatePrevNext(){
 }
 function updateSaveBtn(){
  const s=readStore("ks_saved")||[];
- $("saveBtn").textContent=s.includes(curRef)?"★ Saved":"☆ Save";
+ $("saveBtn").textContent=uiLang()==="he"?(s.includes(curRef)?"★ נשמר":"☆ שמור"):(s.includes(curRef)?"★ Saved":"☆ Save");
 }
 const linksCache=new Map();
 async function fetchLinks(segRef){
@@ -2435,8 +2501,8 @@ function showSuggest(q){
  if(!q||!INDEX.length){hideSuggest();return}
  const ref=parseRefQuery(q),titles=searchTitles(q).slice(0,6);
  let html="";
- if(ref&&approvedRef(ref))html+="<button type='button' data-sug-ref='"+esc(ref)+"'><span class='st'>Open "+esc(ref)+"</span><span class='ss'>exact place</span></button>";
- html+=titles.map(x=>{const nm=nameOf(x);return "<button type='button' data-sug-title='"+esc(x.title)+"'><span class='st"+(heCls(nm)?" he":"")+"'>"+esc(nm)+"</span><span class='ss'>"+esc(x.cats.slice(0,2).map(catLabel).join(""))+"</span></button>"}).join("");
+ if(ref&&approvedRef(ref))html+="<button type='button' data-sug-ref='"+esc(ref)+"'><span class='st'>"+esc(refLabel(ref,heRefOf(ref)))+"</span><span class='ss'>"+(uiLang()==="he"?"פתח":"Open")+"</span></button>";
+ html+=titles.map(x=>{const nm=nameOf(x);return "<button type='button' data-sug-title='"+esc(x.title)+"'><span class='st"+(heCls(nm)?" he":"")+"'>"+esc(nm)+"</span><span class='ss'>"+esc(x.cats.slice(0,2).map(catLabel).join(" · "))+"</span></button>"}).join("");
  if(!html)html="<button type='button' data-sug-none='1'><span class='st'>No approved sefer found</span><span class='ss'>Try Tanya, Brachos, Bereshis 1</span></button>";
  box.innerHTML=html;box.hidden=false;
  box.querySelectorAll("[data-sug-ref]").forEach(b=>b.onclick=()=>{hideSuggest();saveRecent(q);openRef(b.dataset.sugRef)});
@@ -2495,8 +2561,7 @@ window.addEventListener("scroll",()=>{
  });
 },{passive:true});
 let installPrompt=null;
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;
- const b=document.createElement("button");b.className="chipbtn";b.textContent="Install app";b.onclick=async()=>{b.remove();installPrompt.prompt()};document.querySelector(".top-actions").prepend(b)});
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;deferredInstall=e});
 if(navigator.serviceWorker&&location.protocol.startsWith("http")){
  let __swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
@@ -2843,8 +2908,8 @@ document.addEventListener("touchend",e=>{
  if(touchX==null||curView!=="readerView"||$("connPanel")){touchX=null;return}
  const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;touchX=null;
  if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*2){
-  if(dx<0&&curNext){toast("Next: "+curNext);openRef(curNext)}
-  else if(dx>0&&curPrev){toast("Previous: "+curPrev);openRef(curPrev)}
+  if(dx<0&&curNext){toast(refLabel(curNext,heRefOf(curNext)));openRef(curNext)}
+  else if(dx>0&&curPrev){toast(refLabel(curPrev,heRefOf(curPrev)));openRef(curPrev)}
  }
 },{passive:true});
 /* Plans, Topics, Backup pages via More */
@@ -3069,6 +3134,163 @@ $("browseBack").onclick=()=>{if(browsePath.length>1){browsePath.pop();browseShow
   if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();goHome();setTimeout(()=>$("q").focus(),60)}
  });
 })();
+
+/* v8.7: Mendel detail pass */
+function setThemeIcon(){const b=$("themeBtn");if(!b)return;const night=settings.theme==="night";
+ b.innerHTML=night?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>'
+ :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg>';
+ b.setAttribute("aria-label",night?"Day mode":"Night mode");b.title=night?"Day":"Night"}
+function secLabel(l){const m=String(l).match(/^(\d+)([ab])$/);if(!m)return uiLang()==="he"?heNum(+l||0).replace(/[׳״]/g,""):String(l);
+ return uiLang()==="he"?heNum(+m[1]).replace(/[׳״]/g,"")+(m[2]==="a"?".":":"):l}
+/* library root + nicer browse: subcategory tiles, seforim card */
+const _renderBrowse=renderBrowse;
+renderBrowse=function(){
+ if(!browsePath.length){
+  $("browseTitle").textContent=INDEX.length.toLocaleString()+(uiLang()==="he"?" ספרים":" seforim");
+  const bh=$("browseHe");bh.textContent=uiLang()==="he"?"ספרייה":"Library";bh.style.direction=uiLang()==="he"?"rtl":"ltr";
+  $("browseCrumbs").innerHTML="";
+  const q=norm($("browseQ").value);
+  if(q){const found=searchTitles($("browseQ").value);
+   $("browseRows").innerHTML=found.length?"<div class='rows-card'>"+found.map(x=>rowHTML(x)).join("")+"</div>":"<div class='msg'>"+(uiLang()==="he"?"לא נמצא":"Nothing found")+"</div>";
+   bindCards($("browseRows"));$("browseMore").hidden=true;return}
+  $("browseRows").innerHTML="<div class='subgrid'>"+CATS.map((c,i)=>{
+   const nm=uiLang()==="he"?c[1]:c[0];
+   return "<button class='rowitem subrow' data-cat='"+i+"'><span class='main'><span class='t"+heCls(nm)+"'>"+nm+"</span><span class='s'>"+(CAT_COUNT[i]||0).toLocaleString()+(uiLang()==="he"?" ספרים":" seforim")+"</span></span></button>"}).join("")+"</div>";
+  $("browseRows").querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{openBrowse(+b.dataset.cat);window.scrollTo(0,0)});
+  $("browseMore").hidden=true;return;
+ }
+ _renderBrowse();
+ const rows=$("browseRows");
+ const subs=[...rows.querySelectorAll(":scope > .subrow")];
+ if(subs.length){const g=document.createElement("div");g.className="subgrid";subs[0].before(g);subs.forEach(el=>g.appendChild(el))}
+ const direct=[...rows.querySelectorAll(":scope > .rowitem:not(.subrow)")];
+ if(direct.length){const c=document.createElement("div");c.className="rows-card";direct[0].before(c);direct.forEach(el=>c.appendChild(el))}
+};
+function openLibrary(){browseTop=null;browsePath=[];browseShown=60;$("browseQ").value="";
+ $("browseQ").placeholder=uiLang()==="he"?"חיפוש ספר":"Search a sefer";
+ show("browseView");renderBrowse();window.scrollTo(0,0);
+ document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav==="library"))}
+$("browseBack").onclick=()=>{if(browsePath.length>1){browsePath.pop();browseShown=60;$("browseQ").value="";renderBrowse();window.scrollTo(0,0)}
+ else if(browsePath.length===1){openLibrary()}else goHome()};
+/* tabs: each opens at top, smooth slide, swipe between them */
+const TAB_ORDER=["home","library","today","saved","more"];
+let curTab="home";
+function goTab(n,slide){
+ curTab=n;
+ const main=document.querySelector("main.wrap");
+ if(main&&slide){main.style.setProperty("--slide",slide+"px");main.classList.remove("tabslide");void main.offsetWidth;main.classList.add("tabslide")}
+ if(n==="home"){if(location.hash)history.replaceState(null,""," ");show("homeView");setMode("home");renderContinue();renderSaved()}
+ else if(n==="library"){history.replaceState(null,"","#/library");openLibrary()}
+ else if(n==="today"){history.replaceState(null,"","#/today");show("homeView");setMode("today");loadToday()}
+ else if(n==="saved"){location.hash="#/savedpage"}
+ else if(n==="more"){location.hash="#/more"}
+ window.scrollTo(0,0);
+ document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav===n));
+}
+document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>goTab(b.dataset.nav));
+let tabTouch=null;
+document.addEventListener("touchstart",e=>{
+ if(curView==="readerView"||$("connPanel")||e.touches.length!==1){tabTouch=null;return}
+ const t=e.touches[0];
+ if(t.clientX<24||t.clientX>innerWidth-24){tabTouch=null;return}
+ tabTouch={x:t.clientX,y:t.clientY,t:Date.now()};
+},{passive:true});
+document.addEventListener("touchend",e=>{
+ if(!tabTouch)return;const s=tabTouch;tabTouch=null;
+ const dx=e.changedTouches[0].clientX-s.x,dy=e.changedTouches[0].clientY-s.y;
+ if(Date.now()-s.t>650||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2.2)return;
+ if(e.target.closest&&e.target.closest("input,textarea,select,.secgrid,.hint,.home-chips"))return;
+ const i=TAB_ORDER.indexOf(curTab);if(i<0)return;
+ /* Hebrew RTL: swipe left-to-right goes to next tab on the left */
+ const dir=uiLang()==="he"?(dx>0?1:-1):(dx<0?1:-1);
+ const j=i+dir;if(j<0||j>=TAB_ORDER.length)return;
+ goTab(TAB_ORDER[j],dx>0?18:-18);
+},{passive:true});
+/* search: Hebrew refs, daf dots, transliteration, ranking */
+const _parseRef=parseRefQuery;
+function heToNum(t){const map={"א":1,"ב":2,"ג":3,"ד":4,"ה":5,"ו":6,"ז":7,"ח":8,"ט":9,"י":10,"כ":20,"ל":30,"מ":40,"נ":50,"ס":60,"ע":70,"פ":80,"צ":90,"ק":100,"ר":200,"ש":300,"ת":400};
+ t=String(t||"").replace(/[׳״'"]/g,"");if(t==="טו")return 15;if(t==="טז")return 16;
+ let n=0;for(const ch of t){if(!map[ch])return 0;n+=map[ch]}return n}
+parseRefQuery=function(q){
+ const raw=String(q||"").trim();
+ const heb=raw.match(/^(.+?)\s+([א-ת׳״]{1,6})([.:])?(?:\s*[:.]\s*([א-ת׳״]{1,6}))?$/);
+ if(heb&&/[\u05d0-\u05ea]/.test(heb[1])){
+  const name=norm(heb[1]);
+  const hit=INDEX.find(x=>norm(x.heTitle)===name)||INDEX.find(x=>norm(x.heTitle).startsWith(name+" "));
+  if(hit){const n1=heToNum(heb[2]);if(n1){
+   let ref=hit.title+" "+n1;
+   if(heb[3]===".")ref+="a";else if(heb[3]===":"&&!heb[4]&&hit.cats.includes("Bavli"))ref+="b";
+   else if(heb[4])ref+=":"+heToNum(heb[4]);
+   return ref}}
+ }
+ const daf=raw.match(/^(.+?)\s+(\d{1,3})\s*(amud\s*)?([ab])$/i);
+ const r=_parseRef(q);if(r)return r;
+ if(daf){const t=ALIASES[norm(daf[1])]||(BYTITLE[daf[1]]?daf[1]:null);if(t)return t+" "+daf[2]+daf[4].toLowerCase()}
+ return null;
+};
+const _searchTitles=searchTitles;
+searchTitles=function(q){
+ const out=_searchTitles(q);const nq=norm(q);
+ const extra=[];
+ INDEX.forEach(x=>{
+  const nt=x._nt||norm(x.title),nh=x._nh||norm(x.heTitle);
+  let sc=0;
+  if(nt.split(" ")[0]===nq||nh.split(" ")[0]===nq)sc+=30;
+  if(x.cats.some(c=>norm(catLabel(c))===nq||norm(c)===nq))sc+=12;
+  if(sc&&!out.includes(x))extra.push([sc,x]);
+ });
+ const words=String(q).trim().toLowerCase().split(/\s+/);
+ if(words.length>1){const rest=words.slice(1).join(" ");const target=ALIASES[rest]||ALIASES[words[words.length-1]];
+  if(target){const combo=words[0]+" on "+target;const hit=INDEX.find(x=>norm(x.title)===norm(combo));
+   if(hit)return [hit,...out.filter(x=>x!==hit)].slice(0,30)}}
+ const merged=[...out,...extra.sort((a,b)=>b[0]-a[0]).slice(0,8).map(x=>x[1])];
+ return merged.slice(0,30);
+};
+/* feedback: beautiful, stored with Jewdio feedback, app=seforim */
+function openFeedback(){
+ const he=uiLang()==="he";let type="idea";
+ openPage("Feedback",he?"משוב":"Feedback",he?"משוב":"",
+  "<div class='page-card feedback-card'><h3>"+(he?"מה לשפר?":"What should be better?")+"</h3>"
+  +"<div class='fb-types'>"+[["idea",he?"רעיון":"Idea"],["bug",he?"תקלה":"Something broken"],["sefer",he?"ספר חסר":"Missing sefer"],["other",he?"אחר":"Other"]].map((t,i)=>"<button data-fbt='"+t[0]+"'"+(i===0?" class='on'":"")+">"+t[1]+"</button>").join("")+"</div>"
+  +"<textarea id='fbText' placeholder='"+(he?"כתבו כאן…":"Write here…")+"' aria-label='Feedback'></textarea>"
+  +"<input id='fbName' placeholder='"+(he?"שם (לא חובה)":"Name (optional)")+"' aria-label='Name'>"
+  +"<button class='bigbtn' id='fbSend'>"+(he?"שליחה":"Send feedback")+"</button>"
+  +"<p class='muted'>"+(he?"המשוב מגיע למנדל.":"Feedback goes to Mendel.")+"</p></div>");
+ const body=$("pageBody");
+ body.querySelectorAll("[data-fbt]").forEach(b=>b.onclick=()=>{type=b.dataset.fbt;body.querySelectorAll("[data-fbt]").forEach(x=>x.classList.toggle("on",x===b))});
+ $("fbSend").onclick=async()=>{
+  const text=$("fbText").value.trim();if(!text){toast(he?"כתבו משהו קודם":"Write something first");return}
+  const last=+localStorage.getItem("ks_fb_at")||0;
+  if(Date.now()-last<60000){toast(he?"רגע אחד…":"One moment…");return}
+  const btn=$("fbSend");btn.disabled=true;btn.textContent=he?"שולח…":"Sending…";
+  const doc={fields:{app:{stringValue:"seforim"},type:{stringValue:type},text:{stringValue:text.slice(0,2000)},
+   name:{stringValue:$("fbName").value.trim().slice(0,80)},page:{stringValue:location.hash||"home"},
+   status:{stringValue:"new"},createdAt:{timestampValue:new Date().toISOString()}}};
+  try{
+   const r=await fetch("https://firestore.googleapis.com/v1/projects/learning-tracker-ca12f/databases/(default)/documents/kosherFeedback",
+    {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(doc)});
+   if(!r.ok)throw new Error(r.status);
+   localStorage.setItem("ks_fb_at",String(Date.now()));
+   body.innerHTML="<div class='page-card' style='text-align:center'><h3>"+(he?"תודה!":"Thank you!")+"</h3><p class='muted'>"+(he?"המשוב נשלח למנדל.":"Your feedback was sent to Mendel.")+"</p></div>";
+  }catch(e){btn.disabled=false;btn.textContent=he?"שליחה":"Send feedback";toast(he?"לא נשלח. נסו שוב.":"Could not send. Try again.")}
+ };
+}
+const _openMore87=openMore;
+openMore=function(){_openMore87();curTab="more";
+ if(uiLang()==="he"){const map={"Daily plans":"תוכניות יומיות","Topics":"נושאים","Backup":"גיבוי","Authors":"מחברים","History":"היסטוריה","Saved":"שמורים","Settings":"הגדרות","Get the app":"הורדת האפליקציה","Share":"שיתוף","Help and about":"עזרה"};
+  document.querySelectorAll("#pageBody .rowitem .t").forEach(el=>{if(map[el.textContent])el.textContent=map[el.textContent]});
+  document.querySelectorAll("#pageBody .rowitem .s").forEach(el=>el.remove());
+  const h=$("pageHe");if(h){h.textContent="עוד";h.style.direction="rtl";h.style.textAlign="right"}}
+ const rows=$("pageBody").querySelector(".rows");if(!rows||rows.querySelector("[data-feedback]"))return;
+ rows.insertAdjacentHTML("afterbegin","<button class='rowitem' data-feedback='1'><span class='main'><span class='t'>"+(uiLang()==="he"?"משוב":"Feedback")+"</span><span class='s'>"+(uiLang()==="he"?"מה לשפר?":"What should be better?")+"</span></span><span class='chev'>›</span></button>");
+ rows.querySelector("[data-feedback]").onclick=()=>{location.hash="#/feedback"};
+};
+const _route87=route;
+route=function(){if(location.hash==="#/feedback"){openFeedback();window.scrollTo(0,0);return}
+ if(location.hash==="#/library"){openLibrary();curTab="library";return}
+ _route87()};
+window.addEventListener("hashchange",()=>{if(location.hash==="#/feedback"){openFeedback();window.scrollTo(0,0)}});
+setThemeIcon();
 </script>
 </body>
 </html>

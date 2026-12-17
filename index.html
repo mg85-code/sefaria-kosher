@@ -19,13 +19,13 @@
 <meta name="twitter:title" content="Seforim · Kosher Sefaria">
 <meta name="twitter:description" content="Sefaria, only kosher seforim. Text live from Sefaria.">
 <meta name="twitter:image" content="https://sefaria-kosher.web.app/og-image.png">
-<link rel="manifest" href="manifest.webmanifest?v=8.5">
+<link rel="manifest" href="manifest.webmanifest?v=8.6">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://www.sefaria.org">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="index-data.json?v=8.5" as="fetch" crossorigin>
+<link rel="preload" href="index-data.json?v=8.6" as="fetch" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -721,6 +721,8 @@ html[data-theme="night"] .donebtn.done{background:var(--accent);border-color:var
 html[data-theme="night"] .continue-card{background:#1d1e21;color:var(--ink);border:1px solid var(--line)}
 .continue-card .t{display:block;color:inherit;font-size:19px;font-weight:800}
 .continue-card .t:before{content:"▶  Continue "}
+body[data-lang="he"] .continue-card .t:before{content:"המשך  "}
+.logo{display:grid;place-items:center;width:34px;height:34px;font-size:19px;flex:none}
 .continue-card .h{display:block;color:var(--muted);font-size:19px;margin-bottom:3px}
 html[data-theme="night"] .continue-card .h{color:var(--accent)}
 .continue-card .s{display:block;color:var(--muted);font-size:13px;margin-top:4px}
@@ -1245,6 +1247,65 @@ html[data-theme="night"] #toTopBtn{background:var(--accent);color:#171205}
 .read-meta{color:var(--muted);font-size:12.5px;margin-top:8px}
 body[data-lang="he"] .read-meta{text-align:right;direction:rtl}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+html[data-theme="night"]{--gold:#d4a94e;--accent:#d4a94e}
+/* v8.6 front page much nicer: warm paper, Today card, library tiles */
+:root{--gold:#b8862b;--goldsoft:#f6ecd7}
+body{background:linear-gradient(180deg,#faf5ea 0,#fdfcf9 420px,#fdfcf9 100%)}
+html[data-theme="night"] body{background:linear-gradient(180deg,#171512,#101012 420px)}
+.topbar{background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line2)}
+.logo{background:var(--ink);color:var(--goldsoft);border-radius:10px}
+html[data-theme="night"] .logo{background:var(--accent);color:#171205}
+.hero{padding:36px 0 2px;text-align:center}
+.hero:before{content:"";display:block;width:44px;height:3px;border-radius:99px;background:var(--gold);margin:0 auto 18px}
+.home-h{font-family:"Frank Ruhl Libre","Noto Serif Hebrew",serif;font-size:34px;font-weight:700;letter-spacing:0;line-height:1.2}
+.searchbox{max-width:560px;margin:22px auto 0}
+.searchrow{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:5px 5px 5px 16px;box-shadow:0 12px 32px rgba(90,65,15,.10)}
+body[data-lang="he"] .searchrow{padding:5px 16px 5px 5px}
+.searchrow input{font-size:16.5px;padding:13px 6px;text-align:right}
+body[data-lang="en"] .searchrow input{text-align:left}
+.go{background:var(--ink);color:var(--goldsoft);border-radius:13px;padding:12px 24px;font-weight:700}
+html[data-theme="night"] .go{background:var(--accent);color:#171205}
+.hint{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.hint button{border:1px solid var(--line2);background:var(--paper);border-radius:999px;padding:7px 15px;font-size:13.5px;font-weight:600;color:var(--ink);text-decoration:none}
+.hint button:hover{border-color:var(--gold)}
+section.block{margin-top:38px}
+.block-head{align-items:baseline;margin-bottom:14px}
+.block-head h2,.block-head h2.he-head{font-family:"Frank Ruhl Libre","Noto Serif Hebrew",serif;font-size:23px;font-weight:700}
+#todayGrid{background:var(--paper);border:1px solid var(--line2);border-radius:22px;padding:6px 20px;box-shadow:0 14px 36px rgba(90,65,15,.07)}
+html[data-theme="night"] #todayGrid{background:#17181b}
+#todayGrid .today-card{padding:16px 44px 16px 22px;border-bottom:1px solid var(--line2);border-radius:0;position:relative}
+body[data-lang="en"] #todayGrid .today-card{padding:16px 22px 16px 44px}
+#todayGrid .today-card:last-child{border-bottom:0}
+.today-card:hover{background:transparent}
+.today-card .openbtn{position:relative}
+.today-card .openbtn:after{content:"‹";position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:22px;color:#c9c2b2;line-height:1}
+body[data-lang="en"] .today-card .openbtn:after{content:"›";left:auto;right:0}
+.today-card .k{color:var(--gold);font-size:12.5px;font-weight:700;letter-spacing:.02em;margin-bottom:2px}
+.today-card .t,.today-card .t.he-t{font-size:20px;font-weight:650;line-height:1.35}
+.today-card .s{font-size:13.5px;color:var(--muted);margin-top:1px}
+#todayGrid .donebtn{right:0;top:50%;transform:translateY(-50%);width:25px;height:25px;min-height:25px;border:1.5px solid #d8d2c2;background:transparent}
+body[data-lang="en"] #todayGrid .donebtn{left:0;right:auto}
+#todayGrid .donebtn:hover{transform:translateY(-50%) scale(1.1);border-color:var(--gold)}
+#todayGrid .donebtn.done{background:var(--gold);border-color:var(--gold);color:#fff}
+.streak{margin-top:12px;text-align:center}
+.today-progress{max-width:220px;margin:10px auto 0}
+.continue-card{background:linear-gradient(135deg,#1c1a16,#2c2618);color:#f6ecd7;border-radius:22px;padding:22px 24px;text-align:center;box-shadow:0 16px 38px rgba(40,30,5,.25)}
+.continue-card .t{color:#fff;font-size:20px}
+.continue-card .k{color:var(--gold)}
+#cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;justify-content:stretch}
+.catcard{background:var(--paper);border:1px solid var(--line2);border-radius:16px;padding:16px 18px;min-height:58px;justify-content:flex-start;box-shadow:0 6px 18px rgba(90,65,15,.05)}
+body[data-lang="he"] .catcard{direction:rtl;text-align:right}
+.catcard:before{width:6px;height:6px}
+.catcard .t{font-size:17px;font-weight:650}
+.catcard .n{margin-inline-start:auto;color:var(--muted);font-size:12.5px}
+#startRows{background:var(--paper);border:1px solid var(--line2);border-radius:22px;padding:4px 20px;box-shadow:0 14px 36px rgba(90,65,15,.06)}
+html[data-theme="night"] #startRows{background:#17181b}
+#startRows .rowitem{border-bottom:1px solid var(--line2);padding:15px 2px;border-radius:0}
+#startRows .rowitem:last-child{border-bottom:0}
+.lib-random{border-color:var(--line);background:var(--paper)}
+.bottomnav{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--line2)}
+@media(max-width:700px){.hero{padding-top:28px}.home-h{font-size:30px}#todayGrid{padding:4px 16px}#todayGrid .today-card{padding:15px 40px 15px 20px}body[data-lang="en"] #todayGrid .today-card{padding:15px 20px 15px 40px}.catcard{padding:14px 15px}}
 </style>
 </head>
 <body data-lang="he">
@@ -1349,7 +1410,7 @@ body[data-lang="he"] .read-meta{text-align:right;direction:rtl}
 </div></nav>
 <div class="foot">Only kosher seforim · Text from Sefaria · v8.5</div>
 </main>
-<script src="allowlist.js?v=8.5"></script>
+<script src="allowlist.js?v=8.6"></script>
 <script>
 "use strict";
 const API=new URLSearchParams(location.search).get("api")||"https://www.sefaria.org/api";
@@ -1453,7 +1514,7 @@ async function loadIndex(){
     4MB /api/index on every cold start. That call was blocking Today
     and the reader: if it timed out, nothing loaded at all. */
  try{
-  const d=await fetchJSON("index-data.json?v=8.5",{timeout:12000});
+  const d=await fetchJSON("index-data.json?v=8.6",{timeout:12000});
   const items=(d.items||[]).map(a=>({title:a[0],heTitle:a[1],cats:(a[2]||"").split("/").filter(Boolean),desc:a[3]||""}))
    .filter(x=>KOSHER.isApprovedTitle(x.title,x.cats));
   if(items.length){setIndex(items);return}
@@ -1495,7 +1556,7 @@ function cardHTML(x,kicker,sub){
  return "<button class='card' data-open-title='"+esc(x.title)+"'>"
   +(kicker?"<div class='k'>"+esc(kicker)+"</div>":"")
   +"<div class='t"+heCls(nm)+"'>"+esc(nm)+"</div>"
-  +"<div class='s'>"+esc(sub||x.cats.slice(0,2).map(catLabel).join(" · "))+"</div></button>";
+  +"<div class='s'>"+esc(sub||x.cats.slice(0,2).map(catLabel).join(""))+"</div></button>";
 }
 function bindCards(el){
  el.querySelectorAll("[data-open-title]").forEach(b=>b.onclick=()=>openContents(b.dataset.openTitle));
@@ -1512,7 +1573,7 @@ function renderCats(){
 function renderStart(){
  const el=$("startRows");if(!el)return;
  const items=START.map(t=>BYTITLE[t]).filter(Boolean);
- el.innerHTML=items.map(x=>rowHTML({...x,cats:[x.cats.slice(0,2).map(catLabel).join(" · ")].filter(Boolean)})).join("");
+ el.innerHTML=items.map(x=>rowHTML({...x,cats:[x.cats.slice(0,2).map(catLabel).join("")].filter(Boolean)})).join("");
  bindCards(el);
 }
 function renderContinue(){
@@ -1540,7 +1601,7 @@ function rowHTML(x,ref){
  const nm=x.refLabel||nameOf(x);
  return "<button class='rowitem' "+attr+">"
   +"<span class='main'><span class='t"+heCls(nm)+"'>"+esc(nm)+"</span>"
-  +(x.cats&&x.cats.length?"<span class='s'>"+esc(x.cats.join(" · "))+"</span>":"")+"</span></button>";
+  +(x.cats&&x.cats.length?"<span class='s'>"+esc(x.cats.join(""))+"</span>":"")+"</span></button>";
 }
 let _todayJob=null;
 function loadToday(){
@@ -1839,7 +1900,7 @@ function refLabel(ref,heRef){if(uiLang()!=="he")return ref||heRef||"";const h=he
 function renderHint(){
  const h=$("hintRow");if(!h)return;
  const items=uiLang()==="he"?[["בראשית א׳","Bereshis 1:1"],["ברכות ב׳","Brachos 2a"],["תניא","Tanya"],["תהילים","תהילים"]]:[["Bereshis 1:1","Bereshis 1:1"],["Brachos 2a","Brachos 2a"],["Tanya","Tanya"],["Tehillim","תהילים"]];
- h.innerHTML=items.map(x=>"<button type='button' data-ex='"+esc(x[1])+"'>"+esc(x[0])+"</button>").join(" · ");
+ h.innerHTML=items.map(x=>"<button type='button' data-ex='"+esc(x[1])+"'>"+esc(x[0])+"</button>").join("");
  h.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{$("q").value=b.dataset.ex;$("searchForm").requestSubmit()});
 }
 function renderHeads(){
@@ -1925,7 +1986,7 @@ async function fetchTextNet(ref,title,heVersion){
 }
 function noteVersions(d){
  const versions=(d.versions||[]).filter(v=>KOSHER.isApprovedVersion(v));
- $("versionNote").textContent=versions.map(v=>(v.language==="he"?"Hebrew: ":"English: ")+v.versionTitle+" ("+(v.license||"license as on Sefaria")+")").join(" · ")+" · Source: Sefaria";
+ $("versionNote").textContent=versions.map(v=>(v.language==="he"?"Hebrew: ":"English: ")+v.versionTitle+" ("+(v.license||"license as on Sefaria")+")").join("")+" · Source: Sefaria";
 }
 function rememberPlace(title,d,ref){
  store("ks_continue",{ref:ref,heRef:d.heRef||"",t:Date.now()});
@@ -2212,7 +2273,7 @@ async function openLinkText(link){
   if(!en)html+="<div class='note'>Hebrew only here. No approved English yet.</div>";
   if(!heSegs.length&&!enSegs.length)html+="<div class='note'>No approved text here.</div>";
   html+="<div class='toolbar'><button class='pill' id='openFullBtn'>Open full place</button></div>"
-   +"<div class='note'>"+esc(versions.map(v=>v.versionTitle+" ("+(v.license||"license as on Sefaria")+")").join(" · "))+" · Source: Sefaria</div>";
+   +"<div class='note'>"+esc(versions.map(v=>v.versionTitle+" ("+(v.license||"license as on Sefaria")+")").join(""))+" · Source: Sefaria</div>";
   body.innerHTML=html;
   $("openFullBtn").onclick=()=>{closeSheet();openRef(link.ref)};
  }catch(e){body.innerHTML="<div class='note'>Could not load. <button class='chipbtn' id='linkRetry'>Try again</button></div>";
@@ -2375,7 +2436,7 @@ function showSuggest(q){
  const ref=parseRefQuery(q),titles=searchTitles(q).slice(0,6);
  let html="";
  if(ref&&approvedRef(ref))html+="<button type='button' data-sug-ref='"+esc(ref)+"'><span class='st'>Open "+esc(ref)+"</span><span class='ss'>exact place</span></button>";
- html+=titles.map(x=>{const nm=nameOf(x);return "<button type='button' data-sug-title='"+esc(x.title)+"'><span class='st"+(heCls(nm)?" he":"")+"'>"+esc(nm)+"</span><span class='ss'>"+esc(x.cats.slice(0,2).map(catLabel).join(" · "))+"</span></button>"}).join("");
+ html+=titles.map(x=>{const nm=nameOf(x);return "<button type='button' data-sug-title='"+esc(x.title)+"'><span class='st"+(heCls(nm)?" he":"")+"'>"+esc(nm)+"</span><span class='ss'>"+esc(x.cats.slice(0,2).map(catLabel).join(""))+"</span></button>"}).join("");
  if(!html)html="<button type='button' data-sug-none='1'><span class='st'>No approved sefer found</span><span class='ss'>Try Tanya, Brachos, Bereshis 1</span></button>";
  box.innerHTML=html;box.hidden=false;
  box.querySelectorAll("[data-sug-ref]").forEach(b=>b.onclick=()=>{hideSuggest();saveRecent(q);openRef(b.dataset.sugRef)});

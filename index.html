@@ -1568,6 +1568,56 @@ html[data-theme="night"] .continue-card .t{color:var(--ink)}
 }
 </style>
 
+
+<style>
+/* v8.17 Mendel: tabs on the bottom on desktop too, top clean logo/night only */
+.desknav{display:none!important}
+.bottomnav{display:block!important}
+.topbar-in{justify-content:space-between}
+@media(min-width:701px){body{padding-bottom:92px}.wrap{padding-bottom:110px}.bottomnav-in{max-width:640px}#toTopBtn{bottom:96px}}
+</style>
+
+<style>
+/* v8.18 critical tidy: spacing/alignment/duplicates, desktop+phone */
+.wrap{max-width:820px;margin:0 auto}
+.block-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 14px}
+.block-head h2{margin:0}
+section.block{margin-top:34px}
+.kicker{display:none!important}
+.viewhead{text-align:center;margin:18px auto 16px}
+.viewhead .h{margin:0}
+.viewhead .subtitle{margin-top:5px;color:var(--muted);font-size:14.5px}
+.viewhead .rule{margin:14px auto 0}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:6px 0 4px}
+.toolbar .pill{min-height:42px;display:inline-flex;align-items:center;gap:7px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.transrow{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.rows,.grid3{width:100%}
+.rowitem{min-height:56px;align-items:center}
+.foot{margin-top:40px;padding-bottom:18px}
+.searchbox{max-width:680px;margin-inline:auto}
+#cats{grid-template-columns:1fr 1fr}
+@media(min-width:701px){#cats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.wrap{padding-inline:18px}section.block{margin-top:28px}.block-head{margin-bottom:11px}}
+</style>
+
+<style>
+/* v8.19 clean top: even buttons, centered labels, tidy text spacing */
+.topbar-in{max-width:820px;padding:10px 18px;min-height:58px}
+.brand{display:flex;align-items:center;gap:10px;padding:0;text-align:start}
+.brandtxt{line-height:1.15}
+.brandtxt small{margin-top:1px}
+.iconbtn{width:40px;height:40px;min-height:40px;display:grid;place-items:center;border-radius:50%;flex:none}
+.hero{padding-top:24px;text-align:center}
+.home-h{margin:0 auto 16px;text-align:center;line-height:1.18}
+.searchrow{align-items:center;min-height:54px}
+.searchrow input{line-height:1.3}
+.go{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 24px;line-height:1}
+.hint{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+button{line-height:1.2}
+.pill,.chip,.lib-random{display:inline-flex;align-items:center;justify-content:center;text-align:center}
+p,li{line-height:1.55}
+</style>
 </head>
 <body data-lang="he">
 <div class="topbar"><div class="topbar-in">
@@ -1670,7 +1720,7 @@ html[data-theme="night"] .continue-card .t{color:var(--ink)}
 <button data-nav="saved"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v16l-5-4-5 4z"/></svg></span><span data-he="שמורים" data-en="Saved">Saved</span></button>
 <button data-nav="more"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span><span data-he="עוד" data-en="More">More</span></button>
 </div></nav>
-<div class="foot"><div class="foot-lang" role="group" aria-label="Language / שפה"><button data-footlang="he">עברית</button><button data-footlang="en">English</button><button data-footlang="both" data-he="שניהם" data-en="Both">שניהם</button></div><div class="foot-txt">Texts via Sefaria · Not affiliated · v8.16</div></div>
+<div class="foot"><div class="foot-lang" role="group" aria-label="Language / שפה"><button data-footlang="he">עברית</button><button data-footlang="en">English</button><button data-footlang="both" data-he="שניהם" data-en="Both">שניהם</button></div><div class="foot-txt">Texts via Sefaria · Not affiliated · v8.19</div></div>
 </main>
 <script src="allowlist.js?v=8.10"></script>
 <script>

@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://www.sefaria.org">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="index-data.json?v=8.6" as="fetch" crossorigin>
+<link rel="preload" href="index-data.json?v=8.8" as="fetch" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -1369,6 +1369,21 @@ button:active{transform:scale(.98)}
 .modehead h1{font-family:"Frank Ruhl Libre","Noto Serif Hebrew",serif;font-size:30px}
 .modehead p{display:none}
 </style>
+<style>
+/* v8.8 reader/commentary clean, smooth sheet */
+.comm-panel.sheet{transition:transform .28s cubic-bezier(.22,.8,.3,1);scroll-behavior:smooth}
+.comm-chips{position:sticky;top:-16px;background:var(--paper);padding:8px 0;z-index:2;display:flex;gap:8px;justify-content:center}
+.comm-chips .chip{min-height:40px;padding:8px 18px;border-radius:999px;font-weight:650}
+.comm-search{position:sticky;top:44px;z-index:2;width:100%;min-height:44px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font:inherit;background:var(--paper);color:var(--ink);margin:4px 0 8px}
+.comm-list{max-height:34dvh;overflow:auto;scroll-behavior:smooth;border:1px solid var(--line);border-radius:16px;padding:6px}
+.comm-row{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:10px 14px;border:0;border-radius:12px;background:none;font:inherit;color:var(--ink);cursor:pointer;text-align:start}
+.comm-row.on{background:rgba(176,141,62,.16);font-weight:750}
+.comm-row.on .nm::after{content:" ✓";color:var(--accent)}
+.comm-group{font-size:12px;font-weight:750;letter-spacing:.04em;opacity:.65;padding:10px 14px 4px}
+.comm-body{padding-top:14px}
+.transrow{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.reader-tools{display:none!important}.reader-tools.open{display:flex!important}.read-meta{display:none}
+</style>
 </head>
 <body data-lang="he">
 <div class="topbar"><div class="topbar-in">
@@ -1445,7 +1460,7 @@ button:active{transform:scale(.98)}
   <div class="segctl" id="langCtl">
    <button data-lang="he" class="on">Hebrew</button><button data-lang="en">English</button><button data-lang="both">Both</button>
   </div>
-  <button class="aa-btn" id="aaBtn" aria-label="Reading options">Aa</button>
+  <button class="aa-btn" id="inSeferBtn" aria-label="Search in this sefer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button class="aa-btn" id="aaBtn" aria-label="Reading options">Aa</button>
  </div>
  <div class="transrow" id="transRow" hidden><span class="lab">English translation</span><select id="transSel" aria-label="English translation"></select></div>
  <div class="tap-hint" id="tapHint">Tap a line for commentaries.</div>
@@ -1470,9 +1485,9 @@ button:active{transform:scale(.98)}
 <button data-nav="saved"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v16l-5-4-5 4z"/></svg></span><span data-he="שמורים" data-en="Saved">Saved</span></button>
 <button data-nav="more"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span><span data-he="עוד" data-en="More">More</span></button>
 </div></nav>
-<div class="foot">Only kosher seforim · Text from Sefaria · v8.7</div>
+<div class="foot">Only kosher seforim · Text from Sefaria · v8.8</div>
 </main>
-<script src="allowlist.js?v=8.7"></script>
+<script src="allowlist.js?v=8.8"></script>
 <script>
 "use strict";
 const API=new URLSearchParams(location.search).get("api")||"https://www.sefaria.org/api";
@@ -1490,7 +1505,9 @@ const CATS=[
  ["Tosefta","תוספתא",x=>x.cats[0]==="Tosefta","Tosefta"],
  ["Chassidus","חסידות",x=>x.cats[0]==="Chasidut","Chasidut"],
  ["Mussar","מוסר",x=>x.cats[0]==="Musar","Musar"],
- ["Responsa","שו״ת",x=>x.cats[0]==="Responsa","Responsa"]
+ ["Responsa","שו״ת",x=>x.cats[0]==="Responsa","Responsa"],
+ ["Kabbalah","קבלה",x=>x.cats[0]==="Kabbalah","Kabbalah"],
+ ["Reference","מילונים",x=>x.cats[0]==="Reference","Reference"]
 ];
 const START=["Genesis","Exodus","Psalms","Mishnah Berakhot","Berakhot","Shulchan Arukh, Orach Chayim","Tanya","Mesillat Yesharim","Siddur Ashkenaz"];
 const ALIASES={bereshis:"Genesis",bereshit:"Genesis",bereishis:"Genesis",shemos:"Exodus",shemot:"Exodus",vayikra:"Leviticus",bamidbar:"Numbers",devarim:"Deuteronomy",deborim:"Deuteronomy",tehillim:"Psalms",tehilim:"Psalms",mishlei:"Proverbs",iyov:"Job",shir:"Song of Songs",eicha:"Lamentations",eichah:"Lamentations",koheles:"Ecclesiastes",kohelet:"Ecclesiastes",brachos:"Berakhot",berachos:"Berakhot",shabbos:"Shabbat",eruvin:"Eruvin",pesochim:"Pesachim",sukkos:"Sukkah",beitza:"Beitzah",beitzah:"Beitzah",megila:"Megillah",chagiga:"Chagigah",yevamos:"Yevamot",kesubos:"Ketubot",ketubos:"Ketubot",nedarim:"Nedarim",sota:"Sotah",gittin:"Gittin",kiddushin:"Kiddushin",sanhedrin:"Sanhedrin",makkos:"Makkot",shevuos:"Shevuot",horayos:"Horayot",zevachim:"Zevachim",menachos:"Menachot",chullin:"Chullin",bechoros:"Bekhorot",arachin:"Arakhin",temura:"Temurah",kerisos:"Keritot",meila:"Meilah",nida:"Niddah",rambam:"Mishneh Torah",shulchan:"Shulchan Arukh, Orach Chayim","shulchan aruch":"Shulchan Arukh, Orach Chayim","shulchan arukh":"Shulchan Arukh, Orach Chayim","orach chaim":"Shulchan Arukh, Orach Chayim","orach chayim":"Shulchan Arukh, Orach Chayim",kitzur:"Kitzur Shulchan Arukh","mishna berura":"Mishnah Berurah","mishnah berurah":"Mishnah Berurah","mesilas yesharim":"Mesillat Yesharim","mesillat yesharim":"Mesillat Yesharim",siddur:"Siddur Ashkenaz",chumash:"Genesis",shabbat:"Shabbat",berakhot:"Berakhot",bereishit:"Genesis",genesis:"Genesis",exodus:"Exodus",psalms:"Psalms",tanya:"Tanya",siddur:"Siddur Ashkenaz",shavuot:"Shavuot",shavuos:"Shavuot",yoma:"Yoma",sukkah:"Sukkah",rosh:"Rosh Hashanah","rosh hashana":"Rosh Hashanah","rosh hashana h":"Rosh Hashanah",taanis:"Taanit",taanit:"Taanit",megillah:"Megillah",bava:"Bava Kamma","bava kama":"Bava Kamma","bava kamma":"Bava Kamma","bava metzia":"Bava Metzia","bava basra":"Bava Batra","bava batra":"Bava Batra",avoda:"Avodah Zarah","avodah zara":"Avodah Zarah",niddah:"Niddah",orach:"Shulchan Arukh, Orach Chayim",yoreh:"Shulchan Arukh, Yoreh Deah","yoreh deah":"Shulchan Arukh, Yoreh Deah",even:"Shulchan Arukh, Even HaEzer",choshen:"Shulchan Arukh, Choshen Mishpat",likutei:"Likkutei Torah","torah or":"Torah Ohr","shaarei teshuva":"Sha'arei Teshuvah","orchot tzadikim":"Orchot Tzadikim",haggada:"Pesach Haggadah",haggadah:"Pesach Haggadah",kuzari:"Kuzari",ramban:"Ramban on Genesis",rashi:"Rashi on Genesis"};
@@ -1576,7 +1593,7 @@ async function loadIndex(){
     4MB /api/index on every cold start. That call was blocking Today
     and the reader: if it timed out, nothing loaded at all. */
  try{
-  const d=await fetchJSON("index-data.json?v=8.6",{timeout:12000});
+  const d=await fetchJSON("index-data.json?v=8.8",{timeout:12000});
   const items=(d.items||[]).map(a=>({title:a[0],heTitle:a[1],cats:(a[2]||"").split("/").filter(Boolean),desc:a[3]||""}))
    .filter(x=>KOSHER.isApprovedTitle(x.title,x.cats));
   if(items.length){setIndex(items);return}
@@ -1819,7 +1836,7 @@ function doSearch(q){
  box.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-const CAT_HE={"Tanakh":"תנ״ך","Torah":"חומש","Prophets":"נביאים","Writings":"כתובים","Targum":"תרגום","Mishnah":"משנה","Talmud":"תלמוד","Bavli":"בבלי","Yerushalmi":"ירושלמי","Midrash":"מדרש","Halakhah":"הלכה","Liturgy":"סידור","Jewish Thought":"מחשבה","Tosefta":"תוספתא","Chasidut":"חסידות","Musar":"מוסר","Responsa":"שו״ת","Seder Zeraim":"סדר זרעים","Seder Moed":"סדר מועד","Seder Nashim":"סדר נשים","Seder Nezikin":"סדר נזיקין","Seder Kodashim":"סדר קדשים","Seder Tahorot":"סדר טהרות","Minor Tractates":"מסכתות קטנות","Rishonim":"ראשונים","Acharonim":"אחרונים","Geonim":"גאונים","Modern":"אחרונים","Siddur":"סידור","Haggadah":"הגדה","High Holidays":"ימים נוראים","Piyutim":"פיוטים","Chabad":"חב״ד","Breslov":"ברסלב","Early Works":"ראשונים","Tur":"טור","Mishneh Torah":"משנה תורה","Shulchan Arukh":"שולחן ערוך","Shulchan Arukh HaRav":"שולחן ערוך הרב"};
+const CAT_HE={"Tanakh":"תנ״ך","Torah":"חומש","Prophets":"נביאים","Writings":"כתובים","Targum":"תרגום","Mishnah":"משנה","Talmud":"תלמוד","Bavli":"בבלי","Yerushalmi":"ירושלמי","Midrash":"מדרש","Halakhah":"הלכה","Liturgy":"סידור","Jewish Thought":"מחשבה","Tosefta":"תוספתא","Chasidut":"חסידות","Musar":"מוסר","Responsa":"שו״ת","Seder Zeraim":"סדר זרעים","Seder Moed":"סדר מועד","Seder Nashim":"סדר נשים","Seder Nezikin":"סדר נזיקין","Seder Kodashim":"סדר קדשים","Seder Tahorot":"סדר טהרות","Minor Tractates":"מסכתות קטנות","Rishonim":"ראשונים","Acharonim":"אחרונים","Geonim":"גאונים","Modern":"אחרונים","Siddur":"סידור","Haggadah":"הגדה","High Holidays":"ימים נוראים","Piyutim":"פיוטים","Chabad":"חב״ד","Breslov":"ברסלב","Early Works":"ראשונים","Tur":"טור","Mishneh Torah":"משנה תורה","Shulchan Arukh":"שולחן ערוך","Shulchan Arukh HaRav":"שולחן ערוך הרב","Kabbalah":"קבלה","Reference":"מילונים","Dictionary":"מילון","Zohar":"זוהר","Modern Commentary on Tanakh":"מפרשים אחרונים","Modern Commentary on Mishnah":"מפרשים אחרונים","Modern Commentary on Talmud":"מפרשים אחרונים","Guide for the Perplexed":"מורה נבוכים"};
 const CAT_NAME={"Tanakh":"Tanach","Torah":"Chumash","Prophets":"Neviim","Writings":"Kesuvim","Halakhah":"Halacha","Chasidut":"Chassidus","Musar":"Mussar","Liturgy":"Siddur","Jewish Thought":"Machshavah","Rishonim on Tanakh":"Rishonim","Acharonim on Tanakh":"Acharonim","Modern Commentary on Tanakh":"Modern mefarshim","Rishonim on Mishnah":"Rishonim","Acharonim on Mishnah":"Acharonim","Rishonim on Talmud":"Rishonim","Acharonim on Talmud":"Acharonim","Modern Commentary on Talmud":"Modern mefarshim","Commentary on Minor Tractates":"Mefarshim on Minor Tractates","Other Chasidut Works":"Other seforim","Other Liturgy Works":"Other tefillos","Vilna Edition":"Vilna","Lieberman Edition":"Lieberman"};
 const CAT_ORDER=["Torah","Prophets","Writings","Bavli","Yerushalmi","Seder Zeraim","Seder Moed","Seder Nashim","Seder Nezikin","Seder Kodashim","Seder Tahorot","Minor Tractates","Mishneh Torah","Tur","Shulchan Arukh","Shulchan Arukh HaRav","Sifrei Mitzvot","Siddur","Haggadah","High Holidays","Piyutim","Geonim","Rishonim","Early Works","Chabad","Breslov","Izhbitz","Piaseczno Rebbe","R' Tzadok HaKohen","Aggadah","Halakhah","Targum"];
 function catName(c){return CAT_NAME[c]||c}
@@ -2230,11 +2247,12 @@ async function selectSegment(i,el){
  el.classList.add("sel");
  let panel=openSheet();
  const segRef=curSegRefs[i]||curRef;
+ const _he=uiLang()==="he";
  panel.innerHTML=sheetHead(esc(refLabel(segRef,heRefOf(segRef))))+"<div class='comm-chips'>"
-  +"<button class='chip on' data-tab='commentary' id='commTabBtn'>Commentaries</button>"
-  +"<button class='chip' data-tab='links'>Related</button>"
-  +"<button class='chip' data-tab='tools'>Note</button></div>"
-  +"<div id='connBody'><div class='note'>Loading connections...</div></div>";
+  +"<button class='chip on' data-tab='commentary' id='commTabBtn'>"+(_he?"מפרשים":"Commentaries")+"</button>"
+  +"<button class='chip' data-tab='links'>"+(_he?"קשורים":"Related")+"</button>"
+  +"<button class='chip' data-tab='tools'>"+(_he?"הערה":"Note")+"</button></div>"
+  +"<div id='connBody'><div class='note'>"+(_he?"טוען…":"Loading…")+"</div></div>";
  panel.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
   panel.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));
   renderConnTab(b.dataset.tab,segRef);
@@ -2246,7 +2264,7 @@ async function selectSegment(i,el){
    return t&&KOSHER.isApprovedTitle(t,BYTITLE[t]?BYTITLE[t].cats:[])&&!KOSHER.blockedText(l.ref||"");
   });
  }catch(e){curLinks=[]}
- const cc=new Set(curLinks.filter(l=>l.category==="Commentary").map(l=>l.index_title)).size,cb=$("commTabBtn");if(cb&&cc)cb.textContent="Commentaries ("+cc+")";
+ const cc=new Set(curLinks.filter(l=>l.category==="Commentary").map(l=>l.index_title)).size,cb=$("commTabBtn");if(cb&&cc)cb.textContent=(uiLang()==="he"?"מפרשים":"Commentaries")+" ("+cc+")";
  renderConnTab("commentary",segRef);
 }
 function renderConnTab(tab,segRef){
@@ -2277,25 +2295,26 @@ function renderConnTab(tab,segRef){
  const seen={},uniq=[];
  list.forEach(l=>{const k=l.index_title||l.ref;if(seen[k]){seen[k]._n++}else{seen[k]=l;l._n=1;uniq.push(l)}});
  if(!uniq.length){
-  body.innerHTML="<div class='note'>No approved "+(tab==="commentary"?"commentaries":"links")+" here.</div>";
+  body.innerHTML="<div class='note'>"+(uiLang()==="he"?"אין כאן מפרשים.":"No commentaries here.")+"</div>";
   return;
  }
  const groupOf=l=>{
   if(tab!=="commentary")return l.category||"Related";
   const cats=(BYTITLE[l.index_title]||{}).cats||[];
-  if(cats.some(c=>/Targum/.test(c)))return "Targum";
-  if(cats.some(c=>/Rishonim/.test(c)))return "Rishonim";
-  if(cats.some(c=>/Acharonim/.test(c)))return "Acharonim";
-  if(cats.some(c=>/Modern/.test(c)))return "Modern";
-  return "Mefarshim";
+  const he=uiLang()==="he";
+  if(cats.some(c=>/Targum/.test(c)))return he?"תרגום":"Targum";
+  if(cats.some(c=>/Rishonim/.test(c)))return he?"ראשונים":"Rishonim";
+  if(cats.some(c=>/Acharonim/.test(c)))return he?"אחרונים":"Acharonim";
+  if(cats.some(c=>/Modern/.test(c)))return he?"אחרונים":"Modern";
+  return he?"מפרשים":"Mefarshim";
  };
- const gOrder=["Targum","Rishonim","Acharonim","Modern","Mefarshim"];
+ const gOrder=["תרגום","Targum","ראשונים","Rishonim","אחרונים","Acharonim","Modern","מפרשים","Mefarshim"];
  const nameOf=l=>{
   const ct=l.collectiveTitle||{};
   if(uiLang()==="he")return ct.he||(BYTITLE[l.index_title]||{}).heTitle||ct.en||l.index_title||l.ref;
   return ct.en||l.index_title||l.ref;
  };
- body.innerHTML=(uniq.length>8?"<input class='comm-search' id='commSearch' placeholder='Search mefarshim' aria-label='Search mefarshim'>":"")
+ body.innerHTML=(uniq.length>8?"<input class='comm-search' id='commSearch' placeholder='"+(uiLang()==="he"?"חיפוש מפרש":"Search mefarshim")+"' aria-label='Search mefarshim'>":"")
   +"<div class='comm-list' id='commList'></div><div class='comm-body' id='linkBody'><div class='note'>Press a name to read it here.</div></div>";
  let selectedIdx=-1;
  const renderList=q=>{
@@ -2304,8 +2323,8 @@ function renderConnTab(tab,segRef){
   const gnames=Object.keys(groups).sort((a,b)=>{const ia=gOrder.indexOf(a),ib=gOrder.indexOf(b);return (ia<0?50:ia)-(ib<0?50:ib)||a.localeCompare(b)});
   $("commList").innerHTML=gnames.map(g=>(gnames.length>1?"<div class='comm-group'>"+esc(g)+"</div>":"")
    +groups[g].map(l=>"<button class='comm-row"+(uniq.indexOf(l)===selectedIdx?" on":"")+"' data-link='"+uniq.indexOf(l)+"'><span class='nm"+(uiLang()==="he"?" he":"")+"'>"+esc(nameOf(l))+"</span>"
-    +(l._n>1?"<span class='ct'>"+l._n+" parts</span>":"")+"</button>").join("")).join("")
-   ||"<div class='note'>Nothing matches.</div>";
+    +(l._n>1?"<span class='ct'>"+l._n+(uiLang()==="he"?" חלקים":" parts")+"</span>":"")+"</button>").join("")).join("")
+   ||"<div class='note'>"+(uiLang()==="he"?"אין תוצאות.":"Nothing matches.")+"</div>";
   $("commList").querySelectorAll("[data-link]").forEach(b=>b.onclick=()=>{
    selectedIdx=+b.dataset.link;
    $("commList").querySelectorAll(".comm-row").forEach(x=>x.classList.toggle("on",x===b));
@@ -2336,9 +2355,9 @@ async function openLinkText(link){
   const heHTML=(settings.lang!=="en"||!en)?heSegs.map(x=>"<div class='heb he'>"+clean((settings.nikud?1:0)?(settings.taamim?x:stripTaamim(x)):stripNikud(clean(x)))+"</div>").join(""):"";
   const enHTML=(en&&settings.lang!=="he")?"<div class='note'>English: "+esc(en.versionTitle)+"</div>"+enSegs.map(x=>"<div class='en'>"+clean(x)+"</div>").join(""):"";
   html+=settings.lang==="en"?enHTML+heHTML:heHTML+enHTML;
-  if(!en)html+="<div class='note'>Hebrew only here. No approved English yet.</div>";
+  if(!en&&settings.lang!=="he")html+="<div class='note'>Hebrew only here.</div>";
   if(!heSegs.length&&!enSegs.length)html+="<div class='note'>No approved text here.</div>";
-  html+="<div class='toolbar'><button class='pill' id='openFullBtn'>Open full place</button></div>"
+  html+="<div class='toolbar'><button class='pill' id='openFullBtn'>"+(uiLang()==="he"?"פתח את המקום":"Open full place")+"</button></div>"
    +"<div class='note'>"+esc(versions.map(v=>v.versionTitle+" ("+(v.license||"license as on Sefaria")+")").join(""))+" · Source: Sefaria</div>";
   body.innerHTML=html;
   $("openFullBtn").onclick=()=>{closeSheet();openRef(link.ref)};
@@ -2713,7 +2732,7 @@ function openHelp(){
   "<div class='page-card'><h3>What this is</h3>"
   +"<p>Sefaria, only kosher seforim. The text is shown live from Sefaria, not copied here. This filter is not made by Sefaria.</p>"
   +"<p><b>The kosher rule:</b> allowlist only. Only approved seforim, commentaries, links, and versions appear. Anything not approved is hidden or blocked, in browse, search, text, and commentaries.</p>"
-  +"<p>English is shown only where an approved version exists: Kehot, Metsudah, Steinsaltz, Koren, or Jonathan Sacks. Everywhere else, Hebrew only, and it says so. Choose in the reader under English translation.</p>"
+  +"<p>Rule: Reform and Conservative are out. Everything else is in, including Zohar, Kabbalah, Modern Orthodox, Shadal and Reggio. English is shown only where an approved version exists: Kehot, Metsudah, Steinsaltz, Koren, Jonathan Sacks, or Silverstein. Everywhere else, Hebrew only, and it says so. Choose in the reader under English translation.</p>"
   +"<p class='muted'>Version and license are shown under each text. Source: Sefaria (sefaria.org).</p></div>"
   +"<div class='page-card'><h3>How to use it</h3>"
   +"<p>Search a sefer or a place, like <b>Bereshis 1:1</b> or <b>Brachos 2a</b>. Press <b>Search inside seforim</b> to search the words inside approved seforim.</p>"
@@ -3291,6 +3310,9 @@ route=function(){if(location.hash==="#/feedback"){openFeedback();window.scrollTo
  _route87()};
 window.addEventListener("hashchange",()=>{if(location.hash==="#/feedback"){openFeedback();window.scrollTo(0,0)}});
 setThemeIcon();
+</script>
+<script>
+document.addEventListener("click",e=>{if(e.target.id==="inSeferBtn"){const b=document.getElementById("readerTools");if(b){b.classList.toggle("open");const q=document.getElementById("inSeferQ");if(q&&b.classList.contains("open"))q.focus()}}});
 </script>
 </body>
 </html>

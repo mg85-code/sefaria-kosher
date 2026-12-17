@@ -252,3 +252,53 @@ Metsudah English is provisional, pending Mendel approval.
   compare-texts and richer topics graph (later).
 - Approved English: Metsudah, Steinsaltz, Koren, Sacks (Mendel Dec 16).
   5,933 approved. JPS/Reform/Conservative/Zohar still out.
+
+## v8 (Dec 16, 2026 night) — one language, order like a frum yid
+- ONE language everywhere from the setting (default Hebrew): sefer names, categories, Today, reader title, mefarshim, search, authors, history, plans, topics. No more Hebrew+English duplicated on every row. Both only for reader text when explicitly chosen; saved Both migrated to Hebrew once.
+- Hebrew right-aligned like a Hebrew sefer; English left. Category order Tanach, Mishnah, Talmud... reading right to left in Hebrew mode.
+- Reader title one language; pasuk numbers from the real place (Vayigash starts 18); Keep reading / Previous / Next correct Hebrew chapter numerals (בראשית מ״ה).
+- Smaller neater controls, more air, classy day (white) / night (dark gold), no babyish colors.
+- Journeys tested on mock: Today's Chumash Vayigash + Rashi list, Daf Yomi Berakhot 2a + Tosafos, Tanya Yomi, Mishnah, Halacha, Continue, translation selector (Metsudah/Steinsaltz/Koren, no JPS), download page.
+
+## v8.4 loading fix (Dec 16, 2026 night)
+- Root cause of "nothing is loading": startup awaited Sefaria's 4MB
+  /api/index before Today or the reader could run; a timeout left a
+  blank site. Approved index is now bundled as index-data.json
+  (5,934 seforim, 113KB gzipped), re-filtered through the allowlist
+  in the browser. Regenerate it from /api/index + allowlist.js when
+  the allowlist changes.
+- Init loads index, Today, and the open page in parallel; one slow
+  call cannot blank the site. Today shows last known items instantly.
+- Hebrew-only reading skips the versions call and English payload.
+  Range chapters load in parallel. Today items prefetch into the
+  reader cache when idle. fetchJSON dedupes, 9s timeout, retries
+  only transient errors (429/5xx/network) with backoff.
+- Service worker seforim-v8.4: separate capped API cache, never
+  caches the 4MB index, stale-while-revalidate texts/calendars.
+- Suggested seforim on Home; Topics expanded to 18 with counts.
+  Sefaria topic pages themselves stay out (mixed sources); topics
+  here are rebuilt from approved seforim only.
+
+## v8.8 (Dec 17, 2026, Mendel rule: Reform/Conservative out, everything else in)
+- Re-scanned live Sefaria index (6,677 titles): 6,609 approved (was 5,934).
+  Restored: Zohar/Kabbalah (incl. Arizal, Ramchal, Baal HaSulam), Modern
+  Orthodox, Shadal, Reggio, Kehati, Peninei Halakhah, Rav Kook, Berkovits,
+  Sha'arei Torat guides, Modern Responsa, Linear siddurim, Machzor
+  Yom Ha'atzmaut, Flames of Faith, dictionaries/reference, Targumim.
+  Library now has Kabbalah and Reference tiles.
+- Still out: Reform, Conservative, Hadar, egalitarian, YCT/Open Orthodox
+  (Lindenbaum), JPS old/new, Everett Fox, Dirshuni, The Torah: A Women's
+  Commentary (Reform), Daf Shevui, Rereading the Rabbis.
+- Held to ask Mendel: Second Temple (Philo 33, Apocrypha 15, Josephus 3,
+  Megillat Ta'anit), BDB dictionary (Christian scholars), wartime/chaplain
+  interdenominational responsa. Questionable but in per rule: Cassuto,
+  Leibowitz, Mishnat Eretz Yisrael, English/German Mishnah commentary,
+  women halacha writers (Tikochinsky, Zimmerman).
+- English versions: added Silverstein Rashi, Jachter, Peninei, Kehati.
+  Sefaria Community Translation and Septuagint stay out.
+- Reader clean: search-in-sefer behind a button, meta line removed,
+  commentary sheet Hebrew labels/groups/search, sticky tabs+search,
+  list scrolls separately, selected check, smooth sheet.
+- Name: Sefaria name/logo are trademarked (developers.sefaria.org);
+  "Kosher Sefaria" as brand/domain risky without written permission.
+  Suggested: Frum Seforim / Kosher Seforim, "Powered by Sefaria".

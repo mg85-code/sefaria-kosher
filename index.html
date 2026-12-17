@@ -19,13 +19,13 @@
 <meta name="twitter:title" content="Seforim · Kosher Sefaria">
 <meta name="twitter:description" content="Sefaria, only kosher seforim. Text live from Sefaria.">
 <meta name="twitter:image" content="https://sefaria-kosher.web.app/og-image.png">
-<link rel="manifest" href="manifest.webmanifest?v=8.4">
+<link rel="manifest" href="manifest.webmanifest?v=8.5">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://www.sefaria.org">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="index-data.json?v=8.4" as="fetch" crossorigin>
+<link rel="preload" href="index-data.json?v=8.5" as="fetch" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -1204,6 +1204,47 @@ body[data-lang="both"][data-layout="stacked"] .seg .en{grid-column:2!important;g
 .seg .num{direction:rtl;unicode-bidi:isolate}
 .aa-row{padding:8px 0;min-height:48px}
 #connPanel.aa-sheet{max-height:50dvh}
+
+/* v8.5 nicer graphics + conveniences */
+body{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 96%,#f3ead8),var(--bg) 340px)}
+html[data-theme="night"] body{background:var(--bg)}
+.topbar{backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.logo{box-shadow:inset 0 0 0 1px var(--line2)}
+.searchrow{box-shadow:0 8px 28px rgba(60,45,10,.07);transition:.18s}
+.searchrow:focus-within{box-shadow:0 10px 34px rgba(60,45,10,.12);transform:translateY(-1px)}
+#continueBlock{order:3}#todayBlock{order:4}
+.continue-card{border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.16)}
+.today-card{transition:background .15s;border-radius:14px}
+.today-card:hover{background:var(--paper2)}
+#todayGrid .donebtn{transition:.15s}
+#todayGrid .donebtn:hover{border-color:var(--ink);transform:scale(1.12)}
+.catcard{transition:.15s}
+.catcard:hover{transform:translateY(-1px);border-color:var(--ink);box-shadow:0 6px 18px rgba(60,45,10,.08)}
+.catcard:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+.rowitem{transition:background .15s;border-radius:12px}
+.rowitem:hover{background:var(--paper2)}
+.seg{border-radius:14px;transition:background .15s}
+.seg:hover{background:var(--paper2)}
+.seg.sel{background:color-mix(in srgb,var(--gold) 10%,var(--paper));box-shadow:inset 3px 0 0 var(--gold)}
+.seg.match{background:color-mix(in srgb,var(--gold) 16%,var(--paper))}
+.bottomnav button.on:after{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold);margin-top:1px}
+.skel{border-radius:14px;background:linear-gradient(90deg,var(--paper2),var(--line2),var(--paper2));background-size:200% 100%;animation:sk 1.3s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.today-progress{height:5px;border-radius:99px;background:var(--paper2);overflow:hidden;margin-top:10px}
+.today-progress i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .35s}
+#homeExtras{order:2}.home-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+body[data-lang="he"] .home-chips{direction:rtl}
+.home-chip{border:1px solid var(--line2);background:var(--paper);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.home-chip:hover{border-color:var(--ink)}
+.home-chip .lab{color:var(--muted);font-weight:500;margin-inline-end:6px}
+.reader-tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 2px;align-items:center}
+.reader-tools input{flex:1;min-width:170px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper2);padding:10px 16px;font-size:14.5px;outline:0;color:var(--ink)}
+.reader-tools input:focus{border-color:var(--ink);background:var(--paper)}
+#toTopBtn{position:fixed;bottom:96px;inset-inline-end:18px;z-index:60;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:19px;box-shadow:0 10px 26px rgba(0,0,0,.22);display:none;place-items:center}
+html[data-theme="night"] #toTopBtn{background:var(--accent);color:#171205}
+.read-meta{color:var(--muted);font-size:12.5px;margin-top:8px}
+body[data-lang="he"] .read-meta{text-align:right;direction:rtl}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body data-lang="he">
@@ -1306,9 +1347,9 @@ body[data-lang="both"][data-layout="stacked"] .seg .en{grid-column:2!important;g
 <button data-nav="saved"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v16l-5-4-5 4z"/></svg></span><span data-he="שמורים" data-en="Saved">Saved</span></button>
 <button data-nav="more"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span><span data-he="עוד" data-en="More">More</span></button>
 </div></nav>
-<div class="foot">Only kosher seforim · Text from Sefaria · v8.4</div>
+<div class="foot">Only kosher seforim · Text from Sefaria · v8.5</div>
 </main>
-<script src="allowlist.js?v=8.4"></script>
+<script src="allowlist.js?v=8.5"></script>
 <script>
 "use strict";
 const API=new URLSearchParams(location.search).get("api")||"https://www.sefaria.org/api";
@@ -1366,7 +1407,7 @@ function goHome(){location.hash="";show("homeView");renderContinue();renderSaved
 function titleFromRef(ref){
  const r=String(ref||"").replace(/_/g," ").trim();
  if(BYTITLE[r])return r;
- /* v8.4: try progressively shorter prefixes instead of scanning 5,934 titles */
+ /* v8.5: try progressively shorter prefixes instead of scanning 5,934 titles */
  let cand=r;
  while(cand.length>1){
   const cut=Math.max(cand.lastIndexOf(" "),cand.lastIndexOf(","),cand.lastIndexOf(":"));
@@ -1408,11 +1449,11 @@ function fetchJSON(url,opts){
  return job;
 }
 async function loadIndex(){
- /* v8.4: bundled slim approved index (112KB gz) instead of Sefaria's
+ /* v8.5: bundled slim approved index (112KB gz) instead of Sefaria's
     4MB /api/index on every cold start. That call was blocking Today
     and the reader: if it timed out, nothing loaded at all. */
  try{
-  const d=await fetchJSON("index-data.json?v=8.4",{timeout:12000});
+  const d=await fetchJSON("index-data.json?v=8.5",{timeout:12000});
   const items=(d.items||[]).map(a=>({title:a[0],heTitle:a[1],cats:(a[2]||"").split("/").filter(Boolean),desc:a[3]||""}))
    .filter(x=>KOSHER.isApprovedTitle(x.title,x.cats));
   if(items.length){setIndex(items);return}
@@ -1554,7 +1595,7 @@ function renderTodayItems(items){
    renderTodayItems(items);toast(set.has(b.dataset.done)?"Done. Yasher koach.":"Unmarked");
   });
   renderStreak(done.size,items.length);
-  /* v8.4: prefetch through the real reader cache, one at a time when
+  /* v8.5: prefetch through the real reader cache, one at a time when
      idle, so tapping a Today item opens instantly. Old code fetched
      raw URLs that filled no cache and competed with the page. */
   const queue=items.map(x=>x.ref);
@@ -1909,7 +1950,7 @@ function expandRange(ref){
 }
 async function fetchRange(ref,title,heVersion){
  const parts=expandRange(ref);if(!parts)return null;
- /* v8.4: chapters in parallel, not one after another */
+ /* v8.5: chapters in parallel, not one after another */
  const fetched=await Promise.all(parts.map(part=>fetchText(part.ref,title,heVersion)));
  const sections=[];
  parts.forEach((part,pi)=>{
@@ -2304,7 +2345,7 @@ window.addEventListener("hashchange",route);
  if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener&&matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(settings.themeMode==="auto")applySettings()});
  
  renderContinue();renderSaved();
- /* v8.4: index, Today and the open page load in parallel. One slow
+ /* v8.5: index, Today and the open page load in parallel. One slow
     call can never again leave a blank site. */
  const todayJob=loadToday().catch(()=>{});
  try{
@@ -2709,7 +2750,7 @@ fetchText=async function(ref,title,heVersion,enVersion){
  const ck=ref+"|"+(heVersion||"")+"|"+(enVersion||"");
  if(textCache.has(ck))return textCache.get(ck);
  let enTitle=null;
- /* v8.4: Hebrew-only reading needs no versions call and no English
+ /* v8.5: Hebrew-only reading needs no versions call and no English
     payload. That was an extra round trip before every text. */
  if(settings.lang==="he"&&enVersion===undefined)enVersion="none";
  if(enVersion!=="none"){
@@ -2919,6 +2960,54 @@ function openAa(){
 }
 $("aaBtn").onclick=openAa;
 $("browseBack").onclick=()=>{if(browsePath.length>1){browsePath.pop();browseShown=60;$("browseQ").value="";renderBrowse();window.scrollTo(0,0)}else goHome()};
+
+/* v8.5 conveniences: recent, topics, today progress, reader search/jump/top */
+(function(){
+ const he=()=>uiLang()==="he";
+ function homeExtras(){
+  if(!INDEX.length||$("homeExtras"))return; if(!(readStore("ks_history")||[]).length)return;
+  const hist=(readStore("ks_history")||[]).filter(x=>approvedRef(x.ref)).slice(0,5);
+  const box=document.createElement("div");box.id="homeExtras";
+  box.innerHTML=(hist.length?"<div class='home-chips' id='recentChips'><span class='home-chip' style='border:0;background:none;padding-inline:2px'><span class='lab'>"+(he()?"אחרונים":"Recent")+"</span></span>"
+    +hist.map(x=>"<button class='home-chip' data-open-ref='"+esc(x.ref)+"'>"+esc(refLabel(x.ref,heRefOf(x.ref))||x.ref)+"</button>").join("")+"</div>":"")
+;
+  const hero=$("heroBox");if(hero)hero.after(box);
+  bindCards(box);
+  box.querySelectorAll("[data-topic-chip]").forEach(b=>b.onclick=()=>{location.hash="#/topics"});
+ }
+ function todayProgress(){
+  const st=$("todayStreak");if(!st||st.querySelector(".today-progress"))return;
+  const m=st.textContent.match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;
+  const pct=+m[2]?Math.round(+m[1]/+m[2]*100):0;
+  st.insertAdjacentHTML("beforeend","<div class='today-progress'><i style='width:"+pct+"%'></i></div>");
+ }
+ function readerTools(){
+  const sheet=$("textSheet");if(!sheet||$("readerTools")||!curRef)return;
+  const bar=document.createElement("div");bar.className="reader-tools";bar.id="readerTools";
+  bar.innerHTML="<input id='inSeferQ' placeholder='"+(he()?"חיפוש בספר זה":"Search in this sefer")+"' aria-label='Search in this sefer'>"
+   +"<button class='chipbtn' id='inSeferNext'>"+(he()?"הבא":"Next")+"</button><span class='read-meta' id='inSeferCount'></span>";
+  sheet.before(bar);
+  let matches=[],mi=-1;
+  const run=()=>{
+   const q=norm($("inSeferQ").value);matches=[];mi=-1;
+   document.querySelectorAll(".seg").forEach(el=>{el.classList.remove("match");if(q&&norm(el.innerText).includes(q))matches.push(el)});
+   $("inSeferCount").textContent=q?(matches.length?(he()?matches.length+" תוצאות":matches.length+" found"):(he()?"אין תוצאות":"Not found")):"";
+  };
+  $("inSeferQ").oninput=run;
+  $("inSeferNext").onclick=()=>{if(!matches.length)run();if(!matches.length)return;mi=(mi+1)%matches.length;matches.forEach((el,i)=>el.classList.toggle("sel",i===mi));matches[mi].scrollIntoView({behavior:"smooth",block:"center"})};
+  const words=sheet.innerText.trim().split(/\s+/).filter(Boolean).length;
+  const meta=document.createElement("div");meta.className="read-meta";meta.id="readMeta";
+  meta.textContent=he()?(document.querySelectorAll(".seg").length+" קטעים · כ־"+Math.max(1,Math.round(words/180))+" דקות קריאה"):(document.querySelectorAll(".seg").length+" sections · about "+Math.max(1,Math.round(words/180))+" min read");
+  bar.after(meta);
+ }
+ const top=document.createElement("button");top.id="toTopBtn";top.textContent="↑";top.setAttribute("aria-label","Back to top");
+ top.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});document.body.appendChild(top);
+ addEventListener("scroll",()=>{top.style.display=scrollY>900?"grid":"none"},{passive:true});
+ setInterval(()=>{homeExtras();todayProgress();if(!$("readerView").hidden&&$("textSheet").querySelector(".seg"))readerTools()},700);
+ document.addEventListener("keydown",e=>{
+  if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();goHome();setTimeout(()=>$("q").focus(),60)}
+ });
+})();
 </script>
 </body>
 </html>

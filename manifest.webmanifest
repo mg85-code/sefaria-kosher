@@ -1,7 +1,7 @@
 {
- "name": "Seforim \u00b7 Kosher Sefaria",
+ "name": "Seforim",
  "short_name": "Seforim",
- "description": "Sefaria, only kosher seforim.",
+ "description": "A filtered Torah library. Texts via Sefaria. Not affiliated with Sefaria.",
  "start_url": ".",
  "scope": ".",
  "display": "standalone",

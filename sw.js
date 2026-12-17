@@ -1,6 +1,6 @@
-const CACHE="seforim-v8.11";
+const CACHE="seforim-v8.12";
 const API_CACHE="seforim-api-v8.5";
-const SHELL=["./","index.html","allowlist.js?v=8.10","index-data.json?v=8.10","manifest.webmanifest?v=8.10","icon.svg","icon-192.png","icon-512.png"];
+const SHELL=["./","index.html","allowlist.js?v=8.12","index-data.json?v=8.12","manifest.webmanifest?v=8.12","icon.svg","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil((async()=>{
   const c=await caches.open(CACHE);
   await Promise.all(SHELL.map(async u=>{

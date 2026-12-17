@@ -1389,6 +1389,7 @@ body[data-lang="he"] .more-lang .lab,body[data-lang="both"] .more-lang .lab{dire
 .catcard:hover{transform:translateY(-1px);border-color:var(--gold);box-shadow:0 10px 24px rgba(90,65,15,.10)}
 #startRows .rowitem{transition:background .15s ease}
 #startRows .rowitem:hover{background:var(--paper2)}
+.aliyot{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:0 14px 14px}.aliyot-lab{font-size:12.5px;font-weight:700;color:var(--muted)}.aliyot button{min-width:34px;min-height:34px;border-radius:999px;border:1px solid var(--line2);background:var(--paper);font-weight:700;cursor:pointer}.today-card{flex-wrap:wrap}
 </style>
 <style>
 /* v8.8 reader/commentary clean, smooth sheet */
@@ -1593,7 +1594,7 @@ body[data-lang="both"][data-layout="stacked"] .seg .num-en{display:flex;grid-col
 <button data-nav="saved"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v16l-5-4-5 4z"/></svg></span><span data-he="שמורים" data-en="Saved">Saved</span></button>
 <button data-nav="more"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span><span data-he="עוד" data-en="More">More</span></button>
 </div></nav>
-<div class="foot">Filtered Torah library · Texts via Sefaria · Not affiliated with Sefaria · v8.11</div>
+<div class="foot">Filtered Torah library · Texts via Sefaria · Not affiliated with Sefaria · v8.12</div>
 </main>
 <script src="allowlist.js?v=8.10"></script>
 <script>
@@ -1804,7 +1805,7 @@ async function loadTodayInner(){
   const dataP=fetchJSON(API+"/calendars?timezone="+encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone||"America/New_York")+"&custom=ashkenazi");
   await Promise.race([indexReady,new Promise(r=>setTimeout(r,4000))]);
   const d=await dataP;
-  const want=["Parashat Hashavua","Daf Yomi","Halakhah Yomit","Tanya Yomi","Daily Mishnah","Daily Rambam","Hayom Yom","929"];
+  const want=["Parashat Hashavua","Haftarah","Daf Yomi","Halakhah Yomit","Arukh HaShulchan Yomi","Tanya Yomi","Daily Mishnah","Daily Rambam","Daf a Week","Tanakh Yomi","Hayom Yom","929"];
   const items=(d.calendar_items||[]).filter(x=>want.includes(x.title&&x.title.en)&&x.ref&&approvedRef(x.ref));
   if(!items.length)return;
   store("ks_today",{day:dayKey,items:items});
@@ -1833,7 +1834,9 @@ function renderTodayItems(items){
    return "<div class='card today-card"+(isDone?" isdone":"")+"'><button class='openbtn' data-open-ref='"+esc(ref)+"'><div class='k"+(he?" he-k":"")+"'>"+esc(kick)+"</div>"
     +"<div class='today-title'><span class='t"+heCls(nm)+"'>"+esc(nm)+"</span></div>"
     +(sub&&sub!==nm&&sub.replace(/[׳״'.]/g,'')!==nm.replace(/[׳״'.]/g,'')&&!sub.startsWith(nm)?"<div class='s'"+(he?" dir='rtl'":"")+">"+(he?"<bdi>"+esc(sub)+"</bdi>":esc(sub))+"</div>":"")+"</button>"
-    +"<button class='donebtn"+(isDone?" done":"")+"' data-done='"+esc(k)+"' aria-label='Mark done' title='Mark done'>"+(isDone?"Done ✓":"Done")+"</button></div>";
+    +"<button class='donebtn"+(isDone?" done":"")+"' data-done='"+esc(k)+"' aria-label='Mark done' title='Mark done'>"+(isDone?"✓":"○")+"</button>"
+   +((x.extraDetails&&x.extraDetails.aliyot&&x.extraDetails.aliyot.length)?"<div class='aliyot' dir='"+(he?"rtl":"ltr")+"'><span class='aliyot-lab'>"+(he?"עליות":"Aliyot")+"</span>"+x.extraDetails.aliyot.map((a,ai)=>"<button data-open-ref='"+esc(a)+"'>"+(he?heNum(ai+1):(ai+1))+"</button>").join("")+"</div>":"")
+   +"</div>";
   }).join("");
   bindCards($("todayGrid"));
   $("todayGrid").querySelectorAll("[data-done]").forEach(b=>b.onclick=()=>{
@@ -1922,26 +1925,30 @@ function searchTitles(q){
  const out=scored.sort((a,b)=>b[0]-a[0]||a[1].title.localeCompare(b[1].title)).slice(0,30).map(x=>x[1]);
  if(searchCache.size>60)searchCache.clear();searchCache.set(nq,out);return out;
 }
-function doSearch(q){
+let lastSearchQ="";
+function doSearch(q,opts){
+ opts=opts||{};
  const box=$("searchResults");
- q=q.trim();
- if(!q){box.innerHTML="";return}
+ q=String(q||"").trim();
+ if(!q){lastSearchQ="";box.innerHTML="";return}
+ lastSearchQ=q;
+ if(!opts.keepHash){const h="#/search/"+encodeURIComponent(q);if(location.hash!==h)history.pushState(null,"",h)}
  const ref=parseRefQuery(q);
  const titles=searchTitles(q);
- let html="<section class='block'><div class='block-head'><h2>Results</h2><span>Approved only</span></div>";
+ const _he=uiLang()==="he";let html="<section class='block'><div class='block-head'"+(_he?" dir='rtl'":"")+"><h2>"+(_he?"תוצאות":"Results")+"</h2><span>"+(_he?"מאושרים בלבד":"Approved only")+"</span></div>";
  if(ref&&approvedRef(ref)){
   const rt=titleFromRef(ref);const nm=refLabel(ref,heRefOf(ref));
   html+="<button class='card continue-card' data-open-ref='"+esc(ref)+"'><span class='t"+heCls(nm)+"'>"+esc(nm)+"</span></button>";
  }
  if(titles.length)html+="<div class='rows' style='margin-top:12px'>"+titles.map(x=>rowHTML(x)).join("")+"</div>";
- if(!ref&&!titles.length)html+="<div class='msg'>No approved sefer found.<div class='sub'>Try a name like Tanya, Brachos, or Bereshis 1.</div></div>";
- html+="<div class='toolbar'><button class='pill primary' id='fullTextBtn'>Search inside seforim for \u201c"+esc(q)+"\u201d</button></div>"
-  +"<div class='note'>Inside search shows approved seforim and approved versions only. Everything else is hidden.</div>"
+ if(!ref&&!titles.length)html+="<div class='msg'>"+(_he?"לא נמצא ספר מאושר.":"No approved sefer found.")+"<div class='sub'>"+(_he?"נסו תניא, ברכות, או בראשית א׳.":"Try a name like Tanya, Brachos, or Bereshis 1.")+"</div></div>";
+ html+="<div class='toolbar'><button class='pill primary' id='fullTextBtn'>"+(_he?"חיפוש בתוך הספרים: ":"Search inside seforim for ")+"\u201c"+esc(q)+"\u201d</button></div>"
+  +"<div class='note'>"+(_he?"חיפוש פנימי מציג ספרים וגרסאות מאושרים בלבד.":"Inside search shows approved seforim and approved versions only. Everything else is hidden.")+"</div>"
   +"<div id='fullTextResults'></div>";
  html+="</section>";
  box.innerHTML=html;bindCards(box);
  const ftb=$("fullTextBtn");if(ftb)ftb.onclick=()=>doFullTextSearch(q,0);
- box.scrollIntoView({behavior:"smooth",block:"start"});
+ if(!opts.noScroll)box.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 const CAT_HE={"Tanakh":"תנ״ך","Torah":"חומש","Prophets":"נביאים","Writings":"כתובים","Targum":"תרגום","Mishnah":"משנה","Talmud":"תלמוד","Bavli":"בבלי","Yerushalmi":"ירושלמי","Midrash":"מדרש","Halakhah":"הלכה","Liturgy":"סידור","Jewish Thought":"מחשבה","Tosefta":"תוספתא","Chasidut":"חסידות","Musar":"מוסר","Responsa":"שו״ת","Seder Zeraim":"סדר זרעים","Seder Moed":"סדר מועד","Seder Nashim":"סדר נשים","Seder Nezikin":"סדר נזיקין","Seder Kodashim":"סדר קדשים","Seder Tahorot":"סדר טהרות","Minor Tractates":"מסכתות קטנות","Rishonim":"ראשונים","Acharonim":"אחרונים","Geonim":"גאונים","Modern":"אחרונים","Siddur":"סידור","Haggadah":"הגדה","High Holidays":"ימים נוראים","Piyutim":"פיוטים","Chabad":"חב״ד","Breslov":"ברסלב","Early Works":"ראשונים","Tur":"טור","Mishneh Torah":"משנה תורה","Shulchan Arukh":"שולחן ערוך","Shulchan Arukh HaRav":"שולחן ערוך הרב","Kabbalah":"קבלה","Reference":"מילונים","Dictionary":"מילון","Zohar":"זוהר","Modern Commentary on Tanakh":"מפרשים אחרונים","Modern Commentary on Mishnah":"מפרשים אחרונים","Modern Commentary on Talmud":"מפרשים אחרונים","Guide for the Perplexed":"מורה נבוכים"};
@@ -2046,14 +2053,16 @@ function contentsHTML(title,node,path){
  }).join("");
 }
 let contentsFirstRef=null;
-async function openContents(title){
+let contentsSeq=0,curContentsTitle=null;
+async function openContents(title,opts){
+ opts=opts||{};const seq=++contentsSeq;curContentsTitle=title;
  const x=BYTITLE[title];if(!x)return;
  curTitle=title;contentsFirstRef=null;
  $("contentsTitle").textContent="";$("contentsHe").textContent=nameOf(x);
  $("contentsHe").style.direction=uiLang()==="he"?"rtl":"ltr";$("contentsHe").style.textAlign=uiLang()==="he"?"right":"left";
  $("contentsBody").innerHTML="<div class='skel'></div><div class='skel'></div>";
  show("contentsView");
- location.hash="#/contents/"+encodeURIComponent(title);
+ if(!opts.keepHash){const h="#/contents/"+encodeURIComponent(title);if(location.hash!==h)history.pushState(null,"",h)}
  try{
   let schema=readStore("ks_schema_"+title);
   if(!schema){
@@ -2061,19 +2070,21 @@ async function openContents(title){
    schema=d.schema;if(d.authors)schema._authors=d.authors;
    store("ks_schema_"+title,schema);
   }
+  if(seq!==contentsSeq)return;
   contentsFirstRef=firstRefFromSchema(title,schema);
  const place=readStore("ks_place_"+title);
  if(place&&place.ref&&approvedRef(place.ref)){contentsFirstRef=place.ref;$("startReadingBtn").textContent=(uiLang()==="he"?"המשך ":"Continue ")+refLabel(place.ref,heRefOf(place.ref))}else $("startReadingBtn").textContent=uiLang()==="he"?"התחל ללמוד":"Start reading";
   const slugs=(schema&&schema._authors)||[];
   renderContentsAuthor(title,slugs);
-  const about=(x.desc&&uiLang()!=="he")?"<div class='note'>"+esc(x.desc)+"</div>":"";
+  const _sb=$("startReadingBtn");if(_sb&&!/המשך|Continue/.test(_sb.textContent))_sb.textContent=uiLang()==="he"?"התחל ללמוד":"Start reading";const about=(x.desc&&uiLang()!=="he")?"<div class='note'>"+esc(x.desc)+"</div>":"";
   const mef=mefarshimOf(title);
   $("contentsBody").innerHTML=about+contentsHTML(title,schema,[])
    +(mef.length?"<div class='mef-head'>"+(uiLang()==="he"?"מפרשים":"Mefarshim")+" ("+mef.length+")</div><div class='rows'>"+mef.map(x=>rowHTML({...x,cats:[]})).join("")+"</div>":"");
   bindCards($("contentsBody"));
  }catch(e){
+  if(seq!==contentsSeq)return;
   contentsFirstRef=title+" 1";
-  $("contentsBody").innerHTML="<div class='msg'>Contents could not load.<div class='sub'>You can still start reading.</div></div>";
+  $("contentsBody").innerHTML="<div class='msg'>"+(uiLang()==="he"?"התוכן לא נטען.":"Contents could not load.")+"<div class='sub'>"+(uiLang()==="he"?"אפשר עדיין להתחיל ללמוד.":"You can still start reading.")+"</div></div>";
  }
 }
 let curData=null,curSegIndex=null,curLinks=[],settings=readStore("ks_settings")||{lang:"he",fs:1,theme:"day",themeMode:"day",layout:"side",nikud:true};
@@ -2083,10 +2094,12 @@ function uiLang(){return settings.lang==="en"?"en":"he"}
 function nameOf(x){if(!x)return"";return uiLang()==="he"?(x.heTitle||x.title||""):(x.title||x.heTitle||"")}
 function heCls(txt){return /[\u05d0-\u05ea]/.test(txt||"")?" he-t":""}
 function catLabel(c){return uiLang()==="he"?(CAT_HE[c]||catName(c)):catName(c)}
-function refLabel(ref,heRef){if(uiLang()!=="he")return ref||heRef||"";const h=heRefOf(ref)||cleanHe(heRef);return h?isoHe(h):(ref||"")}
+function refLabel(ref,heRef){if(uiLang()!=="he")return ref||heRef||"";const h=heRefOf(ref)||cleanHe(heRef);if(h)return isoHe(h);
+ const t=titleFromRef(ref);if(t&&BYTITLE[t]&&BYTITLE[t].heTitle){const suf=String(ref).slice(t.length).trim();const m=suf.match(/^(\d+)([ab])?(?::(\d+))?/)||suf.match(/(\d+)([ab])?$/);if(m)return isoHe(BYTITLE[t].heTitle+" "+heNum(+m[1])+(m[2]==="a"?".":m[2]==="b"?":":"")+(m[3]?":"+heNum(+m[3]):""));return isoHe(BYTITLE[t].heTitle)}
+ return ref||""}
 function renderChrome(){const he=uiLang()==="he";
  document.querySelectorAll("[data-back] span,#browseBack span").forEach(el=>el.textContent=he?"חזרה":"Back");
- const cb=$("contentsBtn");if(cb)cb.textContent=he?"☰ תוכן":"☰ Contents";
+ const cb=$("contentsBtn");if(cb)cb.textContent=he?"☰ תוכן":"☰ Contents";const _srb=$("startReadingBtn");if(_srb&&!/המשך|Continue/.test(_srb.textContent))_srb.textContent=he?"התחל ללמוד":"Start reading";
  const tp=$("todayPrev"),tn=$("todayNext");if(tp)tp.textContent=he?"›":"‹";if(tn)tn.textContent=he?"‹":"›";
  const lc=$("langCtl");if(lc)lc.querySelectorAll("[data-lang]").forEach(b=>b.textContent=he?({he:"עברית",en:"אנגלית",both:"שניהם"}[b.dataset.lang]):({he:"Hebrew",en:"English",both:"Both"}[b.dataset.lang]));
  const tl=document.querySelector("#transRow .lab");if(tl)tl.textContent=he?"תרגום לאנגלית":"English translation";
@@ -2109,10 +2122,17 @@ function renderHeads(){
  const lc=$("libCount");if(lc&&INDEX.length)lc.textContent=INDEX.length.toLocaleString()+(he?" ספרים":" seforim");
 }
 function rerenderLang(){
+ document.documentElement.lang=uiLang()==="he"?"he":"en";
+ document.documentElement.dir=uiLang()==="he"?"rtl":"ltr";
  renderHeads();
  if(INDEX.length){renderCats();renderContinue();renderSaved()}
  if(lastTodayItems)renderTodayItems(lastTodayItems);
- if(curRef&&readerSections.length){updateReaderTitle();updatePrevNext();updateKeepReading();renderText(true)}
+ if(lastSearchQ&&curView==="homeView")doSearch(lastSearchQ,{keepHash:true,noScroll:true});
+ if(curView==="browseView"&&INDEX.length){$("browseQ").placeholder=uiLang()==="he"?"חיפוש ספר":"Search a sefer";renderBrowse()}
+ if(curView==="contentsView"&&curTitle&&BYTITLE[curTitle])openContents(curTitle,{keepHash:true});
+ if(curRef&&readerSections.length){updateReaderTitle();updatePrevNext();updateKeepReading();updateSaveBtn();if(curData)noteVersions(curData);renderText(true)}
+ if(curView==="pageView"&&window.__pageRoute&&location.hash===window.__pageRoute&&typeof route==="function")route();
+ if(window.__mode&&curView==="homeView")setMode(window.__mode);
 }
 function updateReaderTitle(){
  const sec=readerSections[readerSections.length-1];
@@ -2132,7 +2152,7 @@ function applySettings(){
  document.documentElement.style.setProperty("--fs",settings.fs);
  setThemeIcon();
  $("langCtl").querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===settings.lang));
- document.querySelectorAll("[data-toplang]").forEach(b=>b.classList.toggle("on",b.dataset.toplang===settings.lang));
+ document.querySelectorAll("[data-toplang]").forEach(b=>b.classList.toggle("on",b.dataset.toplang===settings.lang||(settings.lang==="both"&&b.dataset.toplang==="he")));
  store("ks_settings",settings);
  if(window.__v8ready)rerenderLang();
 }
@@ -2181,7 +2201,7 @@ async function fetchTextNet(ref,title,heVersion){
 }
 function noteVersions(d){
  const versions=(d.versions||[]).filter(v=>KOSHER.isApprovedVersion(v));
- $("versionNote").textContent=versions.map(v=>(v.language==="he"?"Hebrew: ":"English: ")+v.versionTitle+" ("+(v.license||"license as on Sefaria")+")").join("")+" · Source: Sefaria";
+ $("versionNote").textContent=versions.map(v=>(uiLang()==="he"?(v.language==="he"?"עברית: ":"אנגלית: "):(v.language==="he"?"Hebrew: ":"English: "))+v.versionTitle+" ("+(v.license||"Sefaria")+")").join(" · ")+(uiLang()==="he"?" · מקור: ספריא":" · Source: Sefaria");
 }
 function rememberPlace(title,d,ref){
  store("ks_continue",{ref:ref,heRef:d.heRef||"",t:Date.now()});
@@ -2221,25 +2241,28 @@ async function fetchRange(ref,title,heVersion){
  return sections;
 }
 
+let openSeq=0;
 async function openRef(ref,opts){
- opts=opts||{};
+ opts=opts||{};const seq=++openSeq;
  ref=String(ref||"").replace(/_/g," ").trim();
  closeSheet();
  show("readerView");
- if(!opts.keepHash)location.hash="#/ref/"+encodeURIComponent(ref);
+ if(!opts.keepHash){const h="#/ref/"+encodeURIComponent(ref);if(location.hash!==h)history.pushState(null,"",h)}
  const title=approvedRef(ref);
  curTitle=title;curRef=ref;curSegIndex=null;readerSections=[];appendCount=0;
- $("textSheet").innerHTML="<div class='loading-note'>Loading text…</div><div class='skel'></div><div class='skel'></div><div class='skel'></div>";$("transRow").hidden=true;
+ $("textSheet").innerHTML="<div class='loading-note'>"+(uiLang()==="he"?"טוען…":"Loading text…")+"</div><div class='skel'></div><div class='skel'></div><div class='skel'></div>";$("transRow").hidden=true;
  $("versionNote").textContent="";$("tapHint").hidden=false;$("keepReading").hidden=true;
  if(!title){
-  $("refTitle").textContent="Not in kosher list";$("heTitle").textContent="";
-  $("textSheet").innerHTML="<div class='msg'>This sefer is not in the approved kosher list.<div class='sub'>It is hidden here and in the filter.</div></div>";
+  $("refTitle").textContent="";$("heTitle").textContent=uiLang()==="he"?"לא ברשימה":"Not in kosher list";
+  $("textSheet").innerHTML="<div class='msg'>"+(uiLang()==="he"?"ספר זה אינו ברשימת הספרים המאושרים.":"This sefer is not in the approved kosher list.")+"</div>";
   curNext=curPrev=null;updatePrevNext();return;
  }
  $("heTitle").textContent=uiLang()==="he"?(BYTITLE[title].heTitle||ref):ref;$("refTitle").textContent="";
  try{
   const rangeSections=await fetchRange(ref,title,opts.heVersion);
+  if(seq!==openSeq)return;
   const d=rangeSections?rangeSections[0].data:await fetchText(ref,title,opts.heVersion);
+  if(seq!==openSeq)return;
   curData=d;curRef=ref;curNext=rangeSections?rangeSections[rangeSections.length-1].data.next:d.next;curPrev=d.prev;
   readerSections=rangeSections||[{ref:d.ref||ref,heRef:d.heRef||"",data:d}];
   updateReaderTitle();
@@ -2254,9 +2277,10 @@ async function openRef(ref,opts){
    if(el&&idx>2)setTimeout(()=>el.scrollIntoView({block:"center"}),60);
   }
  }catch(e){
+  if(seq!==openSeq)return;
   const last=readStore("ks_last_text");
   if(last&&last.ref===ref&&last.data){curData=last.data;curRef=last.data.ref||ref;curNext=last.data.next;curPrev=last.data.prev;readerSections=[{ref:curRef,heRef:last.data.heRef||"",data:last.data}];updateReaderTitle();renderText();updatePrevNext();updateSaveBtn();updateKeepReading();$("versionNote").textContent="Offline. Last read copy on this device. Source: Sefaria";return}
-  $("textSheet").innerHTML="<div class='msg'>Could not load from Sefaria.<div class='sub'>Check connection, then try again.</div><div class='toolbar'><button class='pill primary' id='retryBtn'>Try again</button></div></div>";
+  $("textSheet").innerHTML="<div class='msg'>"+(uiLang()==="he"?"לא נטען. בדקו חיבור ונסו שוב.":"Could not load. Check connection, then try again.")+"<div class='toolbar'><button class='pill primary' id='retryBtn'>"+(uiLang()==="he"?"נסו שוב":"Try again")+"</button></div></div>";
   const rb=$("retryBtn");if(rb)rb.onclick=()=>openRef(ref,opts);
   curNext=curPrev=null;updatePrevNext();
  }
@@ -2282,6 +2306,7 @@ async function appendNext(){
  const b=$("keepReading");b.textContent="Loading…";
  try{
   const d=await fetchText(nextRef,title);
+  if(curView!=="readerView"||curNext!==nextRef)return;
   curData=d;curRef=d.ref||nextRef;curNext=d.next;curPrev=d.prev;curTitle=title;
   readerSections.push({ref:curRef,heRef:d.heRef||"",data:d});
   if(readerSections.length>12)readerSections=readerSections.slice(-12);
@@ -2307,7 +2332,7 @@ function renderText(keepScroll){
   if(enSegs.some(x=>String(x).trim()))anyEn=true;
   const n=Math.max(heSegs.length,enSegs.length);
   if(si>0)html+="<div class='sec-divider'><span class='"+(uiLang()==="he"?"he":"")+"'>"+esc(refLabel(sec.ref,sec.heRef))+"</span></div>";
-  if(!n){html+="<div class='msg'>No approved text here.<div class='sub'>Try Contents or Next.</div></div>";return}
+  if(!n){html+="<div class='msg'>"+(uiLang()==="he"?"אין כאן טקסט מאושר.":"No approved text here.")+"</div>";return}
   anyText=true;
   const refs=Array.from({length:n},(_,i)=>sec.ref+":"+((sec.startSeg||1)+i));
   for(let i=0;i<n;i++){
@@ -2329,7 +2354,7 @@ function renderText(keepScroll){
  });
  if(!anyText&&!html)html="<div class='msg'>No approved text here.<div class='sub'>Try Contents or Next.</div></div>";
  $("textSheet").innerHTML=html;
- if(!anyEn&&settings.lang==="en")$("tapHint").textContent="No approved English here yet. Hebrew is shown.";
+ if(!anyEn&&settings.lang==="en")$("tapHint").textContent=uiLang()==="he"?"אין כאן אנגלית מאושרת. מוצגת עברית.":"No approved English here yet. Hebrew is shown.";
  else if(!anyEn)$("tapHint").textContent=uiLang()==="he"?"הקש על שורה למפרשים.":"Hebrew only here. Tap a line for commentaries.";
  else $("tapHint").textContent=uiLang()==="he"?"הקש על שורה למפרשים.":"Tap a line for commentaries.";
  document.querySelectorAll("[data-seg]").forEach(el=>{
@@ -2525,6 +2550,9 @@ async function copyText(t){
 }
 function route(){
  const h=location.hash||"";
+ window.__pageRoute=h;
+ let ms=h.match(/#\/search\/(.+)/);
+ if(ms){show("homeView");setMode("home");const q=decodeURIComponent(ms[1]);$("q").value=q;$("clearQ").hidden=!q;doSearch(q,{keepHash:true});return}
  let m=h.match(/#\/ref\/(.+)/);
  if(m){openRef(decodeURIComponent(m[1]),{keepHash:true});return}
  m=h.match(/#\/contents\/(.+)/);
@@ -2544,6 +2572,7 @@ function route(){
  else if(h==="#/saved")scrollToId("savedBlock");
 }
 document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{
+ openSeq++;contentsSeq++;closeSheet();
  if(history.length>1&&location.hash){history.back()}
  else if(!$("readerView").hidden&&curTitle){openContents(curTitle)}
  else goHome();
@@ -2573,7 +2602,7 @@ $("q").addEventListener("keydown",e=>{
  else if(e.key==="Escape")hideSuggest();
 });
 document.addEventListener("click",e=>{if(!e.target.closest(".searchbox"))hideSuggest()});
-$("clearQ").onclick=()=>{$("q").value="";$("clearQ").hidden=true;hideSuggest();$("searchResults").innerHTML="";$("q").focus()};
+$("clearQ").onclick=()=>{$("q").value="";$("clearQ").hidden=true;hideSuggest();lastSearchQ="";$("searchResults").innerHTML="";if(location.hash.startsWith("#/search/"))history.replaceState(null,""," ");$("q").focus()};
 document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{
  $("q").value=b.dataset.ex;
  const ref=parseRefQuery(b.dataset.ex);
@@ -2672,7 +2701,7 @@ async function openContentsDrawer(title){
   if(!schema){const d=await fetchJSON(API+"/v2/raw/index/"+encodeURIComponent(title));schema=d.schema;store("ks_schema_"+title,schema)}
   dr.innerHTML="<button class='sheet-close' aria-label='Close' onclick='closeSheet()'>×</button><h3>"+esc(nameOf(x))+"</h3>"+contentsHTML(title,schema,[]);
   dr.querySelectorAll("[data-open-ref]").forEach(b=>b.onclick=()=>{closeSheet();openRef(b.dataset.openRef)});
- }catch(e){dr.innerHTML="<button class='sheet-close' aria-label='Close' onclick='closeSheet()'>×</button><h3>"+esc(nameOf(x))+"</h3><div class='msg'>Contents could not load.</div>"}
+ }catch(e){dr.innerHTML="<button class='sheet-close' aria-label='Close' onclick='closeSheet()'>×</button><h3>"+esc(nameOf(x))+"</h3><div class='msg'>"+(uiLang()==="he"?"התוכן לא נטען.":"Contents could not load.")+"</div>"}
 }
 document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{
  const n=b.dataset.nav;
@@ -3158,7 +3187,7 @@ function setMode(mode){document.body.classList.toggle("mode-sub",mode!=="home");
   if(mode==="saved"){saved.hidden=false;if(!$("savedRows").querySelector(".rowitem,.saved-row"))$("savedRows").innerHTML="<div class='msg'>Nothing saved yet.<div class='sub'>Press Save while reading.</div></div>"}
   if(mode==="today"&&!$("todayGrid").innerHTML){today.hidden=false;$("todayGrid").innerHTML="<div class='msg'>Loading today…</div>";loadToday()}
  }
- window.scrollTo({top:0});
+ if(window.__modePrev!==mode)window.scrollTo({top:0});window.__modePrev=mode;
  document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav===mode));
 }
 window.addEventListener("hashchange",()=>{
@@ -3182,7 +3211,7 @@ loadToday=async function(){
  const ds=d.toISOString().slice(0,10);
  try{
   const data=await fetchJSON(API+"/calendars?timezone="+encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone||"America/New_York")+"&custom=ashkenazi&date="+ds);
-  const want=["Parashat Hashavua","Daf Yomi","Halakhah Yomit","Tanya Yomi","Daily Mishnah","Daily Rambam","Hayom Yom","929"];
+  const want=["Parashat Hashavua","Haftarah","Daf Yomi","Halakhah Yomit","Arukh HaShulchan Yomi","Tanya Yomi","Daily Mishnah","Daily Rambam","Daf a Week","Tanakh Yomi","Hayom Yom","929"];
   const items=(data.calendar_items||[]).filter(x=>want.includes(x.title&&x.title.en)&&x.ref&&approvedRef(x.ref));
   if(items.length){renderTodayItems(items);$("todayDate").textContent=d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});document.querySelectorAll("#todayGrid .donebtn").forEach(b=>b.style.display="none");document.querySelectorAll("#todayGrid .today-card").forEach(c=>c.style.paddingLeft="2px");$("todayStreak").textContent=uiLang()==="he"?"יום אחר. הקש ‹ לחזור להיום.":"Another day. Press › to come back to today."}
  }catch(e){toast("Could not load that day")}
@@ -3434,8 +3463,8 @@ route=function(){if(location.hash==="#/feedback"){openFeedback();window.scrollTo
 window.addEventListener("hashchange",()=>{if(location.hash==="#/feedback"){openFeedback();window.scrollTo(0,0)}});
 /* v8.11 language open: top bar + top of More menu, not hidden in Settings */
 function setUiLang(v){settings.lang=v;settings.langChosen=true;applySettings();
- if(curTab==="more")openMore();
- if(window.__mode)setMode(window.__mode);}
+ if(curView==="readerView"&&v!=="he"&&curRef&&typeof readerHasEnglish==="function"&&!readerHasEnglish())openRef(curRef,{keepHash:true});
+ if(curTab==="more"&&curView==="pageView")openMore();}
 document.querySelectorAll("[data-toplang]").forEach(b=>b.onclick=()=>setUiLang(b.dataset.toplang));
 const _openMore810=openMore;
 openMore=function(){_openMore810();

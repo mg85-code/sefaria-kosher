@@ -19,11 +19,14 @@
 <meta name="twitter:title" content="Seforim · Kosher Sefaria">
 <meta name="twitter:description" content="Sefaria, only kosher seforim. Text live from Sefaria.">
 <meta name="twitter:image" content="https://sefaria-kosher.web.app/og-image.png">
-<link rel="manifest" href="manifest.webmanifest?v=8.2">
+<link rel="manifest" href="manifest.webmanifest?v=8.4">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://www.sefaria.org">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;600;700&family=Heebo:wght@400;500;600;700;800&family=Noto+Serif+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="index-data.json?v=8.4" as="fetch" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
  --bg:#f5efe3;--paper:#fffdf7;--paper2:#fbf6ea;--ink:#17283d;--muted:#756a57;
@@ -1234,13 +1237,15 @@ body[data-lang="both"][data-layout="stacked"] .seg .en{grid-column:2!important;g
   <div class="block-head"><h2 data-he="המשך" data-en="Continue">Continue</h2></div>
   <div id="continueBox"></div>
  </section>
- <section class="block" id="todayBlock" hidden>
+ <section class="block" id="todayBlock">
   <div class="block-head"><h2 data-he="היום" data-en="Today">Today</h2><span class="today-nav"><button id="todayPrev" aria-label="Previous day">‹</button><span id="todayDate"></span><button id="todayNext" aria-label="Next day">›</button></span></div>
-  <div class="grid" id="todayGrid"></div><div class="streak" id="todayStreak"></div>
+  <div class="grid" id="todayGrid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div><div class="streak" id="todayStreak"></div>
  </section>
  <section class="block" id="libraryBlock">
   <div class="block-head"><h2 data-he="ספרייה" data-en="Library">Library</h2><span><button class="lib-random" id="randomBtn">Random sefer</button> <span id="libCount"></span></span></div>
-  <div class="grid3" id="cats"></div>
+  <div class="grid3" id="cats"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  <div class="block-head" style="margin-top:26px"><h2 data-he="מומלץ להתחיל" data-en="Suggested">Suggested</h2></div>
+  <div class="rows" id="startRows"></div>
  </section>
  <section class="block" id="savedBlock" hidden>
   <div class="block-head"><h2 data-he="שמורים" data-en="Saved">Saved</h2></div>
@@ -1301,9 +1306,9 @@ body[data-lang="both"][data-layout="stacked"] .seg .en{grid-column:2!important;g
 <button data-nav="saved"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v16l-5-4-5 4z"/></svg></span><span data-he="שמורים" data-en="Saved">Saved</span></button>
 <button data-nav="more"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span><span data-he="עוד" data-en="More">More</span></button>
 </div></nav>
-<div class="foot">Only kosher seforim · Text from Sefaria · v8.2</div>
+<div class="foot">Only kosher seforim · Text from Sefaria · v8.4</div>
 </main>
-<script src="allowlist.js?v=8.2"></script>
+<script src="allowlist.js?v=8.4"></script>
 <script>
 "use strict";
 const API=new URLSearchParams(location.search).get("api")||"https://www.sefaria.org/api";
@@ -1359,9 +1364,16 @@ function show(view,keepScroll){
 }
 function goHome(){location.hash="";show("homeView");renderContinue();renderSaved()}
 function titleFromRef(ref){
- const r=String(ref||"").replace(/_/g," ").trim();let best=null;
- Object.keys(BYTITLE).forEach(t=>{if(r===t||r.startsWith(t+" ")||r.startsWith(t+",")||r.startsWith(t+":")){if(!best||t.length>best.length)best=t}});
- if(best)return best;
+ const r=String(ref||"").replace(/_/g," ").trim();
+ if(BYTITLE[r])return r;
+ /* v8.4: try progressively shorter prefixes instead of scanning 5,934 titles */
+ let cand=r;
+ while(cand.length>1){
+  const cut=Math.max(cand.lastIndexOf(" "),cand.lastIndexOf(","),cand.lastIndexOf(":"));
+  if(cut<=0)break;
+  cand=cand.slice(0,cut).trim();
+  if(BYTITLE[cand])return cand;
+ }
  const base=r.split(/[\s,:]/)[0];
  return BYTITLE[base]?base:null;
 }
@@ -1369,25 +1381,44 @@ function approvedRef(ref){
  const t=titleFromRef(ref);
  return t&&KOSHER.isApprovedTitle(t,BYTITLE[t]?BYTITLE[t].cats:[])?t:null;
 }
-async function fetchJSON(url){
- let lastErr=null;
- for(let attempt=0;attempt<2;attempt++){
-  try{
-   const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),15000);
-   const r=await fetch(url,{signal:ctl.signal});clearTimeout(timer);
-   if(!r.ok)throw new Error("HTTP "+r.status);
-   return await r.json();
-  }catch(e){lastErr=e;if(attempt===0)await new Promise(r=>setTimeout(r,700))}
- }
- throw lastErr;
+const _inflight=new Map();
+function fetchJSON(url,opts){
+ opts=opts||{};
+ if(_inflight.has(url))return _inflight.get(url);
+ const job=(async()=>{
+  let lastErr=null;
+  for(let attempt=0;attempt<3;attempt++){
+   try{
+    const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),opts.timeout||9000);
+    let r;
+    try{r=await fetch(url,{signal:ctl.signal})}finally{clearTimeout(timer)}
+    if(!r.ok){const e=new Error("HTTP "+r.status);e.status=r.status;throw e}
+    return await r.json();
+   }catch(e){
+    lastErr=e;
+    const transient=!e.status||e.status===429||e.status>=500;
+    if(!transient||attempt===2)break;
+    await new Promise(r=>setTimeout(r,(attempt+1)*900+Math.random()*400));
+   }
+  }
+  throw lastErr;
+ })();
+ _inflight.set(url,job);
+ job.then(()=>_inflight.delete(url),()=>_inflight.delete(url));
+ return job;
 }
 async function loadIndex(){
+ /* v8.4: bundled slim approved index (112KB gz) instead of Sefaria's
+    4MB /api/index on every cold start. That call was blocking Today
+    and the reader: if it timed out, nothing loaded at all. */
+ try{
+  const d=await fetchJSON("index-data.json?v=8.4",{timeout:12000});
+  const items=(d.items||[]).map(a=>({title:a[0],heTitle:a[1],cats:(a[2]||"").split("/").filter(Boolean),desc:a[3]||""}))
+   .filter(x=>KOSHER.isApprovedTitle(x.title,x.cats));
+  if(items.length){setIndex(items);return}
+ }catch(e){}
  const cached=readStore("ks_index_v7");
- if(cached&&cached.items&&cached.items.length){
-  setIndex(cached.items);
-  if(Date.now()-cached.t>6*3600*1000)refreshIndex().catch(()=>{});
-  return;
- }
+ if(cached&&cached.items&&cached.items.length){setIndex(cached.items);return}
  await refreshIndex();
 }
 async function refreshIndex(){
@@ -1401,13 +1432,22 @@ async function refreshIndex(){
  })(data,[]);
  const approved=items.filter(x=>KOSHER.isApprovedTitle(x.title,x.cats));
  setIndex(approved);
- store("ks_index_v7",{t:Date.now(),items:approved});
+ /* do not store 5,934 items in localStorage: it can exceed quota and
+    silently fail, forcing the 4MB download again next visit */
 }
+let MEF_COUNT={},CAT_COUNT=[],REF_CANDIDATES=null;
+let _indexResolve;const indexReady=new Promise(r=>_indexResolve=r);
 function setIndex(items){
- INDEX=items;BYTITLE={};
- INDEX.forEach(x=>BYTITLE[x.title]=x);
+ INDEX=items;BYTITLE={};MEF_COUNT={};REF_CANDIDATES=null;
+ INDEX.forEach(x=>{
+  BYTITLE[x.title]=x;
+  x._nt=norm(x.title);x._nh=norm(x.heTitle);x._nd=norm(x.desc);
+  const m=x.title.match(/^(.*) on (.+)$/);
+  if(m)MEF_COUNT[m[2]]=(MEF_COUNT[m[2]]||0)+1;
+ });
+ CAT_COUNT=CATS.map(c=>INDEX.filter(c[2]).length);
  $("libCount").textContent=INDEX.length.toLocaleString()+(uiLang()==="he"?" ספרים":" seforim");
- renderCats();renderStart();
+ renderCats();renderStart();_indexResolve();
 }
 function cardHTML(x,kicker,sub){
  const nm=nameOf(x);
@@ -1422,13 +1462,18 @@ function bindCards(el){
 }
 function renderCats(){
  $("cats").innerHTML=CATS.map((c,i)=>{
-  const n=INDEX.filter(c[2]).length;
+  const n=CAT_COUNT[i]||0;
   const nm=uiLang()==="he"?c[1]:c[0];
   return "<button class='card catcard' data-cat='"+i+"'><span class='t"+heCls(nm)+"'>"+nm+"</span><span class='s'>"+n.toLocaleString()+"</span></button>";
  }).join("");
  $("cats").querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>openBrowse(+b.dataset.cat));
 }
-function renderStart(){}
+function renderStart(){
+ const el=$("startRows");if(!el)return;
+ const items=START.map(t=>BYTITLE[t]).filter(Boolean);
+ el.innerHTML=items.map(x=>rowHTML({...x,cats:[x.cats.slice(0,2).map(catLabel).join(" · ")].filter(Boolean)})).join("");
+ bindCards(el);
+}
 function renderContinue(){
  const c=readStore("ks_continue");
  if(!c||!c.ref||!approvedRef(c.ref)){$("continueBlock").hidden=true;return}
@@ -1456,17 +1501,31 @@ function rowHTML(x,ref){
   +"<span class='main'><span class='t"+heCls(nm)+"'>"+esc(nm)+"</span>"
   +(x.cats&&x.cats.length?"<span class='s'>"+esc(x.cats.join(" · "))+"</span>":"")+"</span></button>";
 }
-async function loadToday(){
+let _todayJob=null;
+function loadToday(){
+ if(_todayJob)return _todayJob;
+ _todayJob=loadTodayInner().finally(()=>_todayJob=null);
+ return _todayJob;
+}
+async function loadTodayInner(){
  const dayKey=new Date().toISOString().slice(0,10),cachedToday=readStore("ks_today");
- if(cachedToday&&cachedToday.day===dayKey&&cachedToday.items){renderTodayItems(cachedToday.items)}
+ /* show last known Today instantly, even if stale; fresh replaces it */
+ if(cachedToday&&cachedToday.items&&cachedToday.items.length&&INDEX.length){renderTodayItems(cachedToday.items)}
  try{
-  const d=await fetchJSON(API+"/calendars?timezone="+encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone||"America/New_York")+"&custom=ashkenazi");
+  const dataP=fetchJSON(API+"/calendars?timezone="+encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone||"America/New_York")+"&custom=ashkenazi");
+  await Promise.race([indexReady,new Promise(r=>setTimeout(r,4000))]);
+  const d=await dataP;
   const want=["Parashat Hashavua","Daf Yomi","Halakhah Yomit","Tanya Yomi","Daily Mishnah","Daily Rambam"];
   const items=(d.calendar_items||[]).filter(x=>want.includes(x.title&&x.title.en)&&x.ref&&approvedRef(x.ref));
   if(!items.length)return;
   store("ks_today",{day:dayKey,items:items});
   renderTodayItems(items);
- }catch(e){}
+ }catch(e){
+  if(!lastTodayItems||!lastTodayItems.length){
+   $("todayGrid").innerHTML="<div class='msg'>Today could not load.<div class='sub'>Check connection.</div><div class='toolbar'><button class='pill primary' id='todayRetry'>Try again</button></div></div>";
+   const rb=$("todayRetry");if(rb)rb.onclick=()=>loadToday();
+  }
+ }
 }
 function todayKey(x){return x.title.en+"|"+x.ref}
 function renderTodayItems(items){
@@ -1495,9 +1554,20 @@ function renderTodayItems(items){
    renderTodayItems(items);toast(set.has(b.dataset.done)?"Done. Yasher koach.":"Unmarked");
   });
   renderStreak(done.size,items.length);
-  const prefetch=()=>items.slice(0,3).forEach(x=>{const ref=x.ref;
-   fetch(API+"/v3/texts/"+encodeURIComponent(ref.replace(/ /g,"_"))+"?version=hebrew").catch(()=>{})});
-  if("requestIdleCallback" in window)requestIdleCallback(prefetch,{timeout:4000});else setTimeout(prefetch,2500);
+  /* v8.4: prefetch through the real reader cache, one at a time when
+     idle, so tapping a Today item opens instantly. Old code fetched
+     raw URLs that filled no cache and competed with the page. */
+  const queue=items.map(x=>x.ref);
+  const step=()=>{
+   const ref=queue.shift();if(!ref)return;
+   const t=approvedRef(ref);
+   const done=()=>{if("requestIdleCallback" in window)requestIdleCallback(step,{timeout:6000});else setTimeout(step,900)};
+   if(!t){done();return}
+   const parts=expandRange(ref);
+   const job=parts?fetchRange(ref,t):fetchText(ref,t);
+   Promise.resolve(job).catch(()=>{}).then(done);
+  };
+  if("requestIdleCallback" in window)requestIdleCallback(step,{timeout:5000});else setTimeout(step,2000);
 }
 function renderStreak(doneCount,total){
  const all=readStore("ks_today_done")||{};
@@ -1511,10 +1581,13 @@ function renderStreak(doneCount,total){
 function parseRefQuery(q){
  const raw=q.trim().replace(/_/g," ");
  const nq=norm(raw);
- const candidates=[];
- Object.entries(ALIASES).forEach(([a,t])=>{if(BYTITLE[t])candidates.push([norm(a),t])});
- INDEX.forEach(x=>{candidates.push([norm(x.title),x.title]);if(x.heTitle)candidates.push([norm(x.heTitle),x.title])});
- candidates.sort((a,b)=>b[0].length-a[0].length);
+ if(!REF_CANDIDATES){
+  REF_CANDIDATES=[];
+  Object.entries(ALIASES).forEach(([a,t])=>{if(BYTITLE[t])REF_CANDIDATES.push([norm(a),t])});
+  INDEX.forEach(x=>{REF_CANDIDATES.push([x._nt||norm(x.title),x.title]);if(x.heTitle)REF_CANDIDATES.push([x._nh||norm(x.heTitle),x.title])});
+  REF_CANDIDATES.sort((a,b)=>b[0].length-a[0].length);
+ }
+ const candidates=REF_CANDIDATES;
  for(const [name,title] of candidates){
   if(!name)continue;
   if(nq===name)return null;
@@ -1538,7 +1611,7 @@ function searchTitles(q){
  const aliasTitle=ALIASES[nq]||ALIASES[q.trim().toLowerCase()];
  const scored=[];
  INDEX.forEach(x=>{
-  const nt=norm(x.title),nh=norm(x.heTitle),nd=norm(x.desc);
+  const nt=x._nt||norm(x.title),nh=x._nh||norm(x.heTitle),nd=x._nd||norm(x.desc);
   let score=0;
   if(aliasTitle===x.title)score+=120;
   if(nt===nq||nh===nq)score+=110;
@@ -1603,7 +1676,7 @@ function renderBrowse(){
  $("browseCrumbs").innerHTML=browsePath.map((p,i)=>"<button data-crumb='"+i+"'>"+esc(catLabel(p))+"</button>"+(i<browsePath.length-1?"<span>›</span>":"")).join("");
  $("browseCrumbs").querySelectorAll("[data-crumb]").forEach(b=>b.onclick=()=>{browsePath=browsePath.slice(0,+b.dataset.crumb+1);browseShown=60;$("browseQ").value="";renderBrowse();window.scrollTo(0,0)});
  if(q){
-  const found=items.filter(x=>norm(x.title+" "+x.heTitle).includes(q));
+  const found=items.filter(x=>((x._nt||"")+" "+(x._nh||"")).includes(q));
   $("browseRows").innerHTML=found.length?found.slice(0,browseShown).map(x=>rowHTML({...x,cats:[x.cats.slice(1).map(catLabel).join(" › ")].filter(Boolean)})).join("")
    :"<div class='msg'>Nothing here.<div class='sub'>Try another word.</div></div>";
   bindCards($("browseRows"));
@@ -1618,7 +1691,7 @@ function renderBrowse(){
    +"<span class='main'><span class='t"+heCls(nm)+"'>"+esc(nm)+"</span>"
    +"<span class='s'>"+subs[k].toLocaleString()+(uiLang()==="he"?" ספרים":" seforim")+"</span></span></button>"}).join("");
  if(direct.length&&subNames.length)html+="<div class='mef-head'>"+(uiLang()==="he"?"ספרים":"Seforim")+"</div>";
- html+=direct.slice(0,browseShown).map(x=>{const m=mefarshimOf(x.title).length;return rowHTML({...x,cats:m?[m+" mefarshim"]:[]})}).join("");
+ html+=direct.slice(0,browseShown).map(x=>{const m=MEF_COUNT[x.title]||0;return rowHTML({...x,cats:m?[m+" mefarshim"]:[]})}).join("");
  $("browseRows").innerHTML=html||"<div class='msg'>Nothing here.</div>";
  $("browseRows").querySelectorAll("[data-subcat]").forEach(b=>b.onclick=()=>{browsePath.push(b.dataset.subcat);browseShown=60;renderBrowse();window.scrollTo(0,0)});
  bindCards($("browseRows"));
@@ -1836,16 +1909,18 @@ function expandRange(ref){
 }
 async function fetchRange(ref,title,heVersion){
  const parts=expandRange(ref);if(!parts)return null;
+ /* v8.4: chapters in parallel, not one after another */
+ const fetched=await Promise.all(parts.map(part=>fetchText(part.ref,title,heVersion)));
  const sections=[];
- for(const part of parts){
-  const d=await fetchText(part.ref,title,heVersion);
+ parts.forEach((part,pi)=>{
+  const d=fetched[pi];
   const data=JSON.parse(JSON.stringify(d));
   (data.versions||[]).forEach(v=>{
    const flat=flatten(v.text);
    v.text=flat.slice(part.from-1,part.to===null?undefined:part.to);
   });
   sections.push({ref:part.ref,heRef:heRefOf(part.ref),data:data,startSeg:part.from,rangeRef:ref});
- }
+ });
  return sections;
 }
 
@@ -1974,6 +2049,13 @@ function updateSaveBtn(){
  const s=readStore("ks_saved")||[];
  $("saveBtn").textContent=s.includes(curRef)?"★ Saved":"☆ Save";
 }
+const linksCache=new Map();
+async function fetchLinks(segRef){
+ if(linksCache.has(segRef))return linksCache.get(segRef);
+ const links=await fetchJSON(API+"/links/"+encodeURIComponent(segRef.replace(/ /g,"_"))+"?with_text=0");
+ if(linksCache.size>40)linksCache.clear();
+ linksCache.set(segRef,links);return links;
+}
 async function selectSegment(i,el){
  curSegIndex=i;
  document.querySelectorAll(".seg.sel").forEach(x=>x.classList.remove("sel"));
@@ -1990,7 +2072,7 @@ async function selectSegment(i,el){
   renderConnTab(b.dataset.tab,segRef);
  });
  try{
-  const links=await fetchJSON(API+"/links/"+encodeURIComponent(segRef.replace(/ /g,"_"))+"?with_text=0");
+  const links=await fetchLinks(segRef);
   curLinks=(Array.isArray(links)?links:[]).filter(l=>{
    const t=l.index_title||titleFromRef(l.ref||"");
    return t&&KOSHER.isApprovedTitle(t,BYTITLE[t]?BYTITLE[t].cats:[])&&!KOSHER.blockedText(l.ref||"");
@@ -2222,14 +2304,18 @@ window.addEventListener("hashchange",route);
  if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener&&matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(settings.themeMode==="auto")applySettings()});
  
  renderContinue();renderSaved();
+ /* v8.4: index, Today and the open page load in parallel. One slow
+    call can never again leave a blank site. */
+ const todayJob=loadToday().catch(()=>{});
  try{
   await loadIndex();
  }catch(e){
-  $("cats").innerHTML="<div class='msg'>Could not load Sefaria.<div class='sub'>Check connection, then try again.</div><div class='toolbar'><button class='pill primary' onclick='location.reload()'>Try again</button></div></div>";
-  return;
+  $("cats").innerHTML="<div class='msg'>Library could not load.<div class='sub'>Check connection, then try again.</div><div class='toolbar'><button class='pill primary' onclick='location.reload()'>Try again</button></div></div>";
  }
- renderContinue();renderSaved();loadToday();
+ renderContinue();renderSaved();
+ if(!lastTodayItems)loadToday().catch(()=>{});
  route();
+ todayJob.then(()=>{if(!lastTodayItems)loadToday().catch(()=>{})});
 })();
 
 /* v3 helpers */
@@ -2623,6 +2709,9 @@ fetchText=async function(ref,title,heVersion,enVersion){
  const ck=ref+"|"+(heVersion||"")+"|"+(enVersion||"");
  if(textCache.has(ck))return textCache.get(ck);
  let enTitle=null;
+ /* v8.4: Hebrew-only reading needs no versions call and no English
+    payload. That was an extra round trip before every text. */
+ if(settings.lang==="he"&&enVersion===undefined)enVersion="none";
  if(enVersion!=="none"){
   if(enVersion)enTitle=enVersion;
   else{try{const list=await getVersions(title);const en=list.filter(v=>v.language==="en").sort((a,b)=>{const rank=t=>/Kehot/i.test(t)?0:/Metsudah/i.test(t)?1:/Steinsaltz|William Davidson/i.test(t)?2:/Koren/i.test(t)?3:/Sacks/i.test(t)?4:5;return rank(a.versionTitle)-rank(b.versionTitle)})[0];if(en)enTitle=en.versionTitle}catch(e){enTitle="Metsudah Chumash, Metsudah Publications, 2009"}}
@@ -2679,15 +2768,15 @@ function openPlans(){
   +"<div class='page-card'><h3>Keep a plan</h3><p>Open the same plan each day from Today on Home. Done checkmarks and your streak are saved on this device.</p></div>");
  if(!items.length)loadToday().then(()=>{if(location.hash==="#/plans")openPlans()});
 }
-const TOPICS=[["Shabbos","שבת","shabbat"],["Tefillah","תפילה","prayer"],["Teshuvah","תשובה","teshuvah"],["Emunah","אמונה","emunah"],["Chesed","חסד","chesed"],["Torah study","תלמוד תורה","torah study"],["Middos","מידות","middos"],["Geulah","גאולה","geulah"]];
+const TOPICS=[["Shabbos","שבת","shabbat"],["Tefillah","תפילה","prayer"],["Brochos","ברכות","berakhot"],["Teshuvah","תשובה","teshuvah"],["Emunah","אמונה","emunah"],["Bitachon","בטחון","bitachon"],["Chesed","חסד","chesed"],["Ahavas Yisroel","אהבת ישראל","ahavat"],["Torah study","תלמוד תורה","torah study"],["Middos","מידות","middot"],["Mussar","מוסר","musar"],["Chassidus","חסידות","chasidut"],["Geulah","גאולה","geulah"],["Moshiach","משיח","moshiach"],["Yomim Tovim","ימים טובים","holidays"],["Kashrus","כשרות","kashrut"],["Taharas Hamishpacha","טהרת המשפחה","niddah"],["Chinuch","חינוך","chinuch"]];
 function openTopics(){
  openPage("Topics","Topics","נושאים",
   "<div class='note'>Approved seforim only.</div><div class='rows'>"
-  +TOPICS.map(t=>{const nm=uiLang()==="he"?t[1]:t[0];return "<button class='rowitem' data-topic='"+esc(t[2])+"'><span class='main'><span class='t"+heCls(nm)+"'>"+nm+"</span></span></button>"}).join("")+"</div>"
+  +TOPICS.map(t=>{const nm=uiLang()==="he"?t[1]:t[0];const n=searchTitles(t[2]).length;return "<button class='rowitem' data-topic='"+esc(t[2])+"' data-label='"+esc(nm)+"'><span class='main'><span class='t"+heCls(nm)+"'>"+nm+"</span>"+(n?"<span class='s'>"+n+" "+(uiLang()==="he"?"ספרים":"seforim")+"</span>":"")+"</span></button>"}).join("")+"</div>"
   +"<div id='topicResults'></div>");
  $("pageBody").querySelectorAll("[data-topic]").forEach(b=>b.onclick=()=>{
   const titles=searchTitles(b.dataset.topic).slice(0,15);
-  $("topicResults").innerHTML="<div class='block-head' style='margin-top:24px'><h2>"+esc(b.dataset.topic)+"</h2><span>Approved only</span></div>"
+  $("topicResults").innerHTML="<div class='block-head' style='margin-top:24px'><h2>"+esc(b.dataset.label||b.dataset.topic)+"</h2><span>"+(uiLang()==="he"?"רק מאושרים":"Approved only")+"</span></div>"
    +(titles.length?"<div class='rows'>"+titles.map(x=>rowHTML(x)).join("")+"</div>":"<div class='msg'>No approved seforim found.</div>");
   bindCards($("topicResults"));$("topicResults").scrollIntoView({behavior:"smooth"});
  });

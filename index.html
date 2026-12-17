@@ -1369,7 +1369,7 @@ button:active{transform:scale(.98)}
 .modehead h1{font-family:"Frank Ruhl Libre","Noto Serif Hebrew",serif;font-size:30px}
 .modehead p{display:none}
 
-/* v8.10 Mendel: no Today list on front page, language open in top bar + More, nicer home */
+/* v8.11 Mendel: no Today list on front page, language open in top bar + More, nicer home */
 .top-actions{display:flex;align-items:center;gap:8px}
 .lang-toggle{display:flex;align-items:center;gap:2px;border:1px solid var(--line2);background:var(--paper);border-radius:999px;padding:3px;box-shadow:0 4px 14px rgba(90,65,15,.06)}
 .lang-toggle button{border:0;background:transparent;color:var(--muted);font-size:13.5px;font-weight:700;padding:6px 11px;border-radius:999px;min-height:32px;line-height:1;cursor:pointer}
@@ -1561,6 +1561,7 @@ body[data-lang="both"][data-layout="stacked"] .seg .num-en{display:flex;grid-col
   <button class="pill" data-back><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg><span>Back</span></button>
   <button class="pill" id="contentsBtn">☰ Contents</button>
   <button class="pill" id="saveBtn">☆ Save</button>
+  <button class="pill" id="offlineBtn" aria-label="Download for offline">⬇ Offline</button>
  </div>
  <div class="viewhead"><h2 class="h he" id="heTitle"></h2><div class="subtitle" id="refTitle"></div></div>
  <div class="controls">
@@ -1592,7 +1593,7 @@ body[data-lang="both"][data-layout="stacked"] .seg .num-en{display:flex;grid-col
 <button data-nav="saved"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v16l-5-4-5 4z"/></svg></span><span data-he="שמורים" data-en="Saved">Saved</span></button>
 <button data-nav="more"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span><span data-he="עוד" data-en="More">More</span></button>
 </div></nav>
-<div class="foot">Filtered Torah library · Texts via Sefaria · Not affiliated with Sefaria · v8.10</div>
+<div class="foot">Filtered Torah library · Texts via Sefaria · Not affiliated with Sefaria · v8.11</div>
 </main>
 <script src="allowlist.js?v=8.10"></script>
 <script>
@@ -1803,7 +1804,7 @@ async function loadTodayInner(){
   const dataP=fetchJSON(API+"/calendars?timezone="+encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone||"America/New_York")+"&custom=ashkenazi");
   await Promise.race([indexReady,new Promise(r=>setTimeout(r,4000))]);
   const d=await dataP;
-  const want=["Parashat Hashavua","Daf Yomi","Halakhah Yomit","Tanya Yomi","Daily Mishnah","Daily Rambam"];
+  const want=["Parashat Hashavua","Daf Yomi","Halakhah Yomit","Tanya Yomi","Daily Mishnah","Daily Rambam","Hayom Yom","929"];
   const items=(d.calendar_items||[]).filter(x=>want.includes(x.title&&x.title.en)&&x.ref&&approvedRef(x.ref));
   if(!items.length)return;
   store("ks_today",{day:dayKey,items:items});
@@ -2798,7 +2799,7 @@ function openSavedPage(){
  const shown=items.filter(r=>savedFilter==="All"||(tags[r]||[]).includes(savedFilter));
  openPage("Saved","Saved","שמורים",
   items.length?
-   "<div class='note'>Bookmarks and tags, on this device only.</div>"
+   "<div class='note'>Bookmarks and tags, on this device only.</div><div class='toolbar' style='justify-content:center'><button class='pill' id='sheetBtn'>Make source sheet</button></div>"
    +"<div class='chips' style='justify-content:center'>"+["All",...allTags].map(t=>"<button class='chip"+(t===savedFilter?" on":"")+"' data-tagfilter='"+esc(t)+"'>"+esc(t)+"</button>").join("")+"</div>"
    +"<div class='rows'>"+shown.map(r=>"<div class='saved-row'><button class='main' data-open-ref='"+esc(r)+"'><span class='t'>"+esc(r)+"</span>"
      +((tags[r]||[]).length?"<span style='display:block'>"+tags[r].map(t=>"<span class='tagchip'>"+esc(t)+"</span>").join("")+"</span>":"")
@@ -3148,7 +3149,7 @@ function setMode(mode){document.body.classList.toggle("mode-sub",mode!=="home");
  window.__mode=mode;
  if(mode==="home"){
   head.hidden=true;hero.hidden=false;
-  cont.hidden=!$("continueBox").innerHTML;today.hidden=true; /* v8.10: no Today list on front page */
+  cont.hidden=!$("continueBox").innerHTML;today.hidden=true; /* v8.11: no Today list on front page */
   lib.hidden=false;saved.hidden=true;
  }else{
   head.hidden=false;head.innerHTML="<h1"+(uiLang()==="he"?" dir='rtl' style='text-align:right'":"")+">"+titles[mode][0]+"</h1><p"+(uiLang()==="he"?" dir='rtl' style='text-align:right'":"")+">"+titles[mode][1]+"</p>";
@@ -3181,7 +3182,7 @@ loadToday=async function(){
  const ds=d.toISOString().slice(0,10);
  try{
   const data=await fetchJSON(API+"/calendars?timezone="+encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone||"America/New_York")+"&custom=ashkenazi&date="+ds);
-  const want=["Parashat Hashavua","Daf Yomi","Halakhah Yomit","Tanya Yomi","Daily Mishnah","Daily Rambam"];
+  const want=["Parashat Hashavua","Daf Yomi","Halakhah Yomit","Tanya Yomi","Daily Mishnah","Daily Rambam","Hayom Yom","929"];
   const items=(data.calendar_items||[]).filter(x=>want.includes(x.title&&x.title.en)&&x.ref&&approvedRef(x.ref));
   if(items.length){renderTodayItems(items);$("todayDate").textContent=d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});document.querySelectorAll("#todayGrid .donebtn").forEach(b=>b.style.display="none");document.querySelectorAll("#todayGrid .today-card").forEach(c=>c.style.paddingLeft="2px");$("todayStreak").textContent=uiLang()==="he"?"יום אחר. הקש ‹ לחזור להיום.":"Another day. Press › to come back to today."}
  }catch(e){toast("Could not load that day")}
@@ -3431,7 +3432,7 @@ route=function(){if(location.hash==="#/feedback"){openFeedback();window.scrollTo
  if(location.hash==="#/library"){openLibrary();curTab="library";return}
  _route87()};
 window.addEventListener("hashchange",()=>{if(location.hash==="#/feedback"){openFeedback();window.scrollTo(0,0)}});
-/* v8.10 language open: top bar + top of More menu, not hidden in Settings */
+/* v8.11 language open: top bar + top of More menu, not hidden in Settings */
 function setUiLang(v){settings.lang=v;settings.langChosen=true;applySettings();
  if(curTab==="more")openMore();
  if(window.__mode)setMode(window.__mode);}
@@ -3451,6 +3452,28 @@ setThemeIcon();
 </script>
 <script>
 document.addEventListener("click",e=>{if(e.target.id==="inSeferBtn"){const b=document.getElementById("readerTools");if(b){b.classList.toggle("open");const q=document.getElementById("inSeferQ");if(q&&b.classList.contains("open"))q.focus()}}});
+
+/* v8.11 ideas from kosher Sefaria copies: offline download + source sheet */
+document.addEventListener("click",async e=>{
+ if(e.target.id==="offlineBtn"&&curRef){
+  e.target.textContent="Downloading…";
+  try{
+   const refs=[curRef,curNext,curPrev].filter(Boolean);
+   for(const r of refs){try{await fetchText(r,approvedRef(r)||curTitle)}catch(_){}}
+   try{store("ks_last_text",{ref:curRef,data:curData,t:Date.now()})}catch(_){}
+   toast(uiLang()==="he"?"נשמר לקריאה בלי אינטרנט":"Saved for offline reading");
+  }catch(_){toast("Could not download")}
+  e.target.textContent="⬇ Offline";
+ }
+ if(e.target.id==="sheetBtn"){
+  const items=(readStore("ks_saved")||[]).filter(r=>approvedRef(r));
+  if(!items.length){toast("Nothing saved yet");return}
+  const w=window.open("","_blank");
+  const rows=items.map(r=>"<li>"+esc(r)+"</li>").join("");
+  w.document.write("<html><head><title>Source sheet</title><style>body{font-family:Georgia,serif;max-width:700px;margin:40px auto;padding:0 20px}li{margin:14px 0;font-size:20px}</style></head><body><h1>Source sheet</h1><ol>"+rows+"</ol><p>Seforim · filtered Torah library · texts via Sefaria</p><script>print()<\/script></body></html>");
+  w.document.close();
+ }
+});
 </script>
 </body>
 </html>

@@ -1,7 +1,25 @@
-const CACHE="seforim-v8";
+const CACHE="seforim-v8.2";
 const SHELL=["./","index.html","allowlist.js","manifest.webmanifest","icon.svg","icon-192.png","icon-512.png"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener("install",e=>{e.waitUntil((async()=>{
+  const c=await caches.open(CACHE);
+  /* bypass HTTP cache so a stale phone can never precache the old page */
+  await Promise.all(SHELL.map(async u=>{
+    try{const r=await fetch(u,{cache:"reload"});if(r.ok)await c.put(u,r)}catch(_){}
+  }));
+  await self.skipWaiting();
+})())});
+self.addEventListener("activate",e=>{e.waitUntil((async()=>{
+  const ks=await caches.keys();
+  const old=ks.filter(k=>k!==CACHE);
+  await Promise.all(old.map(k=>caches.delete(k)));
+  await self.clients.claim();
+  /* v8.2: if this replaced an older version, reload open pages once so
+     nobody stays stuck looking at the old cached home screen */
+  if(old.length){
+    const cs=await self.clients.matchAll({type:"window",includeUncontrolled:true});
+    await Promise.all(cs.map(c=>{try{return c.navigate(c.url)}catch(_){return null}}));
+  }
+})())});
 self.addEventListener("fetch",e=>{
  const u=new URL(e.request.url);
  if(e.request.method!=="GET")return;
@@ -13,6 +31,17 @@ self.addEventListener("fetch",e=>{
    }));return;
  }
  if(u.origin===location.origin){
-   e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(r=>{const cl=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cl));return r}).catch(()=>caches.match("index.html"))));
+   const fresh=e.request.mode==="navigate"||/\/(index\.html|sw\.js|manifest\.webmanifest|allowlist\.js)$/.test(u.pathname)||u.pathname==="/";
+   if(fresh){
+     /* network-first: the page itself is never served stale when online */
+     e.respondWith(fetch(e.request,{cache:"no-cache"}).then(r=>{
+       const cl=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cl));return r;
+     }).catch(()=>caches.match(e.request).then(hit=>hit||caches.match("index.html"))));
+     return;
+   }
+   e.respondWith(caches.match(e.request).then(hit=>{
+     const net=fetch(e.request).then(r=>{const cl=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cl));return r}).catch(()=>hit);
+     return hit||net;
+   }));
  }
 });

@@ -1159,6 +1159,48 @@ html[data-theme="night"] .today-card .s{color:#9d9d98}
 #todayDate{font-size:13.5px}
 .searchrow input{text-align:center}
 .bottomnav button{font-size:12.5px}
+
+/* v8.3 Mendel: compact Aa, clean toggles/buttons, columns/paragraphs */
+#connPanel.aa-sheet{height:auto!important;max-height:54dvh;overflow:auto;border-radius:22px 22px 0 0;padding:10px 20px calc(14px + env(safe-area-inset-bottom))}
+#connPanel.aa-sheet h3{font-size:17px;text-align:left;margin:2px 0 4px;font-family:inherit;font-weight:750}
+.aa-sheet .sheet-grab{width:40px;height:4px;border-radius:4px;margin:0 auto 8px}
+.aa-sheet .sheet-close{width:36px;height:36px;min-height:36px;top:8px;right:10px;display:grid;place-items:center;font-size:20px;line-height:1}
+.aa-row{padding:10px 0;min-height:52px}
+.aa-row .lab{font-size:15px;font-weight:650}
+.aa-row .sub{font-size:12.5px}
+.aa-actions{padding:10px 0 2px;gap:8px}
+.switch{width:50px!important;height:30px!important;min-height:30px;border-radius:999px!important;border:1.5px solid var(--line)!important;background:var(--paper2)!important;position:relative;box-sizing:border-box;flex:none;padding:0!important}
+.switch:after{content:""!important;position:absolute!important;top:50%!important;left:3px!important;width:22px!important;height:22px!important;border-radius:50%!important;background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.25);transform:translateY(-50%)!important;transition:left .18s ease!important}
+.switch.on{background:var(--ink)!important;border-color:var(--ink)!important}
+.switch.on:after{left:23px!important;transform:translateY(-50%)!important;background:#fff!important}
+html[data-theme="night"] .switch{background:#26272b!important;border-color:#3a3b3f!important}
+html[data-theme="night"] .switch.on{background:var(--accent)!important;border-color:var(--accent)!important}
+html[data-theme="night"] .switch.on:after{background:#171205!important}
+.pill,.chipbtn,.aa-btn,.segctl button,.comm-chips .chip{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+.segctl{padding:3px;gap:2px}
+.segctl button{min-height:38px;padding:8px 14px}
+.aa-row .segctl button{padding:8px 12px;font-size:13.5px}
+body[data-lang="both"] .seg{display:grid!important;padding:18px 6px;align-items:start}
+body[data-lang="both"] .seg .num{position:static;width:auto}
+body[data-lang="both"][data-layout="side"] .seg{grid-template-columns:26px 1fr 1fr!important;gap:16px}
+body[data-lang="both"][data-layout="side"] .seg .num{grid-column:1!important;grid-row:1!important}
+body[data-lang="both"][data-layout="side"] .seg .en{grid-column:2!important;grid-row:1!important;width:auto!important;min-width:0;margin:0}
+body[data-lang="both"][data-layout="side"] .seg .heb{grid-column:3!important;grid-row:1!important;width:auto!important;min-width:0}
+body[data-lang="both"][data-layout="stacked"] .seg{grid-template-columns:26px 1fr!important;gap:6px 12px}
+body[data-lang="both"][data-layout="stacked"] .seg .num{grid-column:1!important;grid-row:1/span 2!important}
+body[data-lang="both"][data-layout="stacked"] .seg .heb{grid-column:2!important;grid-row:1;order:0!important}
+body[data-lang="both"][data-layout="stacked"] .seg .en{grid-column:2!important;grid-row:2!important}
+@media(max-width:700px){
+ body[data-lang="both"][data-layout="side"] .seg{grid-template-columns:22px 1fr 1fr!important;gap:10px;padding:16px 2px}
+ body[data-lang="both"][data-layout="side"] .seg .heb{font-size:calc(18px*var(--fs));line-height:1.8}
+ body[data-lang="both"][data-layout="side"] .seg .en{font-size:calc(14px*var(--fs));line-height:1.65}
+}
+
+.pill{gap:7px}
+.pill svg{flex:none;display:block}
+.seg .num{direction:rtl;unicode-bidi:isolate}
+.aa-row{padding:8px 0;min-height:48px}
+#connPanel.aa-sheet{max-height:50dvh}
 </style>
 </head>
 <body data-lang="he">
@@ -1208,7 +1250,7 @@ html[data-theme="night"] .today-card .s{color:#9d9d98}
 </div>
 
 <div id="browseView" hidden>
- <div class="toolbar"><button class="pill" id="browseBack">← Back</button></div>
+ <div class="toolbar"><button class="pill" id="browseBack"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg><span>Back</span></button></div>
  <div class="crumbs" id="browseCrumbs"></div>
  <div class="viewhead"><div class="kicker">Library</div><h2 class="h he" id="browseHe"></h2><div class="subtitle" id="browseTitle"></div><div class="rule"></div></div>
  <input class="within" id="browseQ" placeholder="Search in this section" aria-label="Search in this section">
@@ -1218,14 +1260,14 @@ html[data-theme="night"] .today-card .s{color:#9d9d98}
 </div>
 
 <div id="contentsView" hidden>
- <div class="toolbar"><button class="pill" data-back>← Back</button><button class="pill primary" id="startReadingBtn">Start reading</button></div>
+ <div class="toolbar"><button class="pill" data-back><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg><span>Back</span></button><button class="pill primary" id="startReadingBtn">Start reading</button></div>
  <div class="viewhead"><div class="kicker">Contents</div><h2 class="h he" id="contentsHe"></h2><div class="subtitle" id="contentsTitle"></div><div class="rule"></div></div>
  <div id="contentsAuthor"></div><div id="contentsBody"><div class="skel"></div><div class="skel"></div></div>
 </div>
 
 <div id="readerView" hidden>
  <div class="toolbar readerbar">
-  <button class="pill" data-back>← Back</button>
+  <button class="pill" data-back><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg><span>Back</span></button>
   <button class="pill" id="contentsBtn">☰ Contents</button>
   <button class="pill" id="saveBtn">☆ Save</button>
  </div>
@@ -1245,7 +1287,7 @@ html[data-theme="night"] .today-card .s{color:#9d9d98}
 </div>
 
 <div id="pageView" hidden>
- <div class="toolbar"><button class="pill" data-back>← Back</button></div>
+ <div class="toolbar"><button class="pill" data-back><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg><span>Back</span></button></div>
  <div class="viewhead"><div class="kicker" id="pageKicker"></div><h2 class="h he" id="pageHe"></h2><div class="subtitle" id="pageTitle"></div><div class="rule"></div></div>
  <div id="pageBody"></div>
 </div>
@@ -1434,7 +1476,7 @@ function renderTodayItems(items){
   const day=new Date().toISOString().slice(0,10);
   const done=new Set((readStore("ks_today_done")||{})[day]||[]);
   $("todayGrid").innerHTML=items.map(x=>{
-   const ref=x.title.en==="Parashat Hashavua"?x.ref.split("-")[0]:x.ref;
+   const ref=x.ref;
    const k=todayKey(x),isDone=done.has(k);
    const he=uiLang()==="he";
    const kick=he?(x.title.he||x.title.en):x.title.en;
@@ -1442,7 +1484,7 @@ function renderTodayItems(items){
    const sub=he?(heRefOf(x.ref)||cleanHe(x.heRef)):(x.ref||"");
    return "<div class='card today-card"+(isDone?" isdone":"")+"'><button class='openbtn' data-open-ref='"+esc(ref)+"'><div class='k"+(he?" he-k":"")+"'>"+esc(kick)+"</div>"
     +"<div class='today-title'><span class='t"+heCls(nm)+"'>"+esc(nm)+"</span></div>"
-    +(sub&&sub!==nm?"<div class='s'"+(he?" dir='rtl'":"")+">"+(he?"<bdi>"+esc(sub)+"</bdi>":esc(sub))+"</div>":"")+"</button>"
+    +(sub&&sub!==nm&&sub.replace(/[׳״'.]/g,'')!==nm.replace(/[׳״'.]/g,'')&&!sub.startsWith(nm)?"<div class='s'"+(he?" dir='rtl'":"")+">"+(he?"<bdi>"+esc(sub)+"</bdi>":esc(sub))+"</div>":"")+"</button>"
     +"<button class='donebtn"+(isDone?" done":"")+"' data-done='"+esc(k)+"' aria-label='Mark done' title='Mark done'>"+(isDone?"Done ✓":"Done")+"</button></div>";
   }).join("");
   bindCards($("todayGrid"));
@@ -1453,7 +1495,7 @@ function renderTodayItems(items){
    renderTodayItems(items);toast(set.has(b.dataset.done)?"Done. Yasher koach.":"Unmarked");
   });
   renderStreak(done.size,items.length);
-  const prefetch=()=>items.slice(0,3).forEach(x=>{const ref=x.title.en==="Parashat Hashavua"?x.ref.split("-")[0]:x.ref;
+  const prefetch=()=>items.slice(0,3).forEach(x=>{const ref=x.ref;
    fetch(API+"/v3/texts/"+encodeURIComponent(ref.replace(/ /g,"_"))+"?version=hebrew").catch(()=>{})});
   if("requestIdleCallback" in window)requestIdleCallback(prefetch,{timeout:4000});else setTimeout(prefetch,2500);
 }
@@ -1705,7 +1747,7 @@ function rerenderLang(){
 }
 function updateReaderTitle(){
  const sec=readerSections[readerSections.length-1];
- const ref=sec?sec.ref:curRef,heRef=sec?sec.heRef:"";
+ const ref=(sec&&sec.rangeRef)?sec.rangeRef:(sec?sec.ref:curRef),heRef=sec?sec.heRef:"";
  const main=uiLang()==="he"?(heRefOf(ref)||cleanHe(heRef)||ref):ref;
  $("heTitle").textContent=main;
  $("heTitle").style.direction=/[\u05d0-\u05ea]/.test(main)?"rtl":"ltr";
@@ -1724,7 +1766,7 @@ function applySettings(){
  store("ks_settings",settings);
  if(window.__v8ready)rerenderLang();
 }
-function shortVersion(t){if(/Metsudah/i.test(t))return 'Metsudah';if(/Steinsaltz|William Davidson/i.test(t))return 'Steinsaltz';if(/Koren/i.test(t))return 'Koren';if(/Sacks/i.test(t))return 'Sacks';return t}
+function shortVersion(t){if(/Kehot/i.test(t))return 'Kehot';if(/Metsudah/i.test(t))return 'Metsudah';if(/Steinsaltz|William Davidson/i.test(t))return 'Steinsaltz';if(/Koren/i.test(t))return 'Koren';if(/Sacks/i.test(t))return 'Sacks';return t}
 function stripTaamim(t){return String(t||'').replace(/[\u0591-\u05AF]/g,'')}
 function stripNikud(html){
  const d=document.createElement("div");d.innerHTML=html;
@@ -1740,11 +1782,11 @@ function segRefsForSection(data,ref,n){
 }
 let readerSections=[],appending=false,appendCount=0;
 async function getVersions(title){
- const cached=readStore("ks_versions_v71_"+title);
+ const cached=readStore("ks_versions_v83_"+title);
  if(cached&&cached.list&&Date.now()-cached.t<7*24*3600*1000)return cached.list;
  const d=await fetchJSON(API+"/texts/versions/"+encodeURIComponent(title));
  const list=(Array.isArray(d)?d:(d.versions||[])).filter(v=>KOSHER.isApprovedVersion(v));
- store("ks_versions_v71_"+title,{t:Date.now(),list:list});
+ store("ks_versions_v83_"+title,{t:Date.now(),list:list});
  return list;
 }
 const textCache=new Map();
@@ -1779,6 +1821,34 @@ function rememberPlace(title,d,ref){
  h.unshift({ref:ref,heRef:d.heRef||"",t:Date.now()});
  store("ks_history",h.slice(0,100));
 }
+
+/* v8.3 range loading: full Today range, not first pasuk */
+function expandRange(ref){
+ const m=String(ref).match(/^(.+?) (\d+):(\d+)-(\d+)(?::(\d+))?$/);
+ if(!m)return null;
+ const title=m[1],c1=+m[2],v1=+m[3];
+ let c2,v2;
+ if(m[5]!==undefined){c2=+m[4];v2=+m[5]}else{c2=c1;v2=+m[4]}
+ if(c2<c1||(c2===c1&&v2<v1)||c2-c1>12)return null;
+ const out=[];
+ for(let c=c1;c<=c2;c++)out.push({ref:title+" "+c,from:c===c1?v1:1,to:c===c2?v2:null});
+ return out;
+}
+async function fetchRange(ref,title,heVersion){
+ const parts=expandRange(ref);if(!parts)return null;
+ const sections=[];
+ for(const part of parts){
+  const d=await fetchText(part.ref,title,heVersion);
+  const data=JSON.parse(JSON.stringify(d));
+  (data.versions||[]).forEach(v=>{
+   const flat=flatten(v.text);
+   v.text=flat.slice(part.from-1,part.to===null?undefined:part.to);
+  });
+  sections.push({ref:part.ref,heRef:heRefOf(part.ref),data:data,startSeg:part.from,rangeRef:ref});
+ }
+ return sections;
+}
+
 async function openRef(ref,opts){
  opts=opts||{};
  ref=String(ref||"").replace(/_/g," ").trim();
@@ -1796,9 +1866,10 @@ async function openRef(ref,opts){
  }
  $("heTitle").textContent=uiLang()==="he"?(BYTITLE[title].heTitle||ref):ref;$("refTitle").textContent="";
  try{
-  const d=await fetchText(ref,title,opts.heVersion);
-  curData=d;curRef=d.ref||ref;curNext=d.next;curPrev=d.prev;
-  readerSections=[{ref:curRef,heRef:d.heRef||"",data:d}];
+  const rangeSections=await fetchRange(ref,title,opts.heVersion);
+  const d=rangeSections?rangeSections[0].data:await fetchText(ref,title,opts.heVersion);
+  curData=d;curRef=ref;curNext=rangeSections?rangeSections[rangeSections.length-1].data.next:d.next;curPrev=d.prev;
+  readerSections=rangeSections||[{ref:d.ref||ref,heRef:d.heRef||"",data:d}];
   updateReaderTitle();
   renderText();
   updatePrevNext();updateSaveBtn();updateKeepReading();noteVersions(d);
@@ -1866,14 +1937,14 @@ function renderText(keepScroll){
   if(si>0)html+="<div class='sec-divider'><span class='"+(uiLang()==="he"?"he":"")+"'>"+esc(refLabel(sec.ref,sec.heRef))+"</span></div>";
   if(!n){html+="<div class='msg'>No approved text here.<div class='sub'>Try Contents or Next.</div></div>";return}
   anyText=true;
-  const refs=segRefsForSection(sec.data,sec.ref,n);
+  const refs=Array.from({length:n},(_,i)=>sec.ref+":"+((sec.startSeg||1)+i));
   for(let i=0;i<n;i++){
    let heb=clean(heSegs[i]||"");
    if(!settings.taamim)heb=stripTaamim(heb);
    if(!settings.nikud)heb=stripNikud(heb);
    const hl=highlights.has(refs[i])?" style='background:var(--accentsoft)'":"";
    html+="<div class='seg' data-seg='"+segIdx+"' tabindex='0' role='button' aria-label='Open connections for "+esc(refs[i])+"'"+hl+">"
-    +"<span class='num'>"+esc(String(refs[i]).split(":").pop())+"</span>"
+    +"<span class='num'>"+esc(uiLang()==="he"?heNum(parseInt(String(refs[i]).split(":").pop(),10)||1):String(refs[i]).split(":").pop())+"</span>"
     +"<div class='en'>"+(en?clean(enSegs[i]||""):"")+"</div>"
     +"<div class='heb he'>"+heb+"</div></div>";
    curSegRefs.push(refs[i]);segIdx++;
@@ -2368,7 +2439,7 @@ function openSettings(){
  openPage("Settings","Settings","",
   "<div class='page-card'>"
   +"<div class='setrow'><div><div class='lab'>Language</div><div class='sub'>English only where an approved version exists</div></div>"+segHTML("setLang",[["he","Hebrew"],["en","English"],["both","Both"]],settings.lang)+"</div>"
-  +"<div class='setrow'><div><div class='lab'>Layout</div><div class='sub'>Side by side or stacked</div></div>"+segHTML("setLayout",[["side","Side by side"],["stacked","Stacked"]],settings.layout)+"</div>"
+  +"<div class='setrow'><div><div class='lab'>Layout</div><div class='sub'>In Both: columns or paragraphs</div></div>"+segHTML("setLayout",[["side","Columns"],["stacked","Paragraphs"]],settings.layout)+"</div>"
   +"<div class='setrow'><div><div class='lab'>Nikud</div><div class='sub'>Vowel marks in Hebrew</div></div>"+segHTML("setNikud",[["on","On"],["off","Off"]],settings.nikud?"on":"off")+"</div>"
   +"<div class='setrow'><div><div class='lab'>Theme</div><div class='sub'>Auto follows your phone</div></div>"+segHTML("setTheme",[["day","Day"],["night","Night"],["auto","Auto"]],settings.themeMode||"day")+"</div>"
   +"<div class='setrow'><div><div class='lab'>Text size</div><div class='sub he' style='font-size:19px'>בראשית ברא אלקים</div></div><div class='fontctl'><button id='setFontDown'>A−</button><button id='setFontUp'>A+</button></div></div>"
@@ -2389,7 +2460,7 @@ function openHelp(){
   "<div class='page-card'><h3>What this is</h3>"
   +"<p>Sefaria, only kosher seforim. The text is shown live from Sefaria, not copied here. This filter is not made by Sefaria.</p>"
   +"<p><b>The kosher rule:</b> allowlist only. Only approved seforim, commentaries, links, and versions appear. Anything not approved is hidden or blocked, in browse, search, text, and commentaries.</p>"
-  +"<p>English is shown only where an approved version exists: Metsudah, Steinsaltz, Koren, or Jonathan Sacks. Everywhere else, Hebrew only, and it says so. Choose in the reader under English translation.</p>"
+  +"<p>English is shown only where an approved version exists: Kehot, Metsudah, Steinsaltz, Koren, or Jonathan Sacks. Everywhere else, Hebrew only, and it says so. Choose in the reader under English translation.</p>"
   +"<p class='muted'>Version and license are shown under each text. Source: Sefaria (sefaria.org).</p></div>"
   +"<div class='page-card'><h3>How to use it</h3>"
   +"<p>Search a sefer or a place, like <b>Bereshis 1:1</b> or <b>Brachos 2a</b>. Press <b>Search inside seforim</b> to search the words inside approved seforim.</p>"
@@ -2429,7 +2500,7 @@ function openDownload(){
 }
 /* Full-text search inside seforim. Hard filter before anything renders:
    title must be in the approved index AND pass the allowlist with the
-   result categories, version must be approved (Hebrew, or Metsudah/Steinsaltz/Koren/Sacks English).
+   result categories, version must be approved (Hebrew, or Kehot/Metsudah/Steinsaltz/Koren/Sacks English).
    Snippet comes only from a result that passed both checks. */
 function filterSearchHits(hits){
  const out=[],byRef={};
@@ -2554,7 +2625,7 @@ fetchText=async function(ref,title,heVersion,enVersion){
  let enTitle=null;
  if(enVersion!=="none"){
   if(enVersion)enTitle=enVersion;
-  else{try{const list=await getVersions(title);const en=list.filter(v=>v.language==="en").sort((a,b)=>{const rank=t=>/Metsudah/i.test(t)?0:/Steinsaltz|William Davidson/i.test(t)?1:/Koren/i.test(t)?2:/Sacks/i.test(t)?3:4;return rank(a.versionTitle)-rank(b.versionTitle)})[0];if(en)enTitle=en.versionTitle}catch(e){enTitle="Metsudah Chumash, Metsudah Publications, 2009"}}
+  else{try{const list=await getVersions(title);const en=list.filter(v=>v.language==="en").sort((a,b)=>{const rank=t=>/Kehot/i.test(t)?0:/Metsudah/i.test(t)?1:/Steinsaltz|William Davidson/i.test(t)?2:/Koren/i.test(t)?3:/Sacks/i.test(t)?4:5;return rank(a.versionTitle)-rank(b.versionTitle)})[0];if(en)enTitle=en.versionTitle}catch(e){enTitle="Metsudah Chumash, Metsudah Publications, 2009"}}
  }
  const he=heVersion?("hebrew|"+heVersion):"hebrew";
  let url=API+"/v3/texts/"+encodeURIComponent(ref.replace(/ /g,"_"))+"?version="+encodeURIComponent(he);
@@ -2565,7 +2636,7 @@ fetchText=async function(ref,title,heVersion,enVersion){
 let curVersions=[];
 loadVersionPicker=async function(title){
  try{curVersions=await getVersions(title)}catch(e){curVersions=[]}
- const en=curVersions.filter(v=>v.language==="en").sort((a,b)=>{const rank=t=>/Metsudah/i.test(t)?0:/Steinsaltz|William Davidson/i.test(t)?1:/Koren/i.test(t)?2:/Sacks/i.test(t)?3:4;return rank(a.versionTitle)-rank(b.versionTitle)});
+ const en=curVersions.filter(v=>v.language==="en").sort((a,b)=>{const rank=t=>/Kehot/i.test(t)?0:/Metsudah/i.test(t)?1:/Steinsaltz|William Davidson/i.test(t)?2:/Koren/i.test(t)?3:/Sacks/i.test(t)?4:5;return rank(a.versionTitle)-rank(b.versionTitle)});
  const row=$("transRow"),sel=$("transSel");
  if(!en.length){row.hidden=true;return}
  const pref=readStore("ks_version_pref_"+title)||{};
@@ -2601,7 +2672,7 @@ function openPlans(){
  const items=(cached&&cached.items)||[];
  openPage("Daily plans","Daily plans","לימוד יומי",
   "<div class='note'>Today's learning. Tap to read. Mark Done on Home.</div>"
-  +(items.length?"<div class='rows'>"+items.map(x=>{const ref=x.title.en==="Parashat Hashavua"?x.ref.split("-")[0]:x.ref;
+  +(items.length?"<div class='rows'>"+items.map(x=>{const ref=x.ref;
     const he=uiLang()==="he";const nm=he?(x.displayValue.he||x.displayValue.en):(x.displayValue.en||x.ref);
     return "<button class='rowitem' data-open-ref='"+esc(ref)+"'><span class='main'><span class='t"+heCls(nm)+"'>"+esc(nm)+"</span><span class='s'>"+esc(he?(x.title.he||x.title.en):x.title.en)+"</span></span></button>"}).join("")+"</div>"
    :"<div class='msg'>Loading today…<div class='sub'>Open Home, then come back.</div></div>")
@@ -2727,32 +2798,32 @@ $("randomBtn").onclick=()=>{if(!INDEX.length)return;const x=INDEX[Math.floor(Mat
 
 /* v7.1 Aa reading sheet: one clear sheet, grouped rows, one tap each */
 function openAa(){
- const panel=openSheet();panel.classList.add("aa-sheet");
+ const panel=openSheet();panel.classList.add("aa-sheet");const bd=$("sheetBackdrop");if(bd)bd.style.background="transparent";document.body.style.overflow="";
  const he=curVersions.filter(v=>v.language==="he");
- const en=curVersions.filter(v=>v.language==="en").sort((a,b)=>{const rank=t=>/Metsudah/i.test(t)?0:/Steinsaltz|William Davidson/i.test(t)?1:/Koren/i.test(t)?2:/Sacks/i.test(t)?3:4;return rank(a.versionTitle)-rank(b.versionTitle)});
+ const en=curVersions.filter(v=>v.language==="en").sort((a,b)=>{const rank=t=>/Kehot/i.test(t)?0:/Metsudah/i.test(t)?1:/Steinsaltz|William Davidson/i.test(t)?2:/Koren/i.test(t)?3:/Sacks/i.test(t)?4:5;return rank(a.versionTitle)-rank(b.versionTitle)});
  const pref=readStore("ks_version_pref_"+curTitle)||{};
  const enOpts="<option value='none'"+(pref.en==="none"?" selected":"")+">No English</option>"
   +en.map(v=>"<option value='"+esc(v.versionTitle)+"'"+((pref.en===v.versionTitle||(!pref.en&&v===en[0]))?" selected":"")+">"+esc(shortVersion(v.versionTitle))+"</option>").join("");
  panel.innerHTML=sheetHead("Reading")
   +"<div class='aa-row'><div><div class='lab'>Language</div></div><div class='segctl' id='aaLang'>"
   +[["he","Hebrew"],["en","English"],["both","Both"]].map(o=>"<button data-val='"+o[0]+"'"+(settings.lang===o[0]?" class='on'":"")+">"+o[1]+"</button>").join("")+"</div></div>"
-  +(en.length?"<div class='aa-row'><div><div class='lab'>English translation</div><div class='sub'>Approved only</div></div><select id='aaEn' aria-label='English translation'>"+enOpts+"</select></div>"
+  +(en.length?"<div class='aa-row'><div><div class='lab'>English translation</div></div><select id='aaEn' aria-label='English translation'>"+enOpts+"</select></div>"
              :"<div class='aa-row'><div><div class='lab'>English translation</div><div class='sub'>None approved here. Hebrew only.</div></div></div>")
   +(he.length>1?"<div class='aa-row'><div><div class='lab'>Hebrew text</div></div><select id='aaHe' aria-label='Hebrew text'>"+he.map(v=>"<option value='"+esc(v.versionTitle)+"'"+(pref.he===v.versionTitle?" selected":"")+">"+esc(shortVersion(v.versionTitle))+"</option>").join("")+"</select></div>":"")
   +"<div class='aa-row'><div><div class='lab'>Text size</div></div><span>A−</span><input type='range' id='aaSize' min='0.82' max='1.45' step='0.01' value='"+settings.fs+"' aria-label='Text size'><span style='font-size:19px'>A+</span></div>"
-  +"<div class='aa-row'><div><div class='lab'>Nikud</div><div class='sub'>Vowel marks</div></div><button class='switch"+(settings.nikud?" on":"")+"' id='aaNikud' aria-label='Nikud on or off'></button></div>"
-  +"<div class='aa-row'><div><div class='lab'>Taamim</div><div class='sub'>Trop marks in Chumash</div></div><button class='switch"+(settings.taamim?" on":"")+"' id='aaTaamim' aria-label='Taamim on or off'></button></div>"
+  +"<div class='aa-row'><div><div class='lab'>Nikud</div></div><button class='switch"+(settings.nikud?" on":"")+"' id='aaNikud' aria-label='Nikud on or off'></button></div>"
+  +"<div class='aa-row'><div><div class='lab'>Taamim</div></div><button class='switch"+(settings.taamim?" on":"")+"' id='aaTaamim' aria-label='Taamim on or off'></button></div>"
   +"<div class='aa-row'><div><div class='lab'>Night</div></div><button class='switch"+(settings.theme==="night"?" on":"")+"' id='aaNight' aria-label='Night on or off'></button></div>"
-  +(settings.lang==="both"?"<div class='aa-row'><div><div class='lab'>Both layout</div></div><div class='segctl' id='aaLayout'>"+[["side","Side by side"],["stacked","Stacked"]].map(o=>"<button data-val='"+o[0]+"'"+(settings.layout===o[0]?" class='on'":"")+">"+o[1]+"</button>").join("")+"</div></div>":"")
+  +"<div class='aa-row'><div><div class='lab'>Both layout</div></div><div class='segctl' id='aaLayout'>"+[["side","Columns"],["stacked","Paragraphs"]].map(o=>"<button data-val='"+o[0]+"'"+(settings.layout===o[0]?" class='on'":"")+">"+o[1]+"</button>").join("")+"</div></div>"
   +"<div class='aa-actions'><button class='chipbtn' id='aaShare'>Share</button><button class='chipbtn' id='aaCopy'>Copy place</button><button class='chipbtn' id='aaPrint'>Print</button></div>";
- panel.querySelectorAll("#aaLang [data-val]").forEach(b=>b.onclick=()=>{settings.lang=b.dataset.val;settings.langChosen=true;applySettings();renderText();openAa()});
+ panel.querySelectorAll("#aaLang [data-val]").forEach(b=>b.onclick=()=>{settings.lang=b.dataset.val;settings.langChosen=true;panel.querySelectorAll("#aaLang [data-val]").forEach(x=>x.classList.toggle("on",x===b));applySettings();renderText()});
  const enSel=$("aaEn");if(enSel)enSel.onchange=()=>{const p=readStore("ks_version_pref_"+curTitle)||{};p.en=enSel.value;store("ks_version_pref_"+curTitle,p);settings.lang=enSel.value==="none"?"he":"en";settings.langChosen=true;applySettings();closeSheet();openRef(curRef,{enVersion:p.en})};
  const heSel=$("aaHe");if(heSel)heSel.onchange=()=>{const p=readStore("ks_version_pref_"+curTitle)||{};p.he=heSel.value;store("ks_version_pref_"+curTitle,p);closeSheet();openRef(curRef,{heVersion:p.he})};
  $("aaSize").oninput=e=>{settings.fs=+e.target.value;applySettings()};
- $("aaNikud").onclick=()=>{settings.nikud=!settings.nikud;applySettings();renderText();openAa()};
- $("aaTaamim").onclick=()=>{settings.taamim=!settings.taamim;applySettings();renderText();openAa()};
- $("aaNight").onclick=()=>{settings.themeMode=settings.theme==="night"?"day":"night";applySettings();openAa()};
- panel.querySelectorAll("#aaLayout [data-val]").forEach(b=>b.onclick=()=>{settings.layout=b.dataset.val;applySettings();openAa()});
+ $("aaNikud").onclick=e=>{settings.nikud=!settings.nikud;e.currentTarget.classList.toggle("on",settings.nikud);applySettings();renderText()};
+ $("aaTaamim").onclick=e=>{settings.taamim=!settings.taamim;e.currentTarget.classList.toggle("on",settings.taamim);applySettings();renderText()};
+ $("aaNight").onclick=e=>{settings.themeMode=settings.theme==="night"?"day":"night";applySettings();e.currentTarget.classList.toggle("on",settings.theme==="night")};
+ panel.querySelectorAll("#aaLayout [data-val]").forEach(b=>b.onclick=()=>{settings.layout=b.dataset.val;panel.querySelectorAll("#aaLayout [data-val]").forEach(x=>x.classList.toggle("on",x===b));if(settings.lang!=="both"){settings.lang="both";settings.langChosen=true;panel.querySelectorAll("#aaLang [data-val]").forEach(x=>x.classList.toggle("on",x.dataset.val==="both"))}applySettings();renderText()});
  $("aaShare").onclick=()=>shareSeforim(curRef,location.href);
  $("aaCopy").onclick=async()=>{await copyText("Seforim: "+curRef+"\n"+location.href);toast("Copied")};
  $("aaPrint").onclick=()=>window.print();

@@ -5,7 +5,7 @@
    classic commentator prefix to APPROVED_PREFIXES, or a category rule below.
    Never add Reform/Conservative/Hadar/YCT/Open Orthodox/egalitarian,
    JPS (old or new), or Zohar/Kabbalah without Mendel yes.
-   Mendel Dec 16, 2026: Steinsaltz, Koren, and Lord Jonathan Sacks are in. */
+   Mendel Dec 16, 2026: Steinsaltz, Koren, Lord Jonathan Sacks, and Kehot are in. */
 (function(global){
 "use strict";
 var BLOCKED=[/jps/i,/jewish publication society/i,/gender-sensitive/i,/reform/i,/conservative/i,/egalitarian/i,/mishkan t/i,/etz hayim/i,/open orthodox/i,/chovevei/i,/yct\b/i,/drisha/i,/hadar(?! zekenim)/i,/kabbalah/i,/sheets?\b/i,/everett fox/i,/contemporary torah/i,/modernized tanakh/i,/jewish english torah/i,/philosophical tanakh/i,/reggio/i];
@@ -19,7 +19,7 @@ function isApprovedTitle(title,cats){
  cats=cats||[];
  if(cats.some(function(c){return BLOCKED_CATS.indexOf(c)>=0}))return false;
  if(/\blinear\b/i.test(title)&&!/koren/i.test(title))return false;
- if(/steinsaltz|william davidson|koren|jonathan sacks|\bsacks\b/i.test(title))return true;
+ if(/kehot|steinsaltz|william davidson|koren|jonathan sacks|\bsacks\b/i.test(title))return true;
  if(/steinsaltz|jonathan sacks/i.test(cats.join(" ")))return true;
  if(APPROVED_TITLES.has(title))return true;
  if(cats.indexOf("Modern Commentary on Tanakh")>=0||cats.indexOf("Modern Commentary on Mishnah")>=0||cats.indexOf("Modern Commentary on Talmud")>=0)return false;
@@ -71,10 +71,10 @@ function isApprovedVersion(v){
  var t=v.versionTitle||"";
  if(blockedText(t))return false;
  if(v.language==="he"||v.actualLanguage==="he")return true;
- /* English approved by Mendel: Metsudah, Steinsaltz (incl. William
-    Davidson Talmud), Koren, Jonathan Sacks. JPS/Reform/Conservative out. */
+ /* English approved by Mendel: Kehot (Kehot Chumash, Kehot Tanya),
+    Metsudah, Steinsaltz (William Davidson), Koren, Sacks. JPS out. */
  if(/\blinear\b/i.test(t)&&!/koren/i.test(t))return false;
- return /Metsudah|Steinsaltz|William Davidson|Koren|Jonathan Sacks|\bSacks\b/i.test(t);
+ return /Kehot|Metsudah|Steinsaltz|William Davidson|Koren|Jonathan Sacks|\bSacks\b/i.test(t);
 }
 global.KOSHER={isApprovedTitle:isApprovedTitle,isApprovedVersion:isApprovedVersion,blockedText:blockedText,APPROVED_TITLES:Array.from(APPROVED_TITLES),APPROVED_PREFIXES:APPROVED_PREFIXES};
 })(typeof window!=="undefined"?window:globalThis);

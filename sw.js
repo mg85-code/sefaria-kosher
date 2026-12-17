@@ -1,4 +1,4 @@
-const CACHE="seforim-v8.2";
+const CACHE="seforim-v8.3";
 const SHELL=["./","index.html","allowlist.js","manifest.webmanifest","icon.svg","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil((async()=>{
   const c=await caches.open(CACHE);

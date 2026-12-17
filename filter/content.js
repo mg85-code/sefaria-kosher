@@ -21,7 +21,7 @@ function isBlockedPath(path){
 function blockedVersionInUrl(){
  try{
   var q=decodeURIComponent(location.search||"");
-  return /jps|steinsaltz|sacks|gender-sensitive|etz hayim|mishkan/i.test(q);
+  return /jps|gender-sensitive|etz hayim|mishkan/i.test(q);
  }catch(e){return false}
 }
 function notice(){

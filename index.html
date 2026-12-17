@@ -1538,6 +1538,35 @@ html[data-theme="night"] .bottomnav button.on{background:#221f18}
 @media(max-width:430px){.brandtxt small{display:block}.topbar-in{padding:8px 16px}}
 #toTopBtn{width:42px;height:42px;font-size:17px;bottom:88px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
 </style>
+
+<style>
+/* v8.14 Mendel desktop: recent one neat row, Continue smaller softer elegant */
+.hero{padding-top:22px}
+.home-h{margin-bottom:16px}
+.hint{margin-top:12px;gap:7px}
+.hint button{min-height:34px;padding:6px 14px;font-size:13.5px}
+#recentRow{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:7px;margin-top:10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:2px 4px;max-width:100%}
+#recentRow::-webkit-scrollbar{display:none}
+#recentRow .recent-lab{color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.03em;flex:none}
+#recentRow .chip{flex:0 1 auto;min-width:0;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid var(--line2);background:transparent;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:550;color:var(--muted);min-height:32px}
+#recentRow .chip:hover{color:var(--ink);border-color:var(--gold);background:var(--paper)}
+#continueBlock{margin-top:24px}
+#continueBox{display:flex;justify-content:center}
+.continue-card{width:auto;max-width:min(540px,100%);background:linear-gradient(135deg,var(--paper),var(--goldsoft));color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:12px 26px;box-shadow:0 6px 20px rgba(90,65,15,.07);text-align:center}
+.continue-card:hover{border-color:var(--gold);box-shadow:0 8px 24px rgba(90,65,15,.10)}
+.continue-card .t{color:var(--ink);font-size:16px;font-weight:650;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.continue-card .t:before{color:var(--gold);font-size:13px}
+html[data-theme="night"] .continue-card{background:#1d1c18;color:var(--ink);border-color:var(--line);box-shadow:none}
+html[data-theme="night"] .continue-card .t{color:var(--ink)}
+#libraryBlock{margin-top:30px}
+@media(max-width:700px){
+ .hero{padding-top:18px}
+ #recentRow{justify-content:flex-start}
+ #recentRow .chip{max-width:150px}
+ .continue-card{padding:11px 20px;max-width:100%}
+ .continue-card .t{font-size:15.5px}
+}
+</style>
 </head>
 <body data-lang="he">
 <div class="topbar"><div class="topbar-in">
@@ -1640,7 +1669,7 @@ html[data-theme="night"] .bottomnav button.on{background:#221f18}
 <button data-nav="saved"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v16l-5-4-5 4z"/></svg></span><span data-he="שמורים" data-en="Saved">Saved</span></button>
 <button data-nav="more"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span><span data-he="עוד" data-en="More">More</span></button>
 </div></nav>
-<div class="foot"><div class="foot-lang" role="group" aria-label="Language / שפה"><button data-footlang="he">עברית</button><button data-footlang="en">English</button><button data-footlang="both" data-he="שניהם" data-en="Both">שניהם</button></div><div class="foot-txt">Texts via Sefaria · Not affiliated · v8.13</div></div>
+<div class="foot"><div class="foot-lang" role="group" aria-label="Language / שפה"><button data-footlang="he">עברית</button><button data-footlang="en">English</button><button data-footlang="both" data-he="שניהם" data-en="Both">שניהם</button></div><div class="foot-txt">Texts via Sefaria · Not affiliated · v8.14</div></div>
 </main>
 <script src="allowlist.js?v=8.10"></script>
 <script>
@@ -2702,10 +2731,10 @@ window.addEventListener("hashchange",route);
 /* v3 helpers */
 function toast(msg){const t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,1800)}
 function scrollToId(id){const el=$(id);if(el&&!el.hidden)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),40);else if(id==="savedBlock")toast("Nothing saved yet. Press Save while reading.");else if(id==="todayBlock")toast("Today is loading")}
-function saveRecent(q){q=String(q||"").trim();if(!q)return;let r=(readStore("ks_recent")||[]).filter(x=>norm(x)!==norm(q));r.unshift(q);store("ks_recent",r.slice(0,6));renderRecent()}
+function saveRecent(q){q=String(q||"").trim();if(!q)return;let r=(readStore("ks_recent")||[]).filter(x=>norm(x)!==norm(q));r.unshift(q);store("ks_recent",r.slice(0,5));renderRecent()}
 function renderRecent(){
- const r=readStore("ks_recent")||[];
- $("recentRow").innerHTML=r.length?("<span style='color:var(--muted);font-size:12px;font-weight:700;align-self:center'>"+(uiLang()==="he"?"אחרונים":"Recent")+"</span>"+r.map(x=>"<button type='button' class='chip' data-recent='"+esc(x)+"'>"+esc(x)+"</button>").join("")):"";
+ const seen=new Set();const r=(readStore("ks_recent")||[]).filter(x=>{const k=norm(x);if(!k||seen.has(k))return false;seen.add(k);return true}).slice(0,5);
+ $("recentRow").innerHTML=r.length?("<span class='recent-lab'>"+(uiLang()==="he"?"אחרונים":"Recent")+"</span>"+r.map(x=>"<button type='button' class='chip' title='"+esc(x)+"' data-recent='"+esc(x)+"'>"+esc(x)+"</button>").join("")):"";
  $("recentRow").querySelectorAll("[data-recent]").forEach(b=>b.onclick=()=>{$("q").value=b.dataset.recent;const ref=parseRefQuery(b.dataset.recent);if(ref&&approvedRef(ref))openRef(ref);else doSearch(b.dataset.recent)});
 }
 function hideSuggest(){$("suggest").hidden=true;$("suggest").innerHTML=""}

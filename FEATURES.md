@@ -182,3 +182,42 @@ Metsudah English is provisional, pending Mendel approval.
 - Live checked: home, library, today, saved, more, plans, topics, backup, settings, help, download, history, authors, reader, contents, search, full-text, translation selector, commentary, note, save, night. Mock-API browser test 45 checks.
 - Fixed: No English now hides English even if API returns it; service-worker guard for webviews without SW; Reggio/Linear held; classic commentaries approved (5,730 total).
 - APK v6 hosted, WhatsApp card live, GitHub pushed.
+
+## Done in v7 (Mendel Dec 16 evening: dark and white as night/day, direction 3 too babyish)
+- Day look = direction 2 light minimal premium: white, black, lots of air,
+  left-aligned "What do you want to learn?", gray pill search, Today as clean
+  rows with check circles, big black Continue button, Library as plain chips.
+- Night look = direction 1 dark classy: black, warm white, one amber accent.
+  No direction-3 category colors anywhere.
+- Applied to all screens: home, library, today, saved, more, reader,
+  commentary sheet, contents, search, authors, topics, plans, settings,
+  help, download, backup. Few words, clear buttons, organized text:
+  Hebrew first, English under it on phone, translation selector at top of
+  reader (Hebrew text + English translation, approved only, remembered).
+- Mendel decision Dec 16, 2026: Steinsaltz in (incl. William Davidson
+  Talmud English), Koren in (translations and siddurim/machzorim), Lord
+  Jonathan Sacks in (all his works on Sefaria). "Don't cancel out everyone."
+  Still out: Reform, Conservative, Hadar, JPS old and new. Still held:
+  Zohar/Kabbalah, Shadal, Reggio, Rav Kook Shabbat HaAretz, Machzor
+  Yom Ha'atzmaut, Flames of Faith, Sha'arei Torat guides, Modern Responsa,
+  non-Koren Linear editions.
+- Re-audit against live Sefaria index Dec 16, 2026: 5,933 approved of
+  6,677 titles (was 5,730). Steinsaltz 163 titles, Sacks 37, Koren 3
+  siddur/machzor titles, plus Koren/Steinsaltz/Sacks English versions in
+  the translation selector. Suspicious-title scan: zero JPS, Reform,
+  Conservative, Hadar, Etz Hayim, Mishkan, Zohar, Kabbalah, Shadal, Reggio.
+- English approved now: Metsudah, Steinsaltz/William Davidson, Koren,
+  Jonathan Sacks. Selector order Metsudah, Steinsaltz, Koren, Sacks.
+- WhatsApp card, icons, manifest, filter popup redone black/white/amber.
+  APK v7 (7.0), same package and signing key, hosted /dl/kosher-sefaria.apk.
+  Filter v7.0 zip in repo, not sent to Mendel.
+- Tested mock-API headless browser 30/30: home, Today done, suggestions,
+  reader Hebrew/English, selector (Metsudah/Steinsaltz/Koren, no JPS),
+  commentary Rashi no Zohar, save, tools, contents drawer, night, library,
+  more/settings/help/download/backup/plans/topics/authors/history/saved,
+  browse, full-text no blocked leakage. Screenshots day+night inspected;
+  critical-eye fixes: Today rows not cards, done check circle, Library
+  chips not tall, headings not under top bar, selector above text.
+- Still open for Mendel: Zohar/Kabbalah, Shadal/Reggio and other held
+  items above, final name/domain, GitHub Pages one-step enablement,
+  phone feel check.

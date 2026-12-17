@@ -957,11 +957,89 @@ html[data-theme="night"] .seg .num{color:var(--accent);background:#1d1e21}
 .switch{width:52px!important;height:32px!important;flex:none}
 .switch:after{width:24px!important;height:24px!important}
 .switch.on:after{left:3px!important;transform:translateX(20px)!important}
+
+/* v8 Mendel: ONE language, nicer, no duplication, no clutter */
+.wrap{max-width:760px;padding:22px 20px 112px}
+.hero{padding:26px 0 2px}
+.home-h{font-size:clamp(29px,6vw,38px);line-height:1.08;font-weight:820;letter-spacing:-.03em}
+.searchrow{margin-top:18px;background:var(--paper2);border-radius:999px;padding:4px 4px 4px 16px}
+.searchrow input{font-size:16px;padding:12px 4px}
+.go{padding:11px 22px}
+.hint{margin-top:11px;font-size:13.5px}
+section.block{margin-top:36px}
+.block-head{margin-bottom:2px}
+.block-head h2{font-size:12px;letter-spacing:.16em}
+.block-head h2.he-head{font-size:19px;letter-spacing:0;text-transform:none;font-weight:800}
+.today-nav button{width:32px;height:32px;border-width:1px}
+#todayDate{font-size:13px}
+#todayGrid .today-card{padding:17px 2px 17px 56px}
+.today-card .k{font-size:10.5px;letter-spacing:.14em;margin-bottom:4px}
+.today-card .k.he-k{font-size:13px;letter-spacing:0;text-transform:none}
+.today-card .t{font-size:19px;font-weight:760;line-height:1.3}
+.today-card .t.he-t{direction:rtl;text-align:left;font-size:21px}
+.today-card .s{font-size:13px;margin-top:3px}
+.donebtn{width:38px;height:38px;min-height:38px}
+.streak{font-size:12.5px}
+#cats{gap:8px}
+.catcard{padding:10px 16px;min-height:44px}
+.catcard .t{font-size:16px}
+.catcard .t.he-t{direction:rtl;font-size:18px}
+.catcard .s{font-size:12px}
+.rowitem{padding:15px 2px;min-height:56px;gap:12px}
+.rowitem .main{flex:1;min-width:0}
+.rowitem .t{font-size:17px;font-weight:700;display:block;line-height:1.35}
+.rowitem .t.he-t{direction:rtl;text-align:left;font-size:19px}
+.rowitem .s{display:block;font-size:13px;margin-top:2px}
+.rowitem .h,.rowitem .leader,.card .h,.card .leader{display:none!important}
+.continue-card{padding:19px 22px}
+.continue-card .t{font-size:18px}
+.continue-card .t.he-t{direction:rtl;text-align:left}
+.toolbar{gap:8px}
+.pill{padding:8px 16px;font-size:14.5px;min-height:40px}
+.viewhead{padding:18px 0 2px}
+.viewhead .h,.viewhead h2{font-size:clamp(26px,5.5vw,34px);line-height:1.2}
+.viewhead .subtitle{font-size:14px;margin-top:4px}
+.controls{margin:14px 0 0;gap:8px}
+.segctl{padding:3px}
+.segctl button{padding:8px 15px;font-size:14.5px;min-height:38px}
+.aa-btn{padding:8px 15px;font-size:15px;min-height:40px}
+.transrow{margin:10px 0 0}
+.transrow select{padding:8px 12px;font-size:14px;min-height:40px}
+.tap-hint{font-size:12.5px;margin:12px 0 0}
+.seg{padding:17px 6px}
+.seg .heb{font-size:calc(22px*var(--fs));line-height:1.9}
+.seg .num{background:transparent;min-width:22px;height:auto;margin-top:9px;font-size:12px}
+#keepReading{padding:15px;font-size:15.5px;border-radius:14px}
+.prevnext button{padding:14px;font-size:15px}
+.comm-row .nm.he{text-align:right}
+.setrow{gap:14px}
+.setrow .segctl button{padding:8px 13px}
+@media(max-width:700px){.wrap{padding:16px 18px 108px}.hero{padding-top:16px}#todayGrid .today-card{padding:15px 2px 15px 52px}}
+
+/* v8 hebrew alignment: hebrew reads right, english reads left */
+body[data-lang="he"] .hint,body[data-lang="both"] .hint{direction:rtl;text-align:right}
+.today-card .k.he-k,.today-card .t.he-t{direction:rtl;text-align:right;display:block}
+body[data-lang="he"] .today-card .s,body[data-lang="both"] .today-card .s{direction:rtl;text-align:right}
+.rowitem .t.he-t{direction:rtl;text-align:right}
+.catcard .t.he-t{direction:rtl}
+.continue-card .t.he-t{direction:rtl;text-align:right}
+#todayGrid .today-card .openbtn{width:100%}
+
+.today-title{display:block}
+body[data-lang="he"] .today-card .openbtn,body[data-lang="both"] .today-card .openbtn{text-align:right}
+.catcard{display:inline-flex;align-items:baseline;gap:8px}
+.catcard .n{margin-inline-start:2px}
+.modehead h1{font-size:34px}
+
+body[data-lang="he"] #cats,body[data-lang="both"] #cats{direction:rtl}
+body[data-lang="he"] .catcard,body[data-lang="both"] .catcard{direction:rtl}
+body[data-lang="he"] .section-head,body[data-lang="both"] .section-head{direction:rtl}
+body[data-lang="he"] .section-head .today-date,body[data-lang="both"] .section-head .today-date{direction:ltr}
 </style>
 </head>
 <body data-lang="he">
 <div class="topbar"><div class="topbar-in">
- <button class="brand" id="brandBtn" aria-label="Seforim home"><span class="logo he" aria-hidden="true">ס</span><span class="brandtxt">Seforim<small>Kosher Sefaria · only kosher seforim</small></span></button>
+ <button class="brand" id="brandBtn" aria-label="Seforim home"><span class="logo he" aria-hidden="true">ס</span><span class="brandtxt">Seforim<small>Kosher Sefaria</small></span></button>
  <nav class="desknav" aria-label="Main">
   <button data-nav="home"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg></span>Home</button><button data-nav="library"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4v16M10 4v16M15 5l4 14"/></svg></span>Library</button><button data-nav="today"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg></span>Today</button><button data-nav="saved"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v16l-5-4-5 4z"/></svg></span>Saved</button><button data-nav="more"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span>More</button>
  </nav>
@@ -980,26 +1058,26 @@ html[data-theme="night"] .seg .num{color:var(--accent);background:#1d1e21}
     <input id="q" placeholder="Search sefer, place, or words" aria-label="Search approved seforim" autocomplete="off">
     <button type="button" id="clearQ" aria-label="Clear search" hidden>×</button><button class="go" type="submit">Search</button>
    </div>
-   <div class="hint"><button type="button" data-ex="Bereshis 1:1">Bereshis 1:1</button> · <button type="button" data-ex="Brachos 2a">Brachos 2a</button> · <button type="button" data-ex="Tanya">Tanya</button> · <button type="button" data-ex="תהילים">תהילים</button></div>
+   <div class="hint" id="hintRow"></div>
   <div id="suggest" hidden role="listbox" aria-label="Search suggestions"></div>
    <div id="recentRow"></div>
   </form>
  </div>
  <div id="searchResults"></div>
  <section class="block" id="continueBlock" hidden>
-  <div class="block-head"><h2><span class="he">המשך</span> Continue</h2></div>
+  <div class="block-head"><h2 data-he="המשך" data-en="Continue">Continue</h2></div>
   <div id="continueBox"></div>
  </section>
  <section class="block" id="todayBlock" hidden>
-  <div class="block-head"><h2><span class="he">היום</span> Today</h2><span class="today-nav"><button id="todayPrev" aria-label="Previous day">‹</button><span id="todayDate"></span><button id="todayNext" aria-label="Next day">›</button></span></div>
+  <div class="block-head"><h2 data-he="היום" data-en="Today">Today</h2><span class="today-nav"><button id="todayPrev" aria-label="Previous day">‹</button><span id="todayDate"></span><button id="todayNext" aria-label="Next day">›</button></span></div>
   <div class="grid" id="todayGrid"></div><div class="streak" id="todayStreak"></div>
  </section>
  <section class="block" id="libraryBlock">
-  <div class="block-head"><h2><span class="he">ספרייה</span> Library</h2><span><button class="lib-random" id="randomBtn">Random sefer</button> <span id="libCount"></span></span></div>
+  <div class="block-head"><h2 data-he="ספרייה" data-en="Library">Library</h2><span><button class="lib-random" id="randomBtn">Random sefer</button> <span id="libCount"></span></span></div>
   <div class="grid3" id="cats"></div>
  </section>
  <section class="block" id="savedBlock" hidden>
-  <div class="block-head"><h2><span class="he">שמורים</span> Saved</h2></div>
+  <div class="block-head"><h2 data-he="שמורים" data-en="Saved">Saved</h2></div>
   <div class="rows" id="savedRows"></div>
  </section>
  
@@ -1057,7 +1135,7 @@ html[data-theme="night"] .seg .num{color:var(--accent);background:#1d1e21}
 <button data-nav="saved"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v16l-5-4-5 4z"/></svg></span>Saved</button>
 <button data-nav="more"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span>More</button>
 </div></nav>
-<div class="foot">Only kosher seforim · Text from Sefaria, shown live · v7.1</div>
+<div class="foot">Only kosher seforim · Text from Sefaria · v8</div>
 </main>
 <script src="allowlist.js"></script>
 <script>
@@ -1162,15 +1240,15 @@ async function refreshIndex(){
 function setIndex(items){
  INDEX=items;BYTITLE={};
  INDEX.forEach(x=>BYTITLE[x.title]=x);
- $("libCount").textContent=INDEX.length.toLocaleString()+" approved seforim";
+ $("libCount").textContent=INDEX.length.toLocaleString()+(uiLang()==="he"?" ספרים":" seforim");
  renderCats();renderStart();
 }
 function cardHTML(x,kicker,sub){
+ const nm=nameOf(x);
  return "<button class='card' data-open-title='"+esc(x.title)+"'>"
   +(kicker?"<div class='k'>"+esc(kicker)+"</div>":"")
-  +(x.heTitle?"<div class='h he'>"+esc(x.heTitle)+"</div>":"")
-  +"<div class='t'>"+esc(x.title)+"</div>"
-  +"<div class='s'>"+esc(sub||x.cats.slice(0,2).join(" · "))+"</div></button>";
+  +"<div class='t"+heCls(nm)+"'>"+esc(nm)+"</div>"
+  +"<div class='s'>"+esc(sub||x.cats.slice(0,2).map(catLabel).join(" · "))+"</div></button>";
 }
 function bindCards(el){
  el.querySelectorAll("[data-open-title]").forEach(b=>b.onclick=()=>openContents(b.dataset.openTitle));
@@ -1179,7 +1257,8 @@ function bindCards(el){
 function renderCats(){
  $("cats").innerHTML=CATS.map((c,i)=>{
   const n=INDEX.filter(c[2]).length;
-  return "<button class='card catcard' data-cat='"+i+"'><span class='h he'>"+c[1]+"</span><span class='leader'></span><span class='t'>"+c[0]+"</span><span class='s'>"+n+"</span></button>";
+  const nm=uiLang()==="he"?c[1]:c[0];
+  return "<button class='card catcard' data-cat='"+i+"'><span class='t"+heCls(nm)+"'>"+nm+"</span><span class='s'>"+n.toLocaleString()+"</span></button>";
  }).join("");
  $("cats").querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>openBrowse(+b.dataset.cat));
 }
@@ -1189,7 +1268,8 @@ function renderContinue(){
  if(!c||!c.ref||!approvedRef(c.ref)){$("continueBlock").hidden=true;return}
  $("continueBlock").hidden=false;
  
- $("continueBox").innerHTML="<button class='card continue-card' data-open-ref='"+esc(c.ref)+"'>"+(c.heRef?"<span class='h he'>"+esc(c.heRef)+"</span>":"")+"<span class='leader'></span><span class='t'>"+esc(c.ref)+"</span><span class='s'>"+(c.seg!=null?"line "+(c.seg+1):"")+"</span></button>";
+ const nm=refLabel(c.ref,c.heRef);
+ $("continueBox").innerHTML="<button class='card continue-card' data-open-ref='"+esc(c.ref)+"'><span class='t"+heCls(nm)+"'>"+esc(nm)+"</span></button>";
  bindCards($("continueBox"));
 }
 function savedTags(){return readStore("ks_saved_tags")||{}}
@@ -1198,16 +1278,16 @@ function renderSaved(){
  const items=s.filter(r=>approvedRef(r));
  const tags=savedTags();
  $("savedBlock").hidden=!items.length;
- $("savedRows").innerHTML=items.slice(0,8).map(r=>{const t=titleFromRef(r);return rowHTML({title:r,heTitle:t&&BYTITLE[t]?BYTITLE[t].heTitle:"",cats:(tags[r]||[])},r)}).join("")
+ $("savedRows").innerHTML=items.slice(0,8).map(r=>{const t=titleFromRef(r);const he=t&&BYTITLE[t]?BYTITLE[t].heTitle:"";const suffix=t?r.slice(t.length):"";return rowHTML({title:r,heTitle:he,refLabel:uiLang()==="he"&&he?he+suffix:r,cats:(tags[r]||[])},r)}).join("")
   +(items.length>8?"<button class='rowitem' id='savedAllBtn'><span class='main'><span class='t'>All saved ("+items.length+")</span></span><span class='chev'>›</span></button>":"");
  bindCards($("savedRows"));
  const ab=$("savedAllBtn");if(ab)ab.onclick=()=>location.hash="#/savedpage";
 }
 function rowHTML(x,ref){
  const attr=ref?"data-open-ref='"+esc(ref)+"'":"data-open-title='"+esc(x.title)+"'";
+ const nm=x.refLabel||nameOf(x);
  return "<button class='rowitem' "+attr+">"
-  +(x.heTitle?"<span class='h he'>"+esc(x.heTitle)+"</span>":"<span class='h he'></span>")
-  +"<span class='leader'></span><span class='main'><span class='t'>"+esc(x.title)+"</span>"
+  +"<span class='main'><span class='t"+heCls(nm)+"'>"+esc(nm)+"</span>"
   +(x.cats&&x.cats.length?"<span class='s'>"+esc(x.cats.join(" · "))+"</span>":"")+"</span></button>";
 }
 async function loadToday(){
@@ -1224,6 +1304,7 @@ async function loadToday(){
 }
 function todayKey(x){return x.title.en+"|"+x.ref}
 function renderTodayItems(items){
+  lastTodayItems=items;
   $("todayBlock").hidden=false;
   $("todayDate").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
   const day=new Date().toISOString().slice(0,10);
@@ -1231,10 +1312,13 @@ function renderTodayItems(items){
   $("todayGrid").innerHTML=items.map(x=>{
    const ref=x.title.en==="Parashat Hashavua"?x.ref.split("-")[0]:x.ref;
    const k=todayKey(x),isDone=done.has(k);
-   return "<div class='card today-card"+(isDone?" isdone":"")+"'><button class='openbtn' data-open-ref='"+esc(ref)+"'><div class='k'>"+(x.title.he?"<span class='he'>"+esc(x.title.he)+"</span> · ":"")+esc(x.title.en)+"</div>"
-    +"<div class='today-title'>"+(x.displayValue.he?"<span class='h he'>"+esc(x.displayValue.he)+"</span>":"")
-    +"<span class='t'>"+esc(x.displayValue.en||x.ref)+"</span></div>"
-    +"<div class='s'>"+esc(x.ref)+"</div></button>"
+   const he=uiLang()==="he";
+   const kick=he?(x.title.he||x.title.en):x.title.en;
+   const nm=he?(x.displayValue.he||x.displayValue.en||x.ref):(x.displayValue.en||x.ref);
+   const sub=he?(x.heRef||""):(x.ref||"");
+   return "<div class='card today-card"+(isDone?" isdone":"")+"'><button class='openbtn' data-open-ref='"+esc(ref)+"'><div class='k"+(he?" he-k":"")+"'>"+esc(kick)+"</div>"
+    +"<div class='today-title'><span class='t"+heCls(nm)+"'>"+esc(nm)+"</span></div>"
+    +(sub&&sub!==nm?"<div class='s'>"+esc(sub)+"</div>":"")+"</button>"
     +"<button class='donebtn"+(isDone?" done":"")+"' data-done='"+esc(k)+"' aria-label='Mark done' title='Mark done'>"+(isDone?"Done ✓":"Done")+"</button></div>";
   }).join("");
   bindCards($("todayGrid"));
@@ -1256,10 +1340,7 @@ function renderStreak(doneCount,total){
  while((all[d.toISOString().slice(0,10)]||[]).length){streak++;d.setDate(d.getDate()-1)}
  const totalDone=Object.values(all).reduce((a,v)=>a+(v?v.length:0),0);
  const el=$("todayStreak");if(!el)return;
- el.innerHTML="<b>"+doneCount+" of "+total+" done today</b>"
-  +(streak>1?" · "+streak+" day streak":"")
-  +(totalDone?" · "+totalDone+" finished in all":"")
-  +" · press Done when finished";
+ el.innerHTML="<b>"+doneCount+" / "+total+"</b>"+(streak>1?" · "+streak+" day streak":"");
 }
 function parseRefQuery(q){
  const raw=q.trim().replace(/_/g," ");
@@ -1321,7 +1402,8 @@ function doSearch(q){
  const titles=searchTitles(q);
  let html="<section class='block'><div class='block-head'><h2>Results</h2><span>Approved only</span></div>";
  if(ref&&approvedRef(ref)){
-  const rt=titleFromRef(ref);html+="<button class='card continue-card' data-open-ref='"+esc(ref)+"'>"+(rt&&BYTITLE[rt]&&BYTITLE[rt].heTitle?"<span class='h he'>"+esc(BYTITLE[rt].heTitle)+"</span>":"")+"<span class='leader'></span><span class='t'>Open "+esc(ref)+"</span></button>";
+  const rt=titleFromRef(ref);const nm=uiLang()==="he"&&rt&&BYTITLE[rt]&&BYTITLE[rt].heTitle?BYTITLE[rt].heTitle+ref.slice(rt.length):ref;
+  html+="<button class='card continue-card' data-open-ref='"+esc(ref)+"'><span class='t"+heCls(nm)+"'>"+esc(nm)+"</span></button>";
  }
  if(titles.length)html+="<div class='rows' style='margin-top:12px'>"+titles.map(x=>rowHTML(x)).join("")+"</div>";
  if(!ref&&!titles.length)html+="<div class='msg'>No approved sefer found.<div class='sub'>Try a name like Tanya, Brachos, or Bereshis 1.</div></div>";
@@ -1349,13 +1431,14 @@ function browseLevelItems(){return INDEX.filter(x=>browsePath.every((p,i)=>x.cat
 function renderBrowse(){
  const items=browseLevelItems(),q=norm($("browseQ").value);
  const last=browsePath[browsePath.length-1];
- $("browseTitle").textContent=catName(last)+" · "+items.length.toLocaleString()+" approved"+(browsePath.length===1?" incl. mefarshim":"");
- $("browseHe").textContent=CAT_HE[last]||"";
- $("browseCrumbs").innerHTML=browsePath.map((p,i)=>"<button data-crumb='"+i+"'>"+esc(catName(p))+"</button>"+(i<browsePath.length-1?"<span>›</span>":"")).join("");
+ $("browseTitle").textContent=items.length.toLocaleString()+(uiLang()==="he"?" ספרים":" seforim");
+ $("browseHe").textContent=catLabel(last);
+ $("browseHe").style.direction=uiLang()==="he"?"rtl":"ltr";$("browseHe").style.textAlign=uiLang()==="he"?"right":"left";
+ $("browseCrumbs").innerHTML=browsePath.map((p,i)=>"<button data-crumb='"+i+"'>"+esc(catLabel(p))+"</button>"+(i<browsePath.length-1?"<span>›</span>":"")).join("");
  $("browseCrumbs").querySelectorAll("[data-crumb]").forEach(b=>b.onclick=()=>{browsePath=browsePath.slice(0,+b.dataset.crumb+1);browseShown=60;$("browseQ").value="";renderBrowse();window.scrollTo(0,0)});
  if(q){
   const found=items.filter(x=>norm(x.title+" "+x.heTitle).includes(q));
-  $("browseRows").innerHTML=found.length?found.slice(0,browseShown).map(x=>rowHTML({...x,cats:[x.cats.slice(1).map(catName).join(" › ")].filter(Boolean)})).join("")
+  $("browseRows").innerHTML=found.length?found.slice(0,browseShown).map(x=>rowHTML({...x,cats:[x.cats.slice(1).map(catLabel).join(" › ")].filter(Boolean)})).join("")
    :"<div class='msg'>Nothing here.<div class='sub'>Try another word.</div></div>";
   bindCards($("browseRows"));
   $("browseMore").hidden=found.length<=browseShown;
@@ -1365,11 +1448,10 @@ function renderBrowse(){
  const depth=browsePath.length,subs={},direct=[];
  items.forEach(x=>{if(x.cats.length>depth){const k=x.cats[depth];subs[k]=(subs[k]||0)+1}else direct.push(x)});
  const subNames=Object.keys(subs).sort((a,b)=>catRank(a)-catRank(b)||a.localeCompare(b));
- let html=subNames.map(k=>"<button class='rowitem subrow' data-subcat='"+esc(k)+"'>"
-   +(CAT_HE[k]?"<span class='h he'>"+esc(CAT_HE[k])+"</span>":"<span class='h he'></span>")
-   +"<span class='leader'></span><span class='main'><span class='t'>"+esc(catName(k))+"</span>"
-   +"<span class='s'>"+subs[k].toLocaleString()+" seforim</span></span><span class='chev'>›</span></button>").join("");
- if(direct.length&&subNames.length)html+="<div class='mef-head'>Seforim</div>";
+ let html=subNames.map(k=>{const nm=catLabel(k);return "<button class='rowitem subrow' data-subcat='"+esc(k)+"'>"
+   +"<span class='main'><span class='t"+heCls(nm)+"'>"+esc(nm)+"</span>"
+   +"<span class='s'>"+subs[k].toLocaleString()+(uiLang()==="he"?" ספרים":" seforim")+"</span></span></button>"}).join("");
+ if(direct.length&&subNames.length)html+="<div class='mef-head'>"+(uiLang()==="he"?"ספרים":"Seforim")+"</div>";
  html+=direct.slice(0,browseShown).map(x=>{const m=mefarshimOf(x.title).length;return rowHTML({...x,cats:m?[m+" mefarshim"]:[]})}).join("");
  $("browseRows").innerHTML=html||"<div class='msg'>Nothing here.</div>";
  $("browseRows").querySelectorAll("[data-subcat]").forEach(b=>b.onclick=()=>{browsePath.push(b.dataset.subcat);browseShown=60;renderBrowse();window.scrollTo(0,0)});
@@ -1420,16 +1502,18 @@ function contentsHTML(title,node,path){
    return "<div class='seclabel'>"+esc(label)+"</div><div class='secgrid'>"
     +labels.map(l=>"<button class='secbtn' data-open-ref='"+esc(base+" "+l)+"'>"+esc(l)+"</button>").join("")+"</div>";
   }
-  return "<button class='rowitem' data-open-ref='"+esc(base)+"'><span class='h he'></span><span class='leader'></span><span class='main'><span class='t'>Open</span></span></button>";
+  return "<button class='rowitem' data-open-ref='"+esc(base)+"'><span class='main'><span class='t'>Open</span></span></button>";
  }
  return (node.nodes||[]).map(child=>{
   const en=nodeTitle(child,"en"),he=nodeTitle(child,"he");
   const childPath=en&&child.key!=="default"?[...path,en]:path;
   if(child.nodeType==="JaggedArrayNode"&&child.depth<2){
    const base=title+(childPath.length?", "+childPath.join(", "):"");
-   return "<button class='rowitem' data-open-ref='"+esc(base)+"'>"+(he?"<span class='h he'>"+esc(he)+"</span>":"<span class='h he'></span>")+"<span class='leader'></span><span class='main'><span class='t'>"+esc(en||title)+"</span></span></button>";
+   const nm=uiLang()==="he"?(he||en||title):(en||title);
+   return "<button class='rowitem' data-open-ref='"+esc(base)+"'><span class='main'><span class='t"+heCls(nm)+"'>"+esc(nm)+"</span></span></button>";
   }
-  return "<details class='toc'><summary>"+(he?"<span class='h he'>"+esc(he)+"</span>":"")+"<span class='leader'></span><span>"+esc(en||title)+"</span></summary><div class='inside'>"
+  const nm2=uiLang()==="he"?(he||en||title):(en||title);
+  return "<details class='toc'><summary><span class='"+(heCls(nm2)?"he":"")+"'>"+esc(nm2)+"</span></summary><div class='inside'>"
    +contentsHTML(title,child,childPath)+"</div></details>";
  }).join("");
 }
@@ -1437,7 +1521,8 @@ let contentsFirstRef=null;
 async function openContents(title){
  const x=BYTITLE[title];if(!x)return;
  curTitle=title;contentsFirstRef=null;
- $("contentsTitle").textContent=title;$("contentsHe").textContent=x.heTitle||"";
+ $("contentsTitle").textContent="";$("contentsHe").textContent=nameOf(x);
+ $("contentsHe").style.direction=uiLang()==="he"?"rtl":"ltr";$("contentsHe").style.textAlign=uiLang()==="he"?"right":"left";
  $("contentsBody").innerHTML="<div class='skel'></div><div class='skel'></div>";
  show("contentsView");
  location.hash="#/contents/"+encodeURIComponent(title);
@@ -1456,7 +1541,7 @@ async function openContents(title){
   const about=x.desc?"<div class='note'>"+esc(x.desc)+"</div>":"";
   const mef=mefarshimOf(title);
   $("contentsBody").innerHTML=about+contentsHTML(title,schema,[])
-   +(mef.length?"<div class='mef-head'><span class='he'>מפרשים</span>Mefarshim ("+mef.length+")</div><div class='rows'>"+mef.map(x=>rowHTML({...x,cats:[]})).join("")+"</div>":"");
+   +(mef.length?"<div class='mef-head'>"+(uiLang()==="he"?"מפרשים":"Mefarshim")+" ("+mef.length+")</div><div class='rows'>"+mef.map(x=>rowHTML({...x,cats:[]})).join("")+"</div>":"");
   bindCards($("contentsBody"));
  }catch(e){
   contentsFirstRef=title+" 1";
@@ -1464,7 +1549,39 @@ async function openContents(title){
  }
 }
 let curData=null,curSegIndex=null,curLinks=[],settings=readStore("ks_settings")||{lang:"he",fs:1,theme:"day",themeMode:"day",layout:"side",nikud:true};
-if(!settings.langChosen&&settings.lang==="both")settings.lang="he"; /* v7.1: Both only if chosen */
+if(!settings.v8Migrated){if(settings.lang==="both"){settings.lang="he";settings.langChosen=false}settings.v8Migrated=true} /* v8: saved Both -> Hebrew once */
+let lastTodayItems=null;
+function uiLang(){return settings.lang==="en"?"en":"he"}
+function nameOf(x){if(!x)return"";return uiLang()==="he"?(x.heTitle||x.title||""):(x.title||x.heTitle||"")}
+function heCls(txt){return /[\u05d0-\u05ea]/.test(txt||"")?" he-t":""}
+function catLabel(c){return uiLang()==="he"?(CAT_HE[c]||catName(c)):catName(c)}
+function refLabel(ref,heRef){return uiLang()==="he"?(heRef||ref||""):(ref||heRef||"")}
+function renderHint(){
+ const h=$("hintRow");if(!h)return;
+ const items=uiLang()==="he"?[["בראשית א׳","Bereshis 1:1"],["ברכות ב׳","Brachos 2a"],["תניא","Tanya"],["תהילים","תהילים"]]:[["Bereshis 1:1","Bereshis 1:1"],["Brachos 2a","Brachos 2a"],["Tanya","Tanya"],["Tehillim","תהילים"]];
+ h.innerHTML=items.map(x=>"<button type='button' data-ex='"+esc(x[1])+"'>"+esc(x[0])+"</button>").join(" · ");
+ h.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{$("q").value=b.dataset.ex;$("searchForm").requestSubmit()});
+}
+function renderHeads(){
+ document.querySelectorAll("[data-he][data-en]").forEach(el=>{const he=uiLang()==="he";el.textContent=he?el.dataset.he:el.dataset.en;el.classList.toggle("he-head",he)});
+ renderHint();
+ const lc=$("libCount");if(lc&&INDEX.length)lc.textContent=INDEX.length.toLocaleString()+(uiLang()==="he"?" ספרים":" seforim");
+}
+function rerenderLang(){
+ renderHeads();
+ if(INDEX.length){renderCats();renderContinue();renderSaved()}
+ if(lastTodayItems)renderTodayItems(lastTodayItems);
+ if(curRef&&readerSections.length){updateReaderTitle();updatePrevNext();updateKeepReading();renderText(true)}
+}
+function updateReaderTitle(){
+ const sec=readerSections[readerSections.length-1];
+ const ref=sec?sec.ref:curRef,heRef=sec?sec.heRef:"";
+ const main=refLabel(ref,heRef);
+ $("heTitle").textContent=main;
+ $("heTitle").style.direction=/[\u05d0-\u05ea]/.test(main)?"rtl":"ltr";
+ $("heTitle").style.textAlign=/[\u05d0-\u05ea]/.test(main)?"right":"left";
+ $("refTitle").textContent="";
+}
 function applySettings(){
  document.body.dataset.lang=settings.lang;
  document.body.dataset.layout=settings.layout;
@@ -1475,6 +1592,7 @@ function applySettings(){
  $("themeBtn").textContent=settings.theme==="night"?"Day":"Night";
  $("langCtl").querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===settings.lang));
  store("ks_settings",settings);
+ if(window.__v8ready)rerenderLang();
 }
 function shortVersion(t){if(/Metsudah/i.test(t))return 'Metsudah';if(/Steinsaltz|William Davidson/i.test(t))return 'Steinsaltz';if(/Koren/i.test(t))return 'Koren';if(/Sacks/i.test(t))return 'Sacks';return t}
 function stripTaamim(t){return String(t||'').replace(/[\u0591-\u05AF]/g,'')}
@@ -1487,7 +1605,7 @@ function stripNikud(html){
 function segRefsForSection(data,ref,n){
  const sec=data.sectionRef||ref;
  const m=String(ref).match(/:(\d+)(?:-|$)/);
- const base=(m&&data.ref&&data.ref.includes("-"))?parseInt(m[1],10):1;
+ const base=m?parseInt(m[1],10):1;
  return Array.from({length:n},(_,i)=>sec+":"+(base+i));
 }
 let readerSections=[],appending=false,appendCount=0;
@@ -1546,12 +1664,12 @@ async function openRef(ref,opts){
   $("textSheet").innerHTML="<div class='msg'>This sefer is not in the approved kosher list.<div class='sub'>It is hidden here and in the filter.</div></div>";
   curNext=curPrev=null;updatePrevNext();return;
  }
- $("refTitle").textContent=ref;$("heTitle").textContent=BYTITLE[title].heTitle||"";
+ $("heTitle").textContent=uiLang()==="he"?(BYTITLE[title].heTitle||ref):ref;$("refTitle").textContent="";
  try{
   const d=await fetchText(ref,title,opts.heVersion);
   curData=d;curRef=d.ref||ref;curNext=d.next;curPrev=d.prev;
   readerSections=[{ref:curRef,heRef:d.heRef||"",data:d}];
-  $("refTitle").textContent=curRef;$("heTitle").textContent=d.heRef||"";
+  updateReaderTitle();
   renderText();
   updatePrevNext();updateSaveBtn();updateKeepReading();noteVersions(d);
   rememberPlace(title,d,curRef);
@@ -1564,15 +1682,17 @@ async function openRef(ref,opts){
   }
  }catch(e){
   const last=readStore("ks_last_text");
-  if(last&&last.ref===ref&&last.data){curData=last.data;curRef=last.data.ref||ref;curNext=last.data.next;curPrev=last.data.prev;readerSections=[{ref:curRef,heRef:last.data.heRef||"",data:last.data}];$("refTitle").textContent=curRef;$("heTitle").textContent=last.data.heRef||"";renderText();updatePrevNext();updateSaveBtn();updateKeepReading();$("versionNote").textContent="Offline. Last read copy on this device. Source: Sefaria";return}
+  if(last&&last.ref===ref&&last.data){curData=last.data;curRef=last.data.ref||ref;curNext=last.data.next;curPrev=last.data.prev;readerSections=[{ref:curRef,heRef:last.data.heRef||"",data:last.data}];updateReaderTitle();renderText();updatePrevNext();updateSaveBtn();updateKeepReading();$("versionNote").textContent="Offline. Last read copy on this device. Source: Sefaria";return}
   $("textSheet").innerHTML="<div class='msg'>Could not load from Sefaria.<div class='sub'>Check connection, then try again.</div><div class='toolbar'><button class='pill primary' id='retryBtn'>Try again</button></div></div>";
   const rb=$("retryBtn");if(rb)rb.onclick=()=>openRef(ref,opts);
   curNext=curPrev=null;updatePrevNext();
  }
 }
+function heNum(n){const ones=["","א","ב","ג","ד","ה","ו","ז","ח","ט"],tens=["","י","כ","ל","מ","נ","ס","ע","פ","צ"];if(n===15)return "ט״ו";if(n===16)return "ט״ז";let out="";if(n>=100){out+="ק";n-=100}out+=tens[Math.floor(n/10)]+ones[n%10];return out.length>1?out.slice(0,-1)+"״"+out.slice(-1):out+"׳"}
+function heRefOf(ref){const t=titleFromRef(ref);if(!t||!BYTITLE[t]||!BYTITLE[t].heTitle)return ref;let suf=ref.slice(t.length);const m=suf.match(/^ (\d+)$/);if(m)suf=" "+heNum(+m[1]);return BYTITLE[t].heTitle+suf}
 function updateKeepReading(){
  const b=$("keepReading");
- if(curNext&&approvedRef(curNext)){b.hidden=false;b.textContent="Keep reading · "+curNext;
+ if(curNext&&approvedRef(curNext)){b.hidden=false;b.textContent="Keep reading · "+refLabel(curNext,heRefOf(curNext));
   const nx=curNext,nt=approvedRef(nx);
   const pre=()=>{if(curNext===nx)fetchText(nx,nt).catch(()=>{})};
   if("requestIdleCallback" in window)requestIdleCallback(pre,{timeout:3500});else setTimeout(pre,1800);
@@ -1584,13 +1704,13 @@ async function appendNext(){
  const nextRef=curNext,title=approvedRef(nextRef);
  if(!title){curNext=null;updateKeepReading();return}
  appending=true;appendCount++;
- const b=$("keepReading");b.textContent="Loading "+nextRef+" ...";
+ const b=$("keepReading");b.textContent="Loading…";
  try{
   const d=await fetchText(nextRef,title);
   curData=d;curRef=d.ref||nextRef;curNext=d.next;curPrev=d.prev;curTitle=title;
   readerSections.push({ref:curRef,heRef:d.heRef||"",data:d});
   if(readerSections.length>12)readerSections=readerSections.slice(-12);
-  $("refTitle").textContent=curRef;$("heTitle").textContent=d.heRef||"";
+  updateReaderTitle();
   try{history.replaceState(null,"","#/ref/"+encodeURIComponent(curRef))}catch(e){}
   renderText(true);
   updatePrevNext();updateSaveBtn();updateKeepReading();noteVersions(d);
@@ -1611,7 +1731,7 @@ function renderText(keepScroll){
   if(en)anyEn=true;
   const heSegs=he?flatten(he.text):[],enSegs=en?flatten(en.text):[];
   const n=Math.max(heSegs.length,enSegs.length);
-  if(si>0)html+="<div class='sec-divider'><span>"+esc(sec.ref)+"</span>"+(sec.heRef?"<span class='h he'>"+esc(sec.heRef)+"</span>":"")+"</div>";
+  if(si>0)html+="<div class='sec-divider'><span class='"+(uiLang()==="he"?"he":"")+"'>"+esc(refLabel(sec.ref,sec.heRef))+"</span></div>";
   if(!n){html+="<div class='msg'>No approved text here.<div class='sub'>Try Contents or Next.</div></div>";return}
   anyText=true;
   const refs=segRefsForSection(sec.data,sec.ref,n);
@@ -1621,7 +1741,7 @@ function renderText(keepScroll){
    if(!settings.nikud)heb=stripNikud(heb);
    const hl=highlights.has(refs[i])?" style='background:var(--accentsoft)'":"";
    html+="<div class='seg' data-seg='"+segIdx+"' tabindex='0' role='button' aria-label='Open connections for "+esc(refs[i])+"'"+hl+">"
-    +"<span class='num'>"+(i+1)+"</span>"
+    +"<span class='num'>"+esc(String(refs[i]).split(":").pop())+"</span>"
     +"<div class='en'>"+(en?clean(enSegs[i]||""):"")+"</div>"
     +"<div class='heb he'>"+heb+"</div></div>";
    curSegRefs.push(refs[i]);segIdx++;
@@ -1644,8 +1764,8 @@ function renderText(keepScroll){
 }
 function updatePrevNext(){
  $("prevBtn").disabled=!curPrev;$("nextBtn").disabled=!curNext;
- $("prevBtn").textContent=curPrev?"‹ "+curPrev:"‹ Previous";
- $("nextBtn").textContent=curNext?curNext+" ›":"Next ›";
+ $("prevBtn").textContent=curPrev?"‹ "+refLabel(curPrev,heRefOf(curPrev)):"‹ Previous";
+ $("nextBtn").textContent=curNext?refLabel(curNext,heRefOf(curNext))+" ›":"Next ›";
 }
 function updateSaveBtn(){
  const s=readStore("ks_saved")||[];
@@ -1657,7 +1777,7 @@ async function selectSegment(i,el){
  el.classList.add("sel");
  let panel=openSheet();
  const segRef=curSegRefs[i]||curRef;
- panel.innerHTML=sheetHead(esc(segRef))+"<div class='comm-chips'>"
+ panel.innerHTML=sheetHead(esc(refLabel(segRef,heRefOf(segRef))))+"<div class='comm-chips'>"
   +"<button class='chip on' data-tab='commentary' id='commTabBtn'>Commentaries</button>"
   +"<button class='chip' data-tab='links'>Related</button>"
   +"<button class='chip' data-tab='tools'>Note</button></div>"
@@ -1719,7 +1839,7 @@ function renderConnTab(tab,segRef){
  const gOrder=["Targum","Rishonim","Acharonim","Modern","Mefarshim"];
  const nameOf=l=>{
   const ct=l.collectiveTitle||{};
-  if(settings.lang==="he")return ct.he||(BYTITLE[l.index_title]||{}).heTitle||ct.en||l.index_title||l.ref;
+  if(uiLang()==="he")return ct.he||(BYTITLE[l.index_title]||{}).heTitle||ct.en||l.index_title||l.ref;
   return ct.en||l.index_title||l.ref;
  };
  body.innerHTML=(uniq.length>8?"<input class='comm-search' id='commSearch' placeholder='Search mefarshim' aria-label='Search mefarshim'>":"")
@@ -1730,7 +1850,7 @@ function renderConnTab(tab,segRef){
   const groups={};shown.forEach(l=>{const g=groupOf(l);(groups[g]=groups[g]||[]).push(l)});
   const gnames=Object.keys(groups).sort((a,b)=>{const ia=gOrder.indexOf(a),ib=gOrder.indexOf(b);return (ia<0?50:ia)-(ib<0?50:ib)||a.localeCompare(b)});
   $("commList").innerHTML=gnames.map(g=>(gnames.length>1?"<div class='comm-group'>"+esc(g)+"</div>":"")
-   +groups[g].map(l=>"<button class='comm-row"+(uniq.indexOf(l)===selectedIdx?" on":"")+"' data-link='"+uniq.indexOf(l)+"'><span class='nm"+(settings.lang==="he"?" he":"")+"'>"+esc(nameOf(l))+"</span>"
+   +groups[g].map(l=>"<button class='comm-row"+(uniq.indexOf(l)===selectedIdx?" on":"")+"' data-link='"+uniq.indexOf(l)+"'><span class='nm"+(uiLang()==="he"?" he":"")+"'>"+esc(nameOf(l))+"</span>"
     +(l._n>1?"<span class='ct'>"+l._n+" parts</span>":"")+"</button>").join("")).join("")
    ||"<div class='note'>Nothing matches.</div>";
   $("commList").querySelectorAll("[data-link]").forEach(b=>b.onclick=()=>{
@@ -1758,7 +1878,7 @@ async function openLinkText(link){
   const he=versions.find(v=>v.language==="he");let en=versions.find(v=>v.language==="en");const _vp=readStore("ks_version_pref_"+curTitle)||{};if(_vp.en==="none")en=null;
   const heSegs=he?flatten(he.text):[],enSegs=en?flatten(en.text):[];
   const ct=link.collectiveTitle||{};
-  const disp=settings.lang==="he"?(ct.he||(BYTITLE[link.index_title]||{}).heTitle||link.index_title):(ct.en||link.index_title);
+  const disp=uiLang()==="he"?(ct.he||(BYTITLE[link.index_title]||{}).heTitle||link.index_title):(ct.en||link.index_title);
   let html="<h3>"+esc(disp||link.ref)+"</h3>";
   const heHTML=(settings.lang!=="en"||!en)?heSegs.map(x=>"<div class='heb he'>"+clean((settings.nikud?1:0)?(settings.taamim?x:stripTaamim(x)):stripNikud(clean(x)))+"</div>").join(""):"";
   const enHTML=(en&&settings.lang!=="he")?"<div class='note'>English: "+esc(en.versionTitle)+"</div>"+enSegs.map(x=>"<div class='en'>"+clean(x)+"</div>").join(""):"";
@@ -1880,7 +2000,7 @@ $("saveBtn").onclick=()=>{
  s.has(curRef)?s.delete(curRef):s.add(curRef);
  store("ks_saved",[...s]);updateSaveBtn();toast(s.has(curRef)?"Saved":"Removed from Saved");
 };
-$("langCtl").querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{settings.lang=b.dataset.lang;settings.langChosen=true;applySettings();renderText()});
+$("langCtl").querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{settings.lang=b.dataset.lang;settings.langChosen=true;applySettings();const tr=$("transRow");if(tr&&tr.innerHTML)tr.hidden=settings.lang==="he";renderText()});
 document.addEventListener("keydown",e=>{
  const tag=(e.target.tagName||"").toLowerCase();
  if(tag==="input"||tag==="textarea"||tag==="select")return;
@@ -1893,6 +2013,8 @@ document.addEventListener("keydown",e=>{
 });
 window.addEventListener("hashchange",route);
 (async()=>{
+ try{const q=new URLSearchParams(location.search);if(q.get("theme"))settings.themeMode=q.get("theme");if(q.get("lang")){settings.lang=q.get("lang");settings.langChosen=true}}catch(e){}
+ window.__v8ready=true;
  applySettings();
  if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener&&matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(settings.themeMode==="auto")applySettings()});
  
@@ -1923,7 +2045,7 @@ function showSuggest(q){
  const ref=parseRefQuery(q),titles=searchTitles(q).slice(0,6);
  let html="";
  if(ref&&approvedRef(ref))html+="<button type='button' data-sug-ref='"+esc(ref)+"'><span class='st'>Open "+esc(ref)+"</span><span class='ss'>exact place</span></button>";
- html+=titles.map(x=>"<button type='button' data-sug-title='"+esc(x.title)+"'>"+(x.heTitle?"<span class='sh he'>"+esc(x.heTitle)+"</span>":"")+"<span class='st'>"+esc(x.title)+"</span><span class='ss'>"+esc(x.cats.slice(0,2).join(" · "))+"</span></button>").join("");
+ html+=titles.map(x=>{const nm=nameOf(x);return "<button type='button' data-sug-title='"+esc(x.title)+"'><span class='st"+(heCls(nm)?" he":"")+"'>"+esc(nm)+"</span><span class='ss'>"+esc(x.cats.slice(0,2).map(catLabel).join(" · "))+"</span></button>"}).join("");
  if(!html)html="<button type='button' data-sug-none='1'><span class='st'>No approved sefer found</span><span class='ss'>Try Tanya, Brachos, Bereshis 1</span></button>";
  box.innerHTML=html;box.hidden=false;
  box.querySelectorAll("[data-sug-ref]").forEach(b=>b.onclick=()=>{hideSuggest();saveRecent(q);openRef(b.dataset.sugRef)});
@@ -1948,14 +2070,14 @@ async function openContentsDrawer(title){
  closeSheet();
  const bd=document.createElement("div");bd.className="sheet-backdrop";bd.id="sheetBackdrop";bd.onclick=closeSheet;document.body.appendChild(bd);
  const dr=document.createElement("div");dr.id="contentsDrawer";dr.className="drawer";dr.setAttribute("role","dialog");dr.setAttribute("aria-label","Contents");
- dr.innerHTML="<button class='sheet-close' aria-label='Close' onclick='closeSheet()'>×</button><h3>"+esc(title)+"</h3><div class='skel'></div><div class='skel'></div>";
+ dr.innerHTML="<button class='sheet-close' aria-label='Close' onclick='closeSheet()'>×</button><h3>"+esc(nameOf(x))+"</h3><div class='skel'></div><div class='skel'></div>";
  document.body.appendChild(dr);document.body.style.overflow="hidden";
  try{
   let schema=readStore("ks_schema_"+title);
   if(!schema){const d=await fetchJSON(API+"/v2/raw/index/"+encodeURIComponent(title));schema=d.schema;store("ks_schema_"+title,schema)}
-  dr.innerHTML="<button class='sheet-close' aria-label='Close' onclick='closeSheet()'>×</button><h3>"+esc(title)+"</h3>"+contentsHTML(title,schema,[]);
+  dr.innerHTML="<button class='sheet-close' aria-label='Close' onclick='closeSheet()'>×</button><h3>"+esc(nameOf(x))+"</h3>"+contentsHTML(title,schema,[]);
   dr.querySelectorAll("[data-open-ref]").forEach(b=>b.onclick=()=>{closeSheet();openRef(b.dataset.openRef)});
- }catch(e){dr.innerHTML="<button class='sheet-close' aria-label='Close' onclick='closeSheet()'>×</button><h3>"+esc(title)+"</h3><div class='msg'>Contents could not load.</div>"}
+ }catch(e){dr.innerHTML="<button class='sheet-close' aria-label='Close' onclick='closeSheet()'>×</button><h3>"+esc(nameOf(x))+"</h3><div class='msg'>Contents could not load.</div>"}
 }
 document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{
  const n=b.dataset.nav;
@@ -1989,9 +2111,10 @@ renderRecent();
 
 /* v4 pages, authors, full-text search */
 function openPage(kicker,title,he,html){
- $("pageKicker").textContent=kicker||"";
- $("pageTitle").textContent=he?(title||""):"";
- $("pageHe").textContent=he||title||"";
+ $("pageKicker").textContent="";
+ $("pageTitle").textContent="";
+ $("pageHe").textContent=uiLang()==="he"?(he||title||""):(title||he||"");
+ $("pageHe").style.direction=uiLang()==="he"&&he?"rtl":"ltr";$("pageHe").style.textAlign=uiLang()==="he"&&he?"right":"left";
  $("pageBody").innerHTML=html;
  show("pageView");
  document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav==="more"));
@@ -2031,7 +2154,7 @@ function openAuthors(){
  const list=allAuthors();
  openPage("Authors","Authors","מחברים",
   "<div class='note'>Approved seforim only, grouped by author.</div><div class='rows'>"
-  +list.map(a=>"<button class='rowitem' data-author='"+esc(a.name)+"'>"+(a.he?"<span class='h he'>"+esc(a.he)+"</span>":"<span class='h he'></span>")+"<span class='leader'></span><span class='main'><span class='t'>"+esc(a.name)+"</span><span class='s'>"+a.books.length+" approved seforim</span></span></button>").join("")+"</div>");
+  +list.map(a=>{const nm=uiLang()==="he"?(a.he||a.name):a.name;return "<button class='rowitem' data-author='"+esc(a.name)+"'><span class='main'><span class='t"+heCls(nm)+"'>"+esc(nm)+"</span><span class='s'>"+a.books.length+(uiLang()==="he"?" ספרים":" seforim")+"</span></span></button>"}).join("")+"</div>");
  $("pageBody").querySelectorAll("[data-author]").forEach(b=>b.onclick=()=>location.hash="#/author/"+encodeURIComponent(b.dataset.author));
 }
 function openAuthor(name){
@@ -2056,7 +2179,7 @@ function openHistory(){
  const h=(readStore("ks_history")||[]).filter(x=>approvedRef(x.ref));
  openPage("History","History","היסטוריה",
   h.length?"<div class='note'>Recent places, on this device only.</div><div class='rows'>"
-   +h.map(x=>"<button class='rowitem' data-open-ref='"+esc(x.ref)+"'>"+(x.heRef?"<span class='h he'>"+esc(x.heRef)+"</span>":"<span class='h he'></span>")+"<span class='leader'></span><span class='main'><span class='t'>"+esc(x.ref)+"</span><span class='s'>"+new Date(x.t).toLocaleDateString(undefined,{month:"short",day:"numeric"})+"</span></span></button>").join("")
+   +h.map(x=>{const nm=refLabel(x.ref,x.heRef);return "<button class='rowitem' data-open-ref='"+esc(x.ref)+"'><span class='main'><span class='t"+heCls(nm)+"'>"+esc(nm)+"</span><span class='s'>"+new Date(x.t).toLocaleDateString(undefined,{month:"short",day:"numeric"})+"</span></span></button>"}).join("")
    +"</div><div class='toolbar'><button class='pill' id='clearHist'>Clear history</button></div>"
   :"<div class='msg'>Nothing here yet.<div class='sub'>Places you read will appear here.</div></div>");
  const c=$("clearHist");
@@ -2210,7 +2333,7 @@ async function doFullTextSearch(q,start){
   const kept=filterSearchHits(hits);
   ftState.shown+=kept.length;
   const rows=kept.map(x=>"<button class='ft-row' data-open-ref='"+esc(x.ref)+"'>"
-   +(x.heRef?"<span class='h he'>"+esc(x.heRef)+"</span> ":"")+"<span class='t'>"+esc(x.ref)+"</span>"
+   +"<span class='t"+heCls(refLabel(x.ref,x.heRef))+"'>"+esc(refLabel(x.ref,x.heRef))+"</span>"
    +(x.snippet?"<div class='snip"+(x.lang==="he"?" he":"")+"'>"+snippetHTML(x.snippet)+"</div>":"")
    +"<div class='ver'>"+(x.lang==="he"?"Hebrew":"English")+" · "+esc(x.version)+"</div></button>").join("");
   const head=start===0?"<div class='block-head' style='margin-top:22px'><h2>Inside seforim</h2><span>Approved only</span></div>"
@@ -2306,7 +2429,7 @@ loadVersionPicker=async function(title){
  const pref=readStore("ks_version_pref_"+title)||{};
  sel.innerHTML="<option value='none'"+(pref.en==="none"?" selected":"")+">No English</option>"
   +en.map(v=>"<option value='"+esc(v.versionTitle)+"'"+((pref.en===v.versionTitle||(!pref.en&&v===en[0]))?" selected":"")+">"+esc(shortVersion(v.versionTitle))+"</option>").join("");
- row.hidden=false;
+ row.hidden=settings.lang==="he";
  sel.onchange=()=>{const p=readStore("ks_version_pref_"+title)||{};p.en=sel.value;store("ks_version_pref_"+title,p);settings.lang=sel.value==="none"?"he":"en";settings.langChosen=true;applySettings();openRef(curRef,{enVersion:p.en})};
 };
 /* swipe between sections in reader */
@@ -2337,7 +2460,8 @@ function openPlans(){
  openPage("Daily plans","Daily plans","לימוד יומי",
   "<div class='note'>Today's learning. Tap to read. Mark Done on Home.</div>"
   +(items.length?"<div class='rows'>"+items.map(x=>{const ref=x.title.en==="Parashat Hashavua"?x.ref.split("-")[0]:x.ref;
-    return "<button class='rowitem' data-open-ref='"+esc(ref)+"'><span class='main'><span class='t'>"+esc(x.title.en)+"</span><span class='s'>"+esc(x.displayValue.en||x.ref)+"</span></span>"+(x.displayValue.he?"<span class='h he'>"+esc(x.displayValue.he)+"</span>":"")+"</button>"}).join("")+"</div>"
+    const he=uiLang()==="he";const nm=he?(x.displayValue.he||x.displayValue.en):(x.displayValue.en||x.ref);
+    return "<button class='rowitem' data-open-ref='"+esc(ref)+"'><span class='main'><span class='t"+heCls(nm)+"'>"+esc(nm)+"</span><span class='s'>"+esc(he?(x.title.he||x.title.en):x.title.en)+"</span></span></button>"}).join("")+"</div>"
    :"<div class='msg'>Loading today…<div class='sub'>Open Home, then come back.</div></div>")
   +"<div class='page-card'><h3>Keep a plan</h3><p>Open the same plan each day from Today on Home. Done checkmarks and your streak are saved on this device.</p></div>");
  if(!items.length)loadToday().then(()=>{if(location.hash==="#/plans")openPlans()});
@@ -2346,7 +2470,7 @@ const TOPICS=[["Shabbos","שבת","shabbat"],["Tefillah","תפילה","prayer"],
 function openTopics(){
  openPage("Topics","Topics","נושאים",
   "<div class='note'>Approved seforim only.</div><div class='rows'>"
-  +TOPICS.map(t=>"<button class='rowitem' data-topic='"+esc(t[2])+"'><span class='main'><span class='t'>"+t[0]+"</span></span><span class='h he'>"+t[1]+"</span></button>").join("")+"</div>"
+  +TOPICS.map(t=>{const nm=uiLang()==="he"?t[1]:t[0];return "<button class='rowitem' data-topic='"+esc(t[2])+"'><span class='main'><span class='t"+heCls(nm)+"'>"+nm+"</span></span></button>"}).join("")+"</div>"
   +"<div id='topicResults'></div>");
  $("pageBody").querySelectorAll("[data-topic]").forEach(b=>b.onclick=()=>{
   const titles=searchTitles(b.dataset.topic).slice(0,15);
@@ -2412,13 +2536,13 @@ function setMode(mode){document.body.classList.toggle("mode-sub",mode!=="home");
  const hero=$("heroBox"),cont=$("continueBlock"),today=$("todayBlock"),lib=$("libraryBlock"),saved=$("savedBlock");
  let head=$("modeHead");
  if(!head){head=document.createElement("div");head.id="modeHead";head.className="modehead";home.prepend(head)}
- const titles={library:["Library","All kosher seforim."],today:["Today","Daily learning."],saved:["Saved","Your bookmarks."]};
+ const titles=uiLang()==="he"?{library:["ספרייה","כל הספרים הכשרים."],today:["היום","לימוד יומי."],saved:["נשמר","הסימניות שלך."]}:{library:["Library","All kosher seforim."],today:["Today","Daily learning."],saved:["Saved","Your bookmarks."]};
  if(mode==="home"){
   head.hidden=true;hero.hidden=false;
   cont.hidden=!$("continueBox").innerHTML;today.hidden=!$("todayGrid").innerHTML;
   lib.hidden=false;saved.hidden=true;
  }else{
-  head.hidden=false;head.innerHTML="<h1>"+titles[mode][0]+"</h1><p>"+titles[mode][1]+"</p>";
+  head.hidden=false;head.innerHTML="<h1"+(uiLang()==="he"?" dir='rtl' style='text-align:right'":"")+">"+titles[mode][0]+"</h1><p"+(uiLang()==="he"?" dir='rtl' style='text-align:right'":"")+">"+titles[mode][1]+"</p>";
   hero.hidden=true;cont.hidden=true;
   today.hidden=mode!=="today";lib.hidden=mode!=="library";saved.hidden=mode!=="saved";
   if(mode==="saved"){saved.hidden=false;if(!$("savedRows").querySelector(".rowitem,.saved-row"))$("savedRows").innerHTML="<div class='msg'>Nothing saved yet.<div class='sub'>Press Save while reading.</div></div>"}

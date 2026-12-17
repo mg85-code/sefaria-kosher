@@ -2124,7 +2124,7 @@ function renderHeads(){
 function rerenderLang(){
  document.documentElement.lang=uiLang()==="he"?"he":"en";
  document.documentElement.dir=uiLang()==="he"?"rtl":"ltr";
- renderHeads();
+ renderHeads();const _hx=$("homeExtras");if(_hx)_hx.remove();
  if(INDEX.length){renderCats();renderContinue();renderSaved()}
  if(lastTodayItems)renderTodayItems(lastTodayItems);
  if(lastSearchQ&&curView==="homeView")doSearch(lastSearchQ,{keepHash:true,noScroll:true});
@@ -2659,7 +2659,7 @@ function scrollToId(id){const el=$(id);if(el&&!el.hidden)setTimeout(()=>el.scrol
 function saveRecent(q){q=String(q||"").trim();if(!q)return;let r=(readStore("ks_recent")||[]).filter(x=>norm(x)!==norm(q));r.unshift(q);store("ks_recent",r.slice(0,6));renderRecent()}
 function renderRecent(){
  const r=readStore("ks_recent")||[];
- $("recentRow").innerHTML=r.length?("<span style='color:var(--muted);font-size:12px;font-weight:700;align-self:center'>Recent</span>"+r.map(x=>"<button type='button' class='chip' data-recent='"+esc(x)+"'>"+esc(x)+"</button>").join("")):"";
+ $("recentRow").innerHTML=r.length?("<span style='color:var(--muted);font-size:12px;font-weight:700;align-self:center'>"+(uiLang()==="he"?"אחרונים":"Recent")+"</span>"+r.map(x=>"<button type='button' class='chip' data-recent='"+esc(x)+"'>"+esc(x)+"</button>").join("")):"";
  $("recentRow").querySelectorAll("[data-recent]").forEach(b=>b.onclick=()=>{$("q").value=b.dataset.recent;const ref=parseRefQuery(b.dataset.recent);if(ref&&approvedRef(ref))openRef(ref);else doSearch(b.dataset.recent)});
 }
 function hideSuggest(){$("suggest").hidden=true;$("suggest").innerHTML=""}
@@ -3012,19 +3012,19 @@ if("IntersectionObserver" in window){
 /* v6 features: translation selector, search filters, swipe, plans, topics, backup, export */
 let ftFilter="All";
 const _doSearch=doSearch;
-doSearch=function(q){
- _doSearch(q);
+doSearch=function(q,opts){
+ _doSearch(q,opts);
  const box=$("searchResults");if(!box||!q.trim())return;
  const cats=["All","Tanach","Talmud","Halacha","Chassidus","Mussar"];
  const bar=document.createElement("div");bar.className="filterbar";bar.setAttribute("aria-label","Filter results");
- bar.innerHTML=cats.map(c=>"<button class='chip"+(c===ftFilter?" on":"")+"' data-ftf='"+c+"'>"+c+"</button>").join("");
+ const _lab={All:uiLang()==="he"?"הכל":"All",Tanach:uiLang()==="he"?"תנ״ך":"Tanach",Talmud:uiLang()==="he"?"תלמוד":"Talmud",Halacha:uiLang()==="he"?"הלכה":"Halacha",Chassidus:uiLang()==="he"?"חסידות":"Chassidus",Mussar:uiLang()==="he"?"מוסר":"Mussar"};bar.innerHTML=cats.map(c=>"<button class='chip"+(c===ftFilter?" on":"")+"' data-ftf='"+c+"'>"+_lab[c]+"</button>").join("");
  const head=box.querySelector(".block-head");if(head)head.after(bar);
  bar.querySelectorAll("[data-ftf]").forEach(b=>b.onclick=()=>{
   ftFilter=b.dataset.ftf;
   bar.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));
   const rows=box.querySelector(".rows");
   if(rows){const titles=searchTitles(q).filter(x=>ftFilter==="All"||(x.cats[0]||"").startsWith(ftFilter==="Tanach"?"Tanakh":ftFilter==="Halacha"?"Halakhah":ftFilter==="Chassidus"?"Chasidut":ftFilter==="Mussar"?"Musar":ftFilter));
-   rows.innerHTML=titles.length?titles.map(x=>rowHTML(x)).join(""):"<div class='msg'>Nothing in "+esc(ftFilter)+".</div>";bindCards(rows);}
+   rows.innerHTML=titles.length?titles.map(x=>rowHTML(x)).join(""):"<div class='msg'>"+(uiLang()==="he"?"אין כאן תוצאות.":"Nothing here.")+"</div>";bindCards(rows);}
   const fr=$("fullTextResults");if(fr&&fr.innerHTML)doFullTextSearch(q,0);
  });
 };

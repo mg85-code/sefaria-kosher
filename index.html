@@ -19,14 +19,16 @@
 <meta name="twitter:title" content="Seforim">
 <meta name="twitter:description" content="A filtered Torah library. Texts via Sefaria. Not affiliated with Sefaria.">
 <meta name="twitter:image" content="https://sefaria-kosher.web.app/og-image.png">
-<link rel="manifest" href="manifest.webmanifest?v=8.9.1">
+<link rel="manifest" href="manifest.webmanifest?v=8.20">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://www.sefaria.org">
+<link rel="preconnect" href="https://www.sefaria.org" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="index-data.json?v=8.9" as="fetch" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="index-data.json?v=8.20" as="fetch" fetchpriority="high">
+<link rel="preload" href="allowlist.js?v=8.20" as="script">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
  --bg:#f5efe3;--paper:#fffdf7;--paper2:#fbf6ea;--ink:#17283d;--muted:#756a57;
@@ -1720,9 +1722,9 @@ p,li{line-height:1.55}
 <button data-nav="saved"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v16l-5-4-5 4z"/></svg></span><span data-he="שמורים" data-en="Saved">Saved</span></button>
 <button data-nav="more"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span><span data-he="עוד" data-en="More">More</span></button>
 </div></nav>
-<div class="foot"><div class="foot-lang" role="group" aria-label="Language / שפה"><button data-footlang="he">עברית</button><button data-footlang="en">English</button><button data-footlang="both" data-he="שניהם" data-en="Both">שניהם</button></div><div class="foot-txt">Texts via Sefaria · Not affiliated · v8.19</div></div>
+<div class="foot"><div class="foot-lang" role="group" aria-label="Language / שפה"><button data-footlang="he">עברית</button><button data-footlang="en">English</button><button data-footlang="both" data-he="שניהם" data-en="Both">שניהם</button></div><div class="foot-txt">Texts via Sefaria · Not affiliated · v8.20</div></div>
 </main>
-<script src="allowlist.js?v=8.10"></script>
+<script src="allowlist.js?v=8.20"></script>
 <script>
 "use strict";
 const API=new URLSearchParams(location.search).get("api")||"https://www.sefaria.org/api";
@@ -1828,8 +1830,9 @@ async function loadIndex(){
     4MB /api/index on every cold start. That call was blocking Today
     and the reader: if it timed out, nothing loaded at all. */
  try{
-  const d=await fetchJSON("index-data.json?v=8.9",{timeout:12000});
-  const items=(d.items||[]).map(a=>({title:a[0],heTitle:a[1],cats:(a[2]||"").split("/").filter(Boolean),desc:a[3]||""}))
+  const d=await fetchJSON("index-data.json?v=8.20",{timeout:12000});
+  const catPaths=d.cats||[];
+  const items=(d.items||[]).map(a=>({title:a[0],heTitle:a[1],cats:((typeof a[2]==="number"?catPaths[a[2]]:a[2])||"").split("/").filter(Boolean),desc:a[3]||""}))
    .filter(x=>KOSHER.isApprovedTitle(x.title,x.cats));
   if(items.length){setIndex(items);return}
  }catch(e){}
@@ -1861,7 +1864,9 @@ function setIndex(items){
   const m=x.title.match(/^(.*) on (.+)$/);
   if(m)MEF_COUNT[m[2]]=(MEF_COUNT[m[2]]||0)+1;
  });
- CAT_COUNT=CATS.map(c=>INDEX.filter(c[2]).length);
+ CAT_COUNT=CATS.map(()=>0);
+ const catIdx={};CATS.forEach((c,i)=>{catIdx[c[3]]=i});
+ INDEX.forEach(x=>{const i=catIdx[x.cats[0]];if(i!==undefined)CAT_COUNT[i]++});
  $("libCount").textContent=INDEX.length.toLocaleString()+(uiLang()==="he"?" ספרים":" seforim");
  renderCats();renderStart();_indexResolve();
 }
@@ -2861,10 +2866,12 @@ if(navigator.serviceWorker&&location.protocol.startsWith("http")){
    if(__swReloaded||sessionStorage.getItem("ks_sw_reloaded"))return;
    __swReloaded=true;sessionStorage.setItem("ks_sw_reloaded","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
+ const registerSW=()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
    reg.update().catch(()=>{});
    document.addEventListener("visibilitychange",()=>{if(!document.hidden)reg.update().catch(()=>{})});
  }).catch(()=>{});
+ if(document.readyState==="complete")setTimeout(registerSW,0);
+ else window.addEventListener("load",()=>setTimeout(registerSW,0),{once:true});
 }
 renderRecent();
 
